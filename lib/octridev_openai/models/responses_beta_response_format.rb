@@ -11,6 +11,7 @@ module OctridevOpenai
   # to do so.
   class BetaResponseFormatJsonObject
     include BetaTextResponseFormatConfiguration
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -61,6 +62,7 @@ module OctridevOpenai
   module BetaResponseFormatJsonSchemaSchema
     def self.from_hash(value)
       return nil if value.nil?
+
       value
     end
   end
@@ -68,6 +70,7 @@ module OctridevOpenai
   # Default response format. Used to generate text responses.
   class BetaResponseFormatText
     include BetaTextResponseFormatConfiguration
+
     FIELDS = {
       type: 'type'
     }.freeze

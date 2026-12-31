@@ -200,6 +200,7 @@ module OctridevOpenai
 
   class WebhookEndpointListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

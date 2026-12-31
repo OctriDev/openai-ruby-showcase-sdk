@@ -64,6 +64,7 @@ module OctridevOpenai
   class WaitForSubagentsCallItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',

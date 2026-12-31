@@ -47,7 +47,7 @@ module OctridevOpenai
     MEDIUM = 'medium'
     HIGH = 'high'
     XHIGH = 'xhigh'
-    VALUES = ['minimal', 'low', 'medium', 'high', 'xhigh'].freeze
+    VALUES = %w[minimal low medium high xhigh].freeze
     def self.from_value(value)
       value
     end

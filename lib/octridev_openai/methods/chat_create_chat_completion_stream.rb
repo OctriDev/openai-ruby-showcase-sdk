@@ -175,49 +175,52 @@ module OctridevOpenai
         request_options: nil,
         &block
       )
-        return enum_for(
-          __method__,
-          config: config,
-          messages: messages,
-          model: model,
-          metadata: metadata,
-          top_logprobs: top_logprobs,
-          temperature: temperature,
-          top_p: top_p,
-          user: user,
-          safety_identifier: safety_identifier,
-          prompt_cache_key: prompt_cache_key,
-          prompt_cache_retention: prompt_cache_retention,
-          prompt_cache_options: prompt_cache_options,
-          service_tier: service_tier,
-          modalities: modalities,
-          verbosity: verbosity,
-          reasoning_effort: reasoning_effort,
-          max_completion_tokens: max_completion_tokens,
-          frequency_penalty: frequency_penalty,
-          presence_penalty: presence_penalty,
-          web_search_options: web_search_options,
-          response_format: response_format,
-          audio: audio,
-          store: store,
-          moderation: moderation,
-          stop: stop,
-          logit_bias: logit_bias,
-          logprobs: logprobs,
-          max_tokens: max_tokens,
-          count: count,
-          prediction: prediction,
-          seed: seed,
-          stream_options: stream_options,
-          tools: tools,
-          tool_choice: tool_choice,
-          parallel_tool_calls: parallel_tool_calls,
-          function_call: function_call,
-          functions: functions,
-          request_options: request_options
-        ) unless block
+        unless block
+          return enum_for(
+            __method__,
+            config: config,
+            messages: messages,
+            model: model,
+            metadata: metadata,
+            top_logprobs: top_logprobs,
+            temperature: temperature,
+            top_p: top_p,
+            user: user,
+            safety_identifier: safety_identifier,
+            prompt_cache_key: prompt_cache_key,
+            prompt_cache_retention: prompt_cache_retention,
+            prompt_cache_options: prompt_cache_options,
+            service_tier: service_tier,
+            modalities: modalities,
+            verbosity: verbosity,
+            reasoning_effort: reasoning_effort,
+            max_completion_tokens: max_completion_tokens,
+            frequency_penalty: frequency_penalty,
+            presence_penalty: presence_penalty,
+            web_search_options: web_search_options,
+            response_format: response_format,
+            audio: audio,
+            store: store,
+            moderation: moderation,
+            stop: stop,
+            logit_bias: logit_bias,
+            logprobs: logprobs,
+            max_tokens: max_tokens,
+            count: count,
+            prediction: prediction,
+            seed: seed,
+            stream_options: stream_options,
+            tools: tools,
+            tool_choice: tool_choice,
+            parallel_tool_calls: parallel_tool_calls,
+            function_call: function_call,
+            functions: functions,
+            request_options: request_options
+          )
+        end
         SdkClient.stream(
-          'POST', '/chat/completions',
+          'POST',
+          '/chat/completions',
           config: config,
           body: {
             'messages' => messages,
@@ -266,7 +269,7 @@ module OctridevOpenai
           content_type: 'application/json',
           operation_id: 'create_chat_completion_stream',
           stream_format: :sse,
-          stream_media_type: "text/event-stream",
+          stream_media_type: 'text/event-stream',
           request_options: request_options,
           errors: {
             '400' => ::OctridevOpenai::ErrorResponse,
@@ -278,6 +281,7 @@ module OctridevOpenai
           }
         ).each do |ev|
           break if ev.data == '[DONE]'
+
           decoded = JSON.parse(ev.data)
           block.call(SdkClient.decode_event(decoded, ::OctridevOpenai::CreateChatCompletionStreamResponse))
         end
@@ -462,10 +466,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -492,10 +499,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << GetChatCompletionMessagesPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end

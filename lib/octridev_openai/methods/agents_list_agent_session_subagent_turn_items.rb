@@ -27,15 +27,15 @@ module OctridevOpenai
         after: nil,
         request_options: nil
       )
-        Validation.validate_length('session_id', session_id, min: 0, max: 1048576)
+        Validation.validate_length('session_id', session_id, min: 0, max: 1_048_576)
 
-        Validation.validate_length('subagent_id', subagent_id, min: 0, max: 1048576)
+        Validation.validate_length('subagent_id', subagent_id, min: 0, max: 1_048_576)
 
-        Validation.validate_length('turn_id', turn_id, min: 0, max: 1048576)
+        Validation.validate_length('turn_id', turn_id, min: 0, max: 1_048_576)
 
         Validation.if_given(limit) { Validation.validate_range('limit', limit, min: 1, max: 100) }
 
-        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1048576) }
+        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1_048_576) }
 
         SdkClient.request(
           'GET',
@@ -108,10 +108,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -142,10 +145,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListAgentSessionSubagentTurnItemsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end
@@ -172,9 +177,9 @@ module OctridevOpenai
       )
         Validation.if_given(limit) { Validation.validate_range('limit', limit, min: 1, max: 100) }
 
-        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1048576) }
+        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1_048_576) }
 
-        Validation.if_given(agent_id) { Validation.validate_length('agent_id', agent_id, min: 0, max: 1048576) }
+        Validation.if_given(agent_id) { Validation.validate_length('agent_id', agent_id, min: 0, max: 1_048_576) }
 
         SdkClient.request(
           'GET',
@@ -236,10 +241,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -266,10 +274,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListAgentSessionsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end
@@ -313,7 +323,7 @@ module OctridevOpenai
       )
         Validation.if_given(agent_id) { Validation.validate_length('agent_id', agent_id, min: 0, max: 64) }
 
-        Validation.if_given(vault_ids) { Validation.validate_items('vault_ids', vault_ids, min: 0, max: 16384) }
+        Validation.if_given(vault_ids) { Validation.validate_items('vault_ids', vault_ids, min: 0, max: 16_384) }
 
         SdkClient.request(
           'POST',
@@ -381,20 +391,23 @@ module OctridevOpenai
         request_options: nil,
         &block
       )
-        return enum_for(
-          __method__,
-          config: config,
-          environment: environment,
-          spend_control: spend_control,
-          metadata: metadata,
-          agent: agent,
-          agent_id: agent_id,
-          vault_ids: vault_ids,
-          input: input,
-          request_options: request_options
-        ) unless block
+        unless block
+          return enum_for(
+            __method__,
+            config: config,
+            environment: environment,
+            spend_control: spend_control,
+            metadata: metadata,
+            agent: agent,
+            agent_id: agent_id,
+            vault_ids: vault_ids,
+            input: input,
+            request_options: request_options
+          )
+        end
         SdkClient.stream(
-          'POST', '/agents/sessions',
+          'POST',
+          '/agents/sessions',
           config: config,
           body: {
             'environment' => environment,
@@ -409,7 +422,7 @@ module OctridevOpenai
           content_type: 'application/json',
           operation_id: 'create_agent_session_stream',
           stream_format: :sse,
-          stream_media_type: "text/event-stream",
+          stream_media_type: 'text/event-stream',
           request_options: request_options,
           errors: {
             '400' => ::OctridevOpenai::ErrorResponse2,
@@ -424,6 +437,7 @@ module OctridevOpenai
           declares_error: true
         ).each do |ev|
           break if ev.data == '[DONE]'
+
           decoded = JSON.parse(ev.data)
           block.call(SdkClient.decode_event(decoded, ::OctridevOpenai::SessionEvent))
         end
@@ -438,7 +452,7 @@ module OctridevOpenai
         session_id:,
         request_options: nil
       )
-        Validation.validate_length('session_id', session_id, min: 0, max: 1048576)
+        Validation.validate_length('session_id', session_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'GET',
@@ -483,7 +497,7 @@ module OctridevOpenai
         metadata: nil,
         request_options: nil
       )
-        Validation.validate_length('session_id', session_id, min: 0, max: 1048576)
+        Validation.validate_length('session_id', session_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'POST',
@@ -526,7 +540,7 @@ module OctridevOpenai
         session_id:,
         request_options: nil
       )
-        Validation.validate_length('session_id', session_id, min: 0, max: 1048576)
+        Validation.validate_length('session_id', session_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'DELETE',

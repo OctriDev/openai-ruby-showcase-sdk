@@ -7,6 +7,7 @@
 module OctridevOpenai
   class LiveHostedShellContainerAutoParam
     include LiveHostedShellToolInputParamEnvironment
+
     FIELDS = {
       type: 'type',
       file_ids: 'file_ids',
@@ -86,6 +87,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -102,6 +104,7 @@ module OctridevOpenai
   module LiveHostedShellContainerAutoParamSkillsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'skill_reference' => LiveSkillReferenceParam, 'inline' => LiveInlineSkillParam }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -118,6 +121,7 @@ module OctridevOpenai
 
   class LiveHostedShellNetworkPolicyAllowlistParam
     include LiveHostedShellContainerAutoParamNetworkPolicy
+
     FIELDS = {
       type: 'type',
       allowed_domains: 'allowed_domains'
@@ -174,6 +178,7 @@ module OctridevOpenai
   class LiveHostedShellToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type',
       environment: 'environment'
@@ -233,6 +238,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

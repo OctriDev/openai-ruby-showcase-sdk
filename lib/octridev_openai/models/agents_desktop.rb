@@ -11,8 +11,7 @@ module OctridevOpenai
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = %i[enabled].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether to provision the desktop and its browser proxy.
@@ -42,8 +41,7 @@ module OctridevOpenai
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = %i[enabled].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether the environment provisions a desktop and browser

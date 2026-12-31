@@ -8,7 +8,7 @@ module OctridevOpenai
   module ApplyPatchCallOutputStatus
     COMPLETED = 'completed'
     FAILED = 'failed'
-    VALUES = ['completed', 'failed'].freeze
+    VALUES = %w[completed failed].freeze
     def self.from_value(value)
       value
     end
@@ -17,7 +17,7 @@ module OctridevOpenai
   module ApplyPatchCallOutputStatusParam
     COMPLETED = 'completed'
     FAILED = 'failed'
-    VALUES = ['completed', 'failed'].freeze
+    VALUES = %w[completed failed].freeze
     def self.from_value(value)
       value
     end
@@ -26,7 +26,7 @@ module OctridevOpenai
   module ApplyPatchCallStatus
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
-    VALUES = ['in_progress', 'completed'].freeze
+    VALUES = %w[in_progress completed].freeze
     def self.from_value(value)
       value
     end
@@ -35,7 +35,7 @@ module OctridevOpenai
   module ApplyPatchCallStatusParam
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
-    VALUES = ['in_progress', 'completed'].freeze
+    VALUES = %w[in_progress completed].freeze
     def self.from_value(value)
       value
     end
@@ -44,6 +44,7 @@ module OctridevOpenai
   # Instruction describing how to create a file via the apply_patch tool.
   class ApplyPatchCreateFileOperation
     include ApplyPatchToolCallOperation
+
     FIELDS = {
       type: 'type',
       path: 'path',
@@ -100,6 +101,7 @@ module OctridevOpenai
   # Instruction for creating a new file via the apply_patch tool.
   class ApplyPatchCreateFileOperationParam
     include ApplyPatchOperationParam
+
     FIELDS = {
       type: 'type',
       path: 'path',
@@ -156,6 +158,7 @@ module OctridevOpenai
   # Instruction describing how to delete a file via the apply_patch tool.
   class ApplyPatchDeleteFileOperation
     include ApplyPatchToolCallOperation
+
     FIELDS = {
       type: 'type',
       path: 'path'
@@ -208,6 +211,7 @@ module OctridevOpenai
   # Instruction for deleting an existing file via the apply_patch tool.
   class ApplyPatchDeleteFileOperationParam
     include ApplyPatchOperationParam
+
     FIELDS = {
       type: 'type',
       path: 'path'
@@ -267,6 +271,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -287,6 +292,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -364,6 +370,7 @@ module OctridevOpenai
   # diff patches.
   class ApplyPatchToolCallItemParam
     include Item
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -445,6 +452,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -464,6 +472,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -538,6 +547,7 @@ module OctridevOpenai
   # The streamed output emitted by an apply patch tool call.
   class ApplyPatchToolCallOutputItemParam
     include Item
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -608,6 +618,7 @@ module OctridevOpenai
   class ApplyPatchToolParam
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       allowed_callers: 'allowed_callers'
@@ -661,6 +672,7 @@ module OctridevOpenai
   # Instruction describing how to update a file via the apply_patch tool.
   class ApplyPatchUpdateFileOperation
     include ApplyPatchToolCallOperation
+
     FIELDS = {
       type: 'type',
       path: 'path',

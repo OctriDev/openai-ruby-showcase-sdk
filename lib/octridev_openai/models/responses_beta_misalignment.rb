@@ -16,8 +16,7 @@ module OctridevOpenai
       message: 'message'
     }.freeze
     REQUIRED_FIELDS = %i[message].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The public continuation instruction.

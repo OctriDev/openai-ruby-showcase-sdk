@@ -14,6 +14,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -30,7 +31,7 @@ module OctridevOpenai
   module BetaInputFidelity
     HIGH = 'high'
     LOW = 'low'
-    VALUES = ['high', 'low'].freeze
+    VALUES = %w[high low].freeze
     def self.from_value(value)
       value
     end
@@ -42,6 +43,7 @@ module OctridevOpenai
     include BetaInputContent
     include BetaAgentMessageContentItem
     include BetaMessageContentItem
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -119,6 +121,7 @@ module OctridevOpenai
   class BetaInputFileContentParam
     include BetaFunctionCallOutputItemParamOutputItem
     include BetaUserMessageItemParamContentItem
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -192,6 +195,7 @@ module OctridevOpenai
     include BetaInputContent
     include BetaAgentMessageContentItem
     include BetaMessageContentItem
+
     FIELDS = {
       type: 'type',
       image_url: 'image_url',
@@ -259,6 +263,7 @@ module OctridevOpenai
     include BetaFunctionCallOutputItemParamOutputItem
     include BetaAgentMessageItemParamContentItem
     include BetaUserMessageItemParamContentItem
+
     FIELDS = {
       type: 'type',
       image_url: 'image_url',
@@ -328,6 +333,7 @@ module OctridevOpenai
       type = shape_mapping.find { |required, _type| hash.is_a?(::Hash) && hash.key?(required) }&.last
       decoded = type&.from_hash(hash)
       return decoded unless type.nil?
+
       lossy = nil
       [BetaItem, BetaCompactionTriggerItemParam, BetaItemReferenceParam].each do |type|
         decoded = type.from_hash(hash)
@@ -338,10 +344,11 @@ module OctridevOpenai
         next
       end
       return lossy unless lossy.nil?
+
       raise SdkValidationError.new(
         'BetaInputItem',
         'variant',
-        "Cannot select BetaInputItem variant without a discriminator"
+        'Cannot select BetaInputItem variant without a discriminator'
       )
     end
   end
@@ -351,6 +358,7 @@ module OctridevOpenai
   # precedence over instructions given with the `user` role.
   class BetaInputMessage
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -416,7 +424,7 @@ module OctridevOpenai
     USER = 'user'
     SYSTEM = 'system'
     DEVELOPER = 'developer'
-    VALUES = ['user', 'system', 'developer'].freeze
+    VALUES = %w[user system developer].freeze
     def self.from_value(value)
       value
     end
@@ -426,7 +434,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -445,12 +453,14 @@ module OctridevOpenai
   module BetaInputMessageContentList
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::BetaInputContent.from_hash(item) }
     end
   end
 
   class BetaInputMessageResource
     include BetaItemResource
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -518,6 +528,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
       return hash.map { |item| BetaInputItem.from_hash(item) } if hash.is_a?(::Array)
+
       raise SdkValidationError.new(
         'BetaInputParam',
         'variant',
@@ -532,6 +543,7 @@ module OctridevOpenai
     include BetaInputContent
     include BetaAgentMessageContentItem
     include BetaMessageContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text',
@@ -591,6 +603,7 @@ module OctridevOpenai
     include BetaFunctionCallOutputItemParamOutputItem
     include BetaAgentMessageItemParamContentItem
     include BetaUserMessageItemParamContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text',

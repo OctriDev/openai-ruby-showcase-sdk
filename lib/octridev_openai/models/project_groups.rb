@@ -12,8 +12,7 @@ module OctridevOpenai
       role: 'role'
     }.freeze
     REQUIRED_FIELDS = %i[group_id role].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Identifier of the group to add to the project.
@@ -42,7 +41,7 @@ module OctridevOpenai
   module ListProjectGroupsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -104,7 +103,7 @@ module OctridevOpenai
   module ProjectGroupGroupType
     GROUP = 'group'
     TENANT_GROUP = 'tenant_group'
-    VALUES = ['group', 'tenant_group'].freeze
+    VALUES = %w[group tenant_group].freeze
     def self.from_value(value)
       value
     end
@@ -166,6 +165,7 @@ module OctridevOpenai
   # Paginated list of groups that have access to a project.
   class ProjectGroupListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -229,7 +229,7 @@ module OctridevOpenai
   module RetrieveProjectGroupGroupType
     GROUP = 'group'
     TENANT_GROUP = 'tenant_group'
-    VALUES = ['group', 'tenant_group'].freeze
+    VALUES = %w[group tenant_group].freeze
     def self.from_value(value)
       value
     end

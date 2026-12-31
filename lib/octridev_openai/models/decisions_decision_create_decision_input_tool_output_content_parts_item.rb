@@ -8,6 +8,7 @@ module OctridevOpenai
   module DecisionInputToolOutputContentPartsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'input_text' => DecisionInputText, 'input_image' => DecisionInputImage }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -151,7 +152,7 @@ module OctridevOpenai
   module DecisionRequestPromptCacheOptionsMode
     IMPLICIT = 'implicit'
     EXPLICIT = 'explicit'
-    VALUES = ['implicit', 'explicit'].freeze
+    VALUES = %w[implicit explicit].freeze
     def self.from_value(value)
       value
     end

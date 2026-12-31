@@ -22,6 +22,7 @@ module OctridevOpenai
   # Indicates that the shell commands finished and returned an exit code.
   class FunctionShellCallOutputExitOutcomeParam
     include FunctionShellCallOutputOutcomeParam
+
     FIELDS = {
       type: 'type',
       exit_code: 'exit_code'
@@ -75,6 +76,7 @@ module OctridevOpenai
   # The streamed output items emitted by a shell tool call.
   class FunctionShellCallOutputItemParam
     include Item
+
     FIELDS = {
       id: 'id',
       call_id: 'call_id',
@@ -153,6 +155,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -170,7 +173,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -179,6 +182,7 @@ module OctridevOpenai
   # Indicates that the shell call exceeded its configured time limit.
   class FunctionShellCallOutputTimeoutOutcome
     include FunctionShellCallOutputContentOutcome
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -229,6 +233,7 @@ module OctridevOpenai
   # Indicates that the shell call exceeded its configured time limit.
   class FunctionShellCallOutputTimeoutOutcomeParam
     include FunctionShellCallOutputOutcomeParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -280,7 +285,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -290,6 +295,7 @@ module OctridevOpenai
   class FunctionShellToolParam
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       environment: 'environment',
@@ -354,6 +360,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -372,6 +379,7 @@ module OctridevOpenai
   class FunctionTool
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -446,6 +454,7 @@ module OctridevOpenai
     include Item
     include OutputItem
     include ItemField
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -516,7 +525,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -535,6 +544,7 @@ module OctridevOpenai
   # The output of a function tool call.
   class FunctionToolCallOutput
     include ItemField
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -603,7 +613,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -623,6 +633,7 @@ module OctridevOpenai
     include ConversationItem
     include ItemResource
     include OutputItem
+
     FIELDS = {
       id: 'id',
       type: 'type',

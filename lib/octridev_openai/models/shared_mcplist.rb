@@ -12,6 +12,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -78,8 +79,7 @@ module OctridevOpenai
       annotations: 'annotations'
     }.freeze
     REQUIRED_FIELDS = %i[name input_schema].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[description annotations].freeze
 
     attr_reader :description, :annotations

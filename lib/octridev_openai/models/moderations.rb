@@ -11,8 +11,7 @@ module OctridevOpenai
       model: 'model'
     }.freeze
     REQUIRED_FIELDS = %i[input].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Object] Input (or inputs) to classify. Can be a single string, an
@@ -47,8 +46,7 @@ module OctridevOpenai
       url: 'url'
     }.freeze
     REQUIRED_FIELDS = %i[url].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Either a URL of the image or the base64 encoded image data.
@@ -156,6 +154,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -216,8 +215,7 @@ module OctridevOpenai
       hate hate_threatening harassment harassment_threatening illicit illicit_violent self_harm
       self_harm_intent self_harm_instructions sexual sexual_minors violence violence_graphic
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[illicit illicit_violent].freeze
 
     attr_reader :illicit, :illicit_violent
@@ -299,8 +297,7 @@ module OctridevOpenai
       hate hate_threatening harassment harassment_threatening illicit illicit_violent self_harm
       self_harm_intent self_harm_instructions sexual sexual_minors violence violence_graphic
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Float] The score for the category 'hate'.
@@ -654,7 +651,7 @@ module OctridevOpenai
   module CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmItem
     TEXT = 'text'
     IMAGE = 'image'
-    VALUES = ['text', 'image'].freeze
+    VALUES = %w[text image].freeze
     def self.from_value(value)
       value
     end
@@ -663,7 +660,7 @@ module OctridevOpenai
   module CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmInstructionsItem
     TEXT = 'text'
     IMAGE = 'image'
-    VALUES = ['text', 'image'].freeze
+    VALUES = %w[text image].freeze
     def self.from_value(value)
       value
     end
@@ -672,7 +669,7 @@ module OctridevOpenai
   module CreateModerationResponseResultsItemCategoryAppliedInputTypesSelfHarmIntentItem
     TEXT = 'text'
     IMAGE = 'image'
-    VALUES = ['text', 'image'].freeze
+    VALUES = %w[text image].freeze
     def self.from_value(value)
       value
     end
@@ -681,7 +678,7 @@ module OctridevOpenai
   module CreateModerationResponseResultsItemCategoryAppliedInputTypesSexualItem
     TEXT = 'text'
     IMAGE = 'image'
-    VALUES = ['text', 'image'].freeze
+    VALUES = %w[text image].freeze
     def self.from_value(value)
       value
     end
@@ -698,7 +695,7 @@ module OctridevOpenai
   module CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceItem
     TEXT = 'text'
     IMAGE = 'image'
-    VALUES = ['text', 'image'].freeze
+    VALUES = %w[text image].freeze
     def self.from_value(value)
       value
     end
@@ -707,7 +704,7 @@ module OctridevOpenai
   module CreateModerationResponseResultsItemCategoryAppliedInputTypesViolenceGraphicItem
     TEXT = 'text'
     IMAGE = 'image'
-    VALUES = ['text', 'image'].freeze
+    VALUES = %w[text image].freeze
     def self.from_value(value)
       value
     end

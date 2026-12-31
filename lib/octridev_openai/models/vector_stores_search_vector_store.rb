@@ -17,7 +17,7 @@ module OctridevOpenai
     EXPIRED = 'expired'
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
-    VALUES = ['expired', 'in_progress', 'completed'].freeze
+    VALUES = %w[expired in_progress completed].freeze
     def self.from_value(value)
       value
     end
@@ -115,7 +115,7 @@ module OctridevOpenai
     NONE = 'none'
     AUTO = 'auto'
     DEFAULT_2024_11_15 = 'default-2024-11-15'
-    VALUES = ['none', 'auto', 'default-2024-11-15'].freeze
+    VALUES = %w[none auto default-2024-11-15].freeze
     def self.from_value(value)
       value
     end
@@ -137,6 +137,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

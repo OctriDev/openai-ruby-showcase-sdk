@@ -151,7 +151,7 @@ module OctridevOpenai
     STOP = 'stop'
     LENGTH = 'length'
     CONTENT_FILTER = 'content_filter'
-    VALUES = ['stop', 'length', 'content_filter'].freeze
+    VALUES = %w[stop length content_filter].freeze
     def self.from_value(value)
       value
     end
@@ -165,8 +165,7 @@ module OctridevOpenai
       top_logprobs: 'top_logprobs'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :text_offset, :token_logprobs, :tokens, :top_logprobs

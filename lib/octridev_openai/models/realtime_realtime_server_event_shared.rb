@@ -10,13 +10,13 @@ module OctridevOpenai
       'conversation.created' => -> { RealtimeServerEventConversationCreated },
       'conversation.item.created' => -> { RealtimeServerEventConversationItemCreated },
       'conversation.item.deleted' => -> { RealtimeServerEventConversationItemDeleted },
-      'conversation.item.input_audio_transcription.completed' => -> {
+      'conversation.item.input_audio_transcription.completed' => lambda {
         RealtimeServerEventConversationItemInputAudioTranscriptionCompleted
       },
-      'conversation.item.input_audio_transcription.delta' => -> {
+      'conversation.item.input_audio_transcription.delta' => lambda {
         RealtimeServerEventConversationItemInputAudioTranscriptionDelta
       },
-      'conversation.item.input_audio_transcription.failed' => -> {
+      'conversation.item.input_audio_transcription.failed' => lambda {
         RealtimeServerEventConversationItemInputAudioTranscriptionFailed
       },
       'conversation.item.retrieved' => -> { RealtimeServerEventConversationItemRetrieved },
@@ -50,7 +50,7 @@ module OctridevOpenai
       'conversation.item.added' => -> { RealtimeServerEventConversationItemAdded },
       'conversation.item.done' => -> { RealtimeServerEventConversationItemDone },
       'input_audio_buffer.timeout_triggered' => -> { RealtimeServerEventInputAudioBufferTimeoutTriggered },
-      'conversation.item.input_audio_transcription.segment' => -> {
+      'conversation.item.input_audio_transcription.segment' => lambda {
         RealtimeServerEventConversationItemInputAudioTranscriptionSegment
       },
       'mcp_list_tools.in_progress' => -> { RealtimeServerEventMCPListToolsInProgress },
@@ -62,53 +62,52 @@ module OctridevOpenai
       'response.mcp_call.completed' => -> { RealtimeServerEventResponseMCPCallCompleted },
       'response.mcp_call.failed' => -> { RealtimeServerEventResponseMCPCallFailed }
     }.freeze
-    UNDECIDED_VARIANTS = (
-      [
-        -> { RealtimeServerEventConversationItemCreated },
-        -> { RealtimeServerEventConversationItemDeleted },
-        -> { RealtimeServerEventConversationItemInputAudioTranscriptionDelta },
-        -> { RealtimeServerEventConversationItemInputAudioTranscriptionFailed },
-        -> { RealtimeServerEventConversationItemRetrieved },
-        -> { RealtimeServerEventConversationItemTruncated },
-        -> { RealtimeServerEventError },
-        -> { RealtimeServerEventInputAudioBufferCleared },
-        -> { RealtimeServerEventInputAudioBufferCommitted },
-        -> { RealtimeServerEventInputAudioBufferSpeechStarted },
-        -> { RealtimeServerEventInputAudioBufferSpeechStopped },
-        -> { RealtimeServerEventResponseAudioDelta },
-        -> { RealtimeServerEventResponseAudioDone },
-        -> { RealtimeServerEventResponseAudioTranscriptDelta },
-        -> { RealtimeServerEventResponseAudioTranscriptDone },
-        -> { RealtimeServerEventResponseContentPartAdded },
-        -> { RealtimeServerEventResponseContentPartDone },
-        -> { RealtimeServerEventResponseCreated },
-        -> { RealtimeServerEventResponseDone },
-        -> { RealtimeServerEventResponseFunctionCallArgumentsDelta },
-        -> { RealtimeServerEventResponseOutputItemAdded },
-        -> { RealtimeServerEventResponseOutputItemDone },
-        -> { RealtimeServerEventResponseTextDelta },
-        -> { RealtimeServerEventResponseTextDone },
-        -> { RealtimeServerEventSessionCreated },
-        -> { RealtimeServerEventSessionUpdated },
-        -> { RealtimeServerEventOutputAudioBufferStarted },
-        -> { RealtimeServerEventOutputAudioBufferStopped },
-        -> { RealtimeServerEventOutputAudioBufferCleared },
-        -> { RealtimeServerEventConversationItemAdded },
-        -> { RealtimeServerEventConversationItemDone },
-        -> { RealtimeServerEventInputAudioBufferTimeoutTriggered },
-        -> { RealtimeServerEventMCPListToolsInProgress },
-        -> { RealtimeServerEventMCPListToolsCompleted },
-        -> { RealtimeServerEventMCPListToolsFailed },
-        -> { RealtimeServerEventResponseMCPCallArgumentsDelta },
-        -> { RealtimeServerEventResponseMCPCallArgumentsDone },
-        -> { RealtimeServerEventResponseMCPCallInProgress },
-        -> { RealtimeServerEventResponseMCPCallCompleted },
-        -> { RealtimeServerEventResponseMCPCallFailed }
-      ]
-    ).freeze
+    UNDECIDED_VARIANTS = [
+      -> { RealtimeServerEventConversationItemCreated },
+      -> { RealtimeServerEventConversationItemDeleted },
+      -> { RealtimeServerEventConversationItemInputAudioTranscriptionDelta },
+      -> { RealtimeServerEventConversationItemInputAudioTranscriptionFailed },
+      -> { RealtimeServerEventConversationItemRetrieved },
+      -> { RealtimeServerEventConversationItemTruncated },
+      -> { RealtimeServerEventError },
+      -> { RealtimeServerEventInputAudioBufferCleared },
+      -> { RealtimeServerEventInputAudioBufferCommitted },
+      -> { RealtimeServerEventInputAudioBufferSpeechStarted },
+      -> { RealtimeServerEventInputAudioBufferSpeechStopped },
+      -> { RealtimeServerEventResponseAudioDelta },
+      -> { RealtimeServerEventResponseAudioDone },
+      -> { RealtimeServerEventResponseAudioTranscriptDelta },
+      -> { RealtimeServerEventResponseAudioTranscriptDone },
+      -> { RealtimeServerEventResponseContentPartAdded },
+      -> { RealtimeServerEventResponseContentPartDone },
+      -> { RealtimeServerEventResponseCreated },
+      -> { RealtimeServerEventResponseDone },
+      -> { RealtimeServerEventResponseFunctionCallArgumentsDelta },
+      -> { RealtimeServerEventResponseOutputItemAdded },
+      -> { RealtimeServerEventResponseOutputItemDone },
+      -> { RealtimeServerEventResponseTextDelta },
+      -> { RealtimeServerEventResponseTextDone },
+      -> { RealtimeServerEventSessionCreated },
+      -> { RealtimeServerEventSessionUpdated },
+      -> { RealtimeServerEventOutputAudioBufferStarted },
+      -> { RealtimeServerEventOutputAudioBufferStopped },
+      -> { RealtimeServerEventOutputAudioBufferCleared },
+      -> { RealtimeServerEventConversationItemAdded },
+      -> { RealtimeServerEventConversationItemDone },
+      -> { RealtimeServerEventInputAudioBufferTimeoutTriggered },
+      -> { RealtimeServerEventMCPListToolsInProgress },
+      -> { RealtimeServerEventMCPListToolsCompleted },
+      -> { RealtimeServerEventMCPListToolsFailed },
+      -> { RealtimeServerEventResponseMCPCallArgumentsDelta },
+      -> { RealtimeServerEventResponseMCPCallArgumentsDone },
+      -> { RealtimeServerEventResponseMCPCallInProgress },
+      -> { RealtimeServerEventResponseMCPCallCompleted },
+      -> { RealtimeServerEventResponseMCPCallFailed }
+    ].freeze
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -129,8 +128,7 @@ module OctridevOpenai
       object: 'object'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The unique ID of the conversation.
@@ -160,6 +158,7 @@ module OctridevOpenai
   # creation.
   class RealtimeServerEventConversationCreated
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -226,6 +225,7 @@ module OctridevOpenai
   # generating a specific Item, and thus it will not yet have any…
   class RealtimeServerEventConversationItemAdded
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -294,6 +294,7 @@ module OctridevOpenai
   # buffer and add it to a new user message Item. - The…
   class RealtimeServerEventConversationItemCreated
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -358,6 +359,7 @@ module OctridevOpenai
   # server's understanding of the conversation history with the client's view.
   class RealtimeServerEventConversationItemDeleted
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -416,6 +418,7 @@ module OctridevOpenai
   # separately with a `conversation.item.retrieve` event if needed.
   class RealtimeServerEventConversationItemDone
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -484,6 +487,7 @@ module OctridevOpenai
   # (Automatic Speech Recognition) model.…
   class RealtimeServerEventConversationItemInputAudioTranscriptionCompleted
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -574,6 +578,7 @@ module OctridevOpenai
   module RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'tokens' => TranscriptTextUsageTokens, 'duration' => TranscriptTextUsageDuration }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -592,6 +597,7 @@ module OctridevOpenai
   # updated with incremental transcription results.
   class RealtimeServerEventConversationItemInputAudioTranscriptionDelta
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -673,8 +679,7 @@ module OctridevOpenai
       param: 'param'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The type of error.

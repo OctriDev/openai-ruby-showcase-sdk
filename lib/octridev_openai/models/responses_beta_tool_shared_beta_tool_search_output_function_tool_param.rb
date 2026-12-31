@@ -7,6 +7,7 @@
 module OctridevOpenai
   class BetaToolSearchOutputFunctionToolParam
     include BetaToolSearchOutputNamespaceToolParamToolsItem
+
     FIELDS = {
       name: 'name',
       description: 'description',
@@ -84,6 +85,7 @@ module OctridevOpenai
 
   class BetaToolSearchOutputItemParam
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -160,6 +162,7 @@ module OctridevOpenai
   # Groups function/custom tools under a shared namespace.
   class BetaToolSearchOutputNamespaceToolParam
     include BetaToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -228,6 +231,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -265,6 +269,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -282,6 +287,7 @@ module OctridevOpenai
   class BetaToolSearchToolParam
     include BetaTool
     include BetaToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       execution: 'execution',

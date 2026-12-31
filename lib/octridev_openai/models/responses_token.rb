@@ -49,8 +49,15 @@ module OctridevOpenai
       parallel_tool_calls
     ].freeze
 
-    attr_reader :model, :input, :previous_response_id, :text, :reasoning, :instructions, :conversation,
-                :tool_choice, :parallel_tool_calls
+    attr_reader :model,
+                :input,
+                :previous_response_id,
+                :text,
+                :reasoning,
+                :instructions,
+                :conversation,
+                :tool_choice,
+                :parallel_tool_calls
     # @return [Array_of_Tool] An array of tools the model may call while
     #   generating a response. You can specify which tool to use by setting the
     #   `tool_choice` parameter.

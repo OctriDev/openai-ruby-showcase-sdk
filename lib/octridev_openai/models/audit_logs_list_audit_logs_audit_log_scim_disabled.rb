@@ -11,8 +11,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the SCIM was disabled for.
@@ -43,8 +42,7 @@ module OctridevOpenai
       role: 'role'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The email invited to the organization.
@@ -114,8 +112,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the invite.
@@ -145,8 +142,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the invite.
@@ -178,8 +174,7 @@ module OctridevOpenai
       allowed_ips: 'allowed_ips'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the IP allowlist configuration.
@@ -215,8 +210,7 @@ module OctridevOpenai
       allowed_ips: 'allowed_ips'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the IP allowlist configuration.
@@ -251,8 +245,7 @@ module OctridevOpenai
       allowed_ips: 'allowed_ips'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the IP allowlist configuration.
@@ -287,8 +280,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the IP allowlist configuration.
@@ -355,8 +347,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the IP allowlist configuration.
@@ -424,8 +415,7 @@ module OctridevOpenai
       error_message: 'error_message'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The error code of the failure.
@@ -458,8 +448,7 @@ module OctridevOpenai
       error_message: 'error_message'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The error code of the failure.
@@ -497,8 +486,7 @@ module OctridevOpenai
       api_call_logging_project_ids: 'api_call_logging_project_ids'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The organization title.
@@ -585,8 +573,7 @@ module OctridevOpenai
       title: 'title'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The project name.
@@ -655,8 +642,7 @@ module OctridevOpenai
       title: 'title'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The title of the project as seen on the dashboard.

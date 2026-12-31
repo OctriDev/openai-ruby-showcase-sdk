@@ -57,8 +57,7 @@ module OctridevOpenai
       certificate_ids: 'certificate_ids'
     }.freeze
     REQUIRED_FIELDS = %i[certificate_ids].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :certificate_ids
@@ -87,8 +86,7 @@ module OctridevOpenai
       certificate: 'certificate'
     }.freeze
     REQUIRED_FIELDS = %i[certificate].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] An optional name for the certificate

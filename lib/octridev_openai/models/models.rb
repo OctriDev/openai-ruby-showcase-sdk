@@ -12,8 +12,7 @@ module OctridevOpenai
       object: 'object'
     }.freeze
     REQUIRED_FIELDS = %i[id deleted object].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :id, :deleted, :object
@@ -38,6 +37,7 @@ module OctridevOpenai
 
   class ListModelsResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data'

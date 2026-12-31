@@ -10,8 +10,7 @@ module OctridevOpenai
       keep_old_secret_active_for24_hours: 'keep_old_secret_active_for_24_hours'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether to keep the previous signing secret valid for 24

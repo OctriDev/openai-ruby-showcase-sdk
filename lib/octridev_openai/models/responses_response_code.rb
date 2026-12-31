@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when a partial code snippet is streamed by the code interpreter.
   class ResponseCodeInterpreterCallCodeDeltaEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -74,6 +75,7 @@ module OctridevOpenai
   # Emitted when the code snippet is finalized by the code interpreter.
   class ResponseCodeInterpreterCallCodeDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -139,6 +141,7 @@ module OctridevOpenai
   # Emitted when the code interpreter call is completed.
   class ResponseCodeInterpreterCallCompletedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -201,6 +204,7 @@ module OctridevOpenai
   # Emitted when a code interpreter call is in progress.
   class ResponseCodeInterpreterCallInProgressEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -263,6 +267,7 @@ module OctridevOpenai
   # Emitted when the code interpreter is actively interpreting the code snippet.
   class ResponseCodeInterpreterCallInterpretingEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',

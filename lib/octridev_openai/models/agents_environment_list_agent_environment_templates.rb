@@ -8,6 +8,7 @@ module OctridevOpenai
   # A page of Agents API resources, with IDs for retrieving additional pages.
   class EnvironmentTemplateListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -190,7 +191,7 @@ module OctridevOpenai
   module EnvironmentTypeResource
     OPENAI_HOSTED = 'openai_hosted'
     SELF_HOSTED = 'self_hosted'
-    VALUES = ['openai_hosted', 'self_hosted'].freeze
+    VALUES = %w[openai_hosted self_hosted].freeze
     def self.from_value(value)
       value
     end

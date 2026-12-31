@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when there is a partial audio response.
   class BetaResponseAudioDeltaEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -70,6 +71,7 @@ module OctridevOpenai
   # Emitted when the audio response is complete.
   class BetaResponseAudioDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -129,6 +131,7 @@ module OctridevOpenai
   # Emitted when there is a partial transcript of audio.
   class BetaResponseAudioTranscriptDeltaEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -191,6 +194,7 @@ module OctridevOpenai
   # Emitted when the full audio transcript is completed.
   class BetaResponseAudioTranscriptDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

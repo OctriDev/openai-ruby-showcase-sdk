@@ -8,6 +8,7 @@ module OctridevOpenai
   # Instruction for updating an existing file via the apply_patch tool.
   class ApplyPatchUpdateFileOperationParam
     include ApplyPatchOperationParam
+
     FIELDS = {
       type: 'type',
       path: 'path',

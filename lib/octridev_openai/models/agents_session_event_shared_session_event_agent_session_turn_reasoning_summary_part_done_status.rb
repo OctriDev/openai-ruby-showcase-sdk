@@ -30,6 +30,7 @@ module OctridevOpenai
   # Emitted when text is appended to a reasoning summary.
   class SessionEventAgentSessionTurnReasoningSummaryTextDelta
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -104,6 +105,7 @@ module OctridevOpenai
   # Emitted when a reasoning summary content part is complete.
   class SessionEventAgentSessionTurnReasoningSummaryTextDone
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -178,6 +180,7 @@ module OctridevOpenai
   # Emitted when a turn or session fails.
   class SessionEventError
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',

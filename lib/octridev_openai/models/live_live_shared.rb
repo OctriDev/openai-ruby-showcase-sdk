@@ -8,6 +8,7 @@ module OctridevOpenai
   class LiveApplyPatchToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -62,6 +63,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -78,6 +80,7 @@ module OctridevOpenai
   class LiveCodeInterpreterToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -126,6 +129,7 @@ module OctridevOpenai
   class LiveComputerToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -202,8 +206,7 @@ module OctridevOpenai
       usage_ratio: 'usage_ratio'
     }.freeze
     REQUIRED_FIELDS = %i[usage_ratio].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Float] The latest active context token count divided by the Live
@@ -238,8 +241,7 @@ module OctridevOpenai
       allowed_server_events: 'allowed_server_events'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Object] Client event types that the frontend data channel may send.
@@ -291,7 +293,7 @@ module OctridevOpenai
     HIGH = 'high'
     AUTO = 'auto'
     ORIGINAL = 'original'
-    VALUES = ['low', 'high', 'auto', 'original'].freeze
+    VALUES = %w[low high auto original].freeze
     def self.from_value(value)
       value
     end
@@ -303,6 +305,7 @@ module OctridevOpenai
   class LiveErrorEvent
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',
@@ -362,6 +365,7 @@ module OctridevOpenai
   class LiveFileSearchToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -410,6 +414,7 @@ module OctridevOpenai
   class LiveImageGenerationToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -460,6 +465,7 @@ module OctridevOpenai
   class LiveInfoEvent
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',
@@ -527,8 +533,7 @@ module OctridevOpenai
       client_event_id: 'client_event_id'
     }.freeze
     REQUIRED_FIELDS = %i[type code message].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The category of error, such as `invalid_request_error` for
@@ -567,6 +572,7 @@ module OctridevOpenai
   class LiveNamespaceToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -615,6 +621,7 @@ module OctridevOpenai
   class LiveProgrammaticToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -662,6 +669,7 @@ module OctridevOpenai
 
   class LiveSkillReferenceParam
     include LiveHostedShellContainerAutoParamSkillsItem
+
     FIELDS = {
       type: 'type',
       skill_id: 'skill_id',

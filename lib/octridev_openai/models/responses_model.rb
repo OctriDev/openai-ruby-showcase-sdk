@@ -8,8 +8,9 @@ module OctridevOpenai
   module ModelIdsCompaction
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
+
       begin
-        return ModelIdsResponses.from_hash(hash)
+        ModelIdsResponses.from_hash(hash)
       rescue ::StandardError
         hash
       end

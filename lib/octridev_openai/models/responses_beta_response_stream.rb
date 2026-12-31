@@ -67,66 +67,65 @@ module OctridevOpenai
       'response.custom_tool_call_input.delta' => -> { BetaResponseCustomToolCallInputDeltaEvent },
       'response.custom_tool_call_input.done' => -> { BetaResponseCustomToolCallInputDoneEvent }
     }.freeze
-    UNDECIDED_VARIANTS = (
-      [
-        -> { BetaResponseAudioDeltaEvent },
-        -> { BetaResponseAudioDoneEvent },
-        -> { BetaResponseAudioTranscriptDeltaEvent },
-        -> { BetaResponseAudioTranscriptDoneEvent },
-        -> { BetaResponseCodeInterpreterCallCodeDeltaEvent },
-        -> { BetaResponseCodeInterpreterCallCodeDoneEvent },
-        -> { BetaResponseCodeInterpreterCallCompletedEvent },
-        -> { BetaResponseCodeInterpreterCallInProgressEvent },
-        -> { BetaResponseCodeInterpreterCallInterpretingEvent },
-        -> { BetaResponseCompactionCompactingStreamingEvent },
-        -> { BetaResponseCompletedEvent },
-        -> { BetaResponseContentPartAddedEvent },
-        -> { BetaResponseContentPartDoneEvent },
-        -> { BetaResponseCreatedEvent },
-        -> { BetaResponseFileSearchCallCompletedEvent },
-        -> { BetaResponseFileSearchCallInProgressEvent },
-        -> { BetaResponseFileSearchCallSearchingEvent },
-        -> { BetaResponseFunctionCallArgumentsDeltaEvent },
-        -> { BetaResponseFunctionCallArgumentsDoneEvent },
-        -> { BetaResponseShellCallCommandAddedStreamingEvent },
-        -> { BetaResponseShellCallCommandDeltaStreamingEvent },
-        -> { BetaResponseShellCallCommandDoneStreamingEvent },
-        -> { BetaResponseShellCallOutputContentDeltaStreamingEvent },
-        -> { BetaResponseInProgressEvent },
-        -> { BetaResponseFailedEvent },
-        -> { BetaResponseIncompleteEvent },
-        -> { BetaResponseOutputItemAddedEvent },
-        -> { BetaResponseOutputItemDoneEvent },
-        -> { BetaResponseReasoningSummaryPartAddedEvent },
-        -> { BetaResponseReasoningSummaryPartDoneEvent },
-        -> { BetaResponseReasoningSummaryTextDeltaEvent },
-        -> { BetaResponseReasoningSummaryTextDoneEvent },
-        -> { BetaResponseReasoningTextDeltaEvent },
-        -> { BetaResponseReasoningTextDoneEvent },
-        -> { BetaResponseRefusalDeltaEvent },
-        -> { BetaResponseTextDeltaEvent },
-        -> { BetaResponseTextDoneEvent },
-        -> { BetaResponseWebSearchCallCompletedEvent },
-        -> { BetaResponseWebSearchCallInProgressEvent },
-        -> { BetaResponseWebSearchCallSearchingEvent },
-        -> { BetaResponseImageGenCallCompletedEvent },
-        -> { BetaResponseImageGenCallGeneratingEvent },
-        -> { BetaResponseImageGenCallInProgressEvent },
-        -> { BetaResponseMCPCallArgumentsDeltaEvent },
-        -> { BetaResponseMCPCallArgumentsDoneEvent },
-        -> { BetaResponseMCPCallCompletedEvent },
-        -> { BetaResponseMCPCallFailedEvent },
-        -> { BetaResponseMCPCallInProgressEvent },
-        -> { BetaResponseMCPListToolsCompletedEvent },
-        -> { BetaResponseMCPListToolsFailedEvent },
-        -> { BetaResponseMCPListToolsInProgressEvent },
-        -> { BetaResponseQueuedEvent },
-        -> { BetaResponseCustomToolCallInputDeltaEvent }
-      ]
-    ).freeze
+    UNDECIDED_VARIANTS = [
+      -> { BetaResponseAudioDeltaEvent },
+      -> { BetaResponseAudioDoneEvent },
+      -> { BetaResponseAudioTranscriptDeltaEvent },
+      -> { BetaResponseAudioTranscriptDoneEvent },
+      -> { BetaResponseCodeInterpreterCallCodeDeltaEvent },
+      -> { BetaResponseCodeInterpreterCallCodeDoneEvent },
+      -> { BetaResponseCodeInterpreterCallCompletedEvent },
+      -> { BetaResponseCodeInterpreterCallInProgressEvent },
+      -> { BetaResponseCodeInterpreterCallInterpretingEvent },
+      -> { BetaResponseCompactionCompactingStreamingEvent },
+      -> { BetaResponseCompletedEvent },
+      -> { BetaResponseContentPartAddedEvent },
+      -> { BetaResponseContentPartDoneEvent },
+      -> { BetaResponseCreatedEvent },
+      -> { BetaResponseFileSearchCallCompletedEvent },
+      -> { BetaResponseFileSearchCallInProgressEvent },
+      -> { BetaResponseFileSearchCallSearchingEvent },
+      -> { BetaResponseFunctionCallArgumentsDeltaEvent },
+      -> { BetaResponseFunctionCallArgumentsDoneEvent },
+      -> { BetaResponseShellCallCommandAddedStreamingEvent },
+      -> { BetaResponseShellCallCommandDeltaStreamingEvent },
+      -> { BetaResponseShellCallCommandDoneStreamingEvent },
+      -> { BetaResponseShellCallOutputContentDeltaStreamingEvent },
+      -> { BetaResponseInProgressEvent },
+      -> { BetaResponseFailedEvent },
+      -> { BetaResponseIncompleteEvent },
+      -> { BetaResponseOutputItemAddedEvent },
+      -> { BetaResponseOutputItemDoneEvent },
+      -> { BetaResponseReasoningSummaryPartAddedEvent },
+      -> { BetaResponseReasoningSummaryPartDoneEvent },
+      -> { BetaResponseReasoningSummaryTextDeltaEvent },
+      -> { BetaResponseReasoningSummaryTextDoneEvent },
+      -> { BetaResponseReasoningTextDeltaEvent },
+      -> { BetaResponseReasoningTextDoneEvent },
+      -> { BetaResponseRefusalDeltaEvent },
+      -> { BetaResponseTextDeltaEvent },
+      -> { BetaResponseTextDoneEvent },
+      -> { BetaResponseWebSearchCallCompletedEvent },
+      -> { BetaResponseWebSearchCallInProgressEvent },
+      -> { BetaResponseWebSearchCallSearchingEvent },
+      -> { BetaResponseImageGenCallCompletedEvent },
+      -> { BetaResponseImageGenCallGeneratingEvent },
+      -> { BetaResponseImageGenCallInProgressEvent },
+      -> { BetaResponseMCPCallArgumentsDeltaEvent },
+      -> { BetaResponseMCPCallArgumentsDoneEvent },
+      -> { BetaResponseMCPCallCompletedEvent },
+      -> { BetaResponseMCPCallFailedEvent },
+      -> { BetaResponseMCPCallInProgressEvent },
+      -> { BetaResponseMCPListToolsCompletedEvent },
+      -> { BetaResponseMCPListToolsFailedEvent },
+      -> { BetaResponseMCPListToolsInProgressEvent },
+      -> { BetaResponseQueuedEvent },
+      -> { BetaResponseCustomToolCallInputDeltaEvent }
+    ].freeze
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -146,8 +145,7 @@ module OctridevOpenai
       include_obfuscation: 'include_obfuscation'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] When true, stream obfuscation will be enabled. Stream

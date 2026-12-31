@@ -11,8 +11,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = %i[id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The unique ID of the eval run.

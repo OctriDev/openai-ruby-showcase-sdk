@@ -12,8 +12,7 @@ module OctridevOpenai
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the workflow to attach to this trace. This is
@@ -47,7 +46,8 @@ module OctridevOpenai
   module RealtimeSessionCreateResponseTracing
     def self.from_hash(hash)
       return RealtimeSessionCreateResponseTracingAuto.from_value(hash) if hash.is_a?(::String)
-      return RealtimeSessionCreateResponseTracingTracingConfiguration.from_hash(hash)
+
+      RealtimeSessionCreateResponseTracingTracingConfiguration.from_hash(hash)
     end
   end
 
@@ -66,8 +66,7 @@ module OctridevOpenai
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the workflow to attach to this trace. This is
@@ -101,7 +100,8 @@ module OctridevOpenai
   module RealtimeSessionTracing
     def self.from_hash(hash)
       return RealtimeSessionTracingAuto.from_value(hash) if hash.is_a?(::String)
-      return RealtimeSessionTracingTracingConfiguration.from_hash(hash)
+
+      RealtimeSessionTracingTracingConfiguration.from_hash(hash)
     end
   end
 

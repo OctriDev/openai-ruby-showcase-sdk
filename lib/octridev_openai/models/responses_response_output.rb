@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when a new output item is added.
   class ResponseOutputItemAddedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -73,6 +74,7 @@ module OctridevOpenai
   # Emitted when an output item is marked done.
   class ResponseOutputItemDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -135,6 +137,7 @@ module OctridevOpenai
   # Emitted when an annotation is added to output text content.
   class ResponseOutputTextAnnotationAddedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',

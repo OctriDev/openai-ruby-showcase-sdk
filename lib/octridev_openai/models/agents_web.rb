@@ -15,6 +15,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -31,6 +32,7 @@ module OctridevOpenai
   # Finds text within a web page.
   class WebSearchActionResourceFindInPage
     include WebSearchActionResource
+
     FIELDS = {
       type: 'type',
       url: 'url',
@@ -87,6 +89,7 @@ module OctridevOpenai
   # Opens a web page.
   class WebSearchActionResourceOpenPage
     include WebSearchActionResource
+
     FIELDS = {
       type: 'type',
       url: 'url'
@@ -140,6 +143,7 @@ module OctridevOpenai
   # Another web search action.
   class WebSearchActionResourceOther
     include WebSearchActionResource
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -190,6 +194,7 @@ module OctridevOpenai
   # A search query or group of search queries.
   class WebSearchActionResourceSearch
     include WebSearchActionResource
+
     FIELDS = {
       type: 'type',
       query: 'query',
@@ -248,6 +253,7 @@ module OctridevOpenai
   class WebSearchCallItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -318,7 +324,7 @@ module OctridevOpenai
     LOW = 'low'
     MEDIUM = 'medium'
     HIGH = 'high'
-    VALUES = ['low', 'medium', 'high'].freeze
+    VALUES = %w[low medium high].freeze
     def self.from_value(value)
       value
     end
@@ -328,7 +334,7 @@ module OctridevOpenai
     LOW = 'low'
     MEDIUM = 'medium'
     HIGH = 'high'
-    VALUES = ['low', 'medium', 'high'].freeze
+    VALUES = %w[low medium high].freeze
     def self.from_value(value)
       value
     end
@@ -343,8 +349,7 @@ module OctridevOpenai
       timezone: 'timezone'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[country region city timezone].freeze
 
     # @return [String] The two-letter ISO country code, such as `US`.
@@ -384,8 +389,7 @@ module OctridevOpenai
       timezone: 'timezone'
     }.freeze
     REQUIRED_FIELDS = %i[country region city timezone].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[country region city timezone].freeze
 
     # @return [String] The two-letter ISO country code, such as `US`.
@@ -419,7 +423,7 @@ module OctridevOpenai
     DISABLED = 'disabled'
     CACHED = 'cached'
     LIVE = 'live'
-    VALUES = ['disabled', 'cached', 'live'].freeze
+    VALUES = %w[disabled cached live].freeze
     def self.from_value(value)
       value
     end
@@ -429,7 +433,7 @@ module OctridevOpenai
     DISABLED = 'disabled'
     CACHED = 'cached'
     LIVE = 'live'
-    VALUES = ['disabled', 'cached', 'live'].freeze
+    VALUES = %w[disabled cached live].freeze
     def self.from_value(value)
       value
     end

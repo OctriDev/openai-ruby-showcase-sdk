@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when a web search call is completed.
   class ResponseWebSearchCallCompletedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -70,6 +71,7 @@ module OctridevOpenai
   # Emitted when a web search call is initiated.
   class ResponseWebSearchCallInProgressEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -132,6 +134,7 @@ module OctridevOpenai
   # Emitted when a web search call is executing.
   class ResponseWebSearchCallSearchingEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',

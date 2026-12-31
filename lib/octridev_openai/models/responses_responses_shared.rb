@@ -13,6 +13,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -34,6 +35,7 @@ module OctridevOpenai
   # /v1/responses`.
   class ResponsesClientEventResponseCreate
     include ResponsesClientEvent
+
     FIELDS = {
       type: 'type',
       stream_id: 'stream_id',
@@ -137,10 +139,24 @@ module OctridevOpenai
       context_management max_output_tokens
     ].freeze
 
-    attr_reader :temperature, :top_p, :safety_identifier, :prompt_cache_key, :prompt_cache_retention,
-                :previous_response_id, :background, :max_tool_calls, :service_tier, :truncation,
-                :reasoning, :parallel_tool_calls, :store, :instructions, :moderation, :stream,
-                :conversation, :max_output_tokens
+    attr_reader :temperature,
+                :top_p,
+                :safety_identifier,
+                :prompt_cache_key,
+                :prompt_cache_retention,
+                :previous_response_id,
+                :background,
+                :max_tool_calls,
+                :service_tier,
+                :truncation,
+                :reasoning,
+                :parallel_tool_calls,
+                :store,
+                :instructions,
+                :moderation,
+                :stream,
+                :conversation,
+                :max_output_tokens
     # @return [ResponsesClientEventResponseCreateType] The type of the client
     #   event. Always `response.create`.
     attr_reader :type

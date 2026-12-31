@@ -8,6 +8,7 @@ module OctridevOpenai
   # Forces the model to call the apply_patch tool when executing a tool call.
   class BetaSpecificApplyPatchParam
     include BetaToolChoiceParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -58,6 +59,7 @@ module OctridevOpenai
   # Forces the model to call the shell tool when a tool call is required.
   class BetaSpecificFunctionShellParam
     include BetaToolChoiceParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -107,6 +109,7 @@ module OctridevOpenai
 
   class BetaSpecificProgrammaticToolCallingParam
     include BetaToolChoiceParam
+
     FIELDS = {
       type: 'type'
     }.freeze

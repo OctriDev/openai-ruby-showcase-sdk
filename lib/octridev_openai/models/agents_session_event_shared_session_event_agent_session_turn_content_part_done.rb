@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when an output content part is complete.
   class SessionEventAgentSessionTurnContentPartDone
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -85,6 +86,7 @@ module OctridevOpenai
   # Emitted when a turn is created.
   class SessionEventAgentSessionTurnCreated
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -150,6 +152,7 @@ module OctridevOpenai
   # Emitted when a turn fails.
   class SessionEventAgentSessionTurnFailed
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -222,6 +225,7 @@ module OctridevOpenai
   # Emitted when a turn starts running.
   class SessionEventAgentSessionTurnInProgress
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -287,6 +291,7 @@ module OctridevOpenai
   # Emitted when an item is added to a turn.
   class SessionEventAgentSessionTurnItemAdded
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -357,6 +362,7 @@ module OctridevOpenai
   # Emitted when an output item is complete.
   class SessionEventAgentSessionTurnItemDone
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -426,6 +432,7 @@ module OctridevOpenai
   # Emitted when text is appended to an output text content part.
   class SessionEventAgentSessionTurnOutputTextDelta
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -500,6 +507,7 @@ module OctridevOpenai
   # Emitted when an output text content part is complete.
   class SessionEventAgentSessionTurnOutputTextDone
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -574,6 +582,7 @@ module OctridevOpenai
   # Emitted when a reasoning summary content part is added.
   class SessionEventAgentSessionTurnReasoningSummaryPartAdded
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -651,6 +660,7 @@ module OctridevOpenai
   # Emitted when a reasoning summary part is complete.
   class SessionEventAgentSessionTurnReasoningSummaryPartDone
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',

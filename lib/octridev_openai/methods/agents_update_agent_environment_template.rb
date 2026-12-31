@@ -46,7 +46,7 @@ module OctridevOpenai
         files: nil,
         request_options: nil
       )
-        Validation.validate_length('environment_template_id', environment_template_id, min: 0, max: 1048576)
+        Validation.validate_length('environment_template_id', environment_template_id, min: 0, max: 1_048_576)
 
         Validation.if_given(name) { Validation.validate_length('name', name, min: 1, max: 256) }
 
@@ -55,7 +55,7 @@ module OctridevOpenai
         end
 
         Validation.if_given(capability_directories) do
-          Validation.validate_items('capability_directories', capability_directories, min: 0, max: 16384)
+          Validation.validate_items('capability_directories', capability_directories, min: 0, max: 16_384)
         end
 
         Validation.if_given(skills) { Validation.validate_items('skills', skills, min: 0, max: 200) }
@@ -112,7 +112,7 @@ module OctridevOpenai
         environment_template_id:,
         request_options: nil
       )
-        Validation.validate_length('environment_template_id', environment_template_id, min: 0, max: 1048576)
+        Validation.validate_length('environment_template_id', environment_template_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'DELETE',

@@ -12,6 +12,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -70,6 +71,7 @@ module OctridevOpenai
   # A response to an MCP approval request.
   class MCPApprovalResponse
     include Item
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -129,6 +131,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',

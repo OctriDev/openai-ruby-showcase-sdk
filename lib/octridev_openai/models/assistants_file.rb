@@ -8,7 +8,7 @@ module OctridevOpenai
   module FileSearchRanker
     AUTO = 'auto'
     DEFAULT_2024_08_21 = 'default_2024_08_21'
-    VALUES = ['auto', 'default_2024_08_21'].freeze
+    VALUES = %w[auto default_2024_08_21].freeze
     def self.from_value(value)
       value
     end

@@ -10,8 +10,7 @@ module OctridevOpenai
       file_ids: 'file_ids'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] Overrides the list of file IDs made available to
@@ -42,8 +41,7 @@ module OctridevOpenai
       vector_store_ids: 'vector_store_ids'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] Overrides the vector store attached to this
@@ -146,7 +144,12 @@ module OctridevOpenai
       response_format
     ].freeze
 
-    attr_reader :reasoning_effort, :name, :description, :instructions, :temperature, :top_p,
+    attr_reader :reasoning_effort,
+                :name,
+                :description,
+                :instructions,
+                :temperature,
+                :top_p,
                 :response_format
     # @return [Object] ID of the model to use. You can use the List models API to
     #   see all of your available models, or see our Model overview for descriptions
@@ -196,6 +199,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -290,8 +294,7 @@ module OctridevOpenai
       file_ids: 'file_ids'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] A list of file IDs made available to the
@@ -322,8 +325,7 @@ module OctridevOpenai
       vector_store_ids: 'vector_store_ids'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] The vector store attached to this thread. There

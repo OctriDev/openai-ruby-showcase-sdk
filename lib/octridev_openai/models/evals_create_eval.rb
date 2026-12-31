@@ -16,6 +16,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -142,6 +143,7 @@ module OctridevOpenai
   class CreateEvalResponsesRunDataSource
     include CreateEvalRunRequestDataSource
     include EvalRunDataSource
+
     FIELDS = {
       type: 'type',
       input_messages: 'input_messages',
@@ -221,8 +223,7 @@ module OctridevOpenai
       content: 'content'
     }.freeze
     REQUIRED_FIELDS = %i[role content].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The role of the message (e.g. "system", "assistant",
@@ -336,6 +337,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -384,6 +386,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -454,6 +457,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -470,6 +474,7 @@ module OctridevOpenai
   # Deprecated in favor of LogsDataSourceConfig.
   class CreateEvalStoredCompletionsDataSourceConfig
     include CreateEvalRequestDataSourceConfig
+
     FIELDS = {
       type: 'type',
       metadata: 'metadata'

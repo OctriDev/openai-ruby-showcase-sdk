@@ -9,7 +9,7 @@ module OctridevOpenai
     AUTO = 'auto'
     CONCISE = 'concise'
     DETAILED = 'detailed'
-    VALUES = ['auto', 'concise', 'detailed'].freeze
+    VALUES = %w[auto concise detailed].freeze
     def self.from_value(value)
       value
     end
@@ -19,7 +19,7 @@ module OctridevOpenai
     AUTO = 'auto'
     CURRENT_TURN = 'current_turn'
     ALL_TURNS = 'all_turns'
-    VALUES = ['auto', 'current_turn', 'all_turns'].freeze
+    VALUES = %w[auto current_turn all_turns].freeze
     def self.from_value(value)
       value
     end
@@ -29,7 +29,7 @@ module OctridevOpenai
     AUTO = 'auto'
     CONCISE = 'concise'
     DETAILED = 'detailed'
-    VALUES = ['auto', 'concise', 'detailed'].freeze
+    VALUES = %w[auto concise detailed].freeze
     def self.from_value(value)
       value
     end

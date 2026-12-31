@@ -9,6 +9,7 @@ module OctridevOpenai
   class McpCallItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -81,7 +82,7 @@ module OctridevOpenai
   module McpConnectionOriginParam
     SERVICE = 'service'
     ENVIRONMENT = 'environment'
-    VALUES = ['service', 'environment'].freeze
+    VALUES = %w[service environment].freeze
     def self.from_value(value)
       value
     end
@@ -90,7 +91,7 @@ module OctridevOpenai
   module McpConnectionOriginResource
     SERVICE = 'service'
     ENVIRONMENT = 'environment'
-    VALUES = ['service', 'environment'].freeze
+    VALUES = %w[service environment].freeze
     def self.from_value(value)
       value
     end
@@ -99,6 +100,7 @@ module OctridevOpenai
   module McpTransportConfigParam
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'http' => McpTransportConfigParamHttp, 'stdio' => McpTransportConfigParamStdio }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -116,6 +118,7 @@ module OctridevOpenai
   # Connects to an MCP server over HTTP.
   class McpTransportConfigParamHttp
     include McpTransportConfigParam
+
     FIELDS = {
       type: 'type',
       server_url: 'server_url',
@@ -176,6 +179,7 @@ module OctridevOpenai
   # Starts an MCP server as a local process.
   class McpTransportConfigParamStdio
     include McpTransportConfigParam
+
     FIELDS = {
       type: 'type',
       command: 'command',
@@ -243,6 +247,7 @@ module OctridevOpenai
   module McpTransportResource
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'http' => McpTransportResourceHttp, 'stdio' => McpTransportResourceStdio }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -260,6 +265,7 @@ module OctridevOpenai
   # Connects to an MCP server over HTTP.
   class McpTransportResourceHttp
     include McpTransportResource
+
     FIELDS = {
       type: 'type',
       server_url: 'server_url'
@@ -313,6 +319,7 @@ module OctridevOpenai
   # Starts an MCP server as a local process.
   class McpTransportResourceStdio
     include McpTransportResource
+
     FIELDS = {
       type: 'type',
       command: 'command',

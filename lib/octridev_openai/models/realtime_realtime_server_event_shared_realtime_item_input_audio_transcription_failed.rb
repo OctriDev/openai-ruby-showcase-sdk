@@ -10,6 +10,7 @@ module OctridevOpenai
   # `error` events so that the client can identify the related Item.
   class RealtimeServerEventConversationItemInputAudioTranscriptionFailed
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -79,6 +80,7 @@ module OctridevOpenai
   # item.
   class RealtimeServerEventConversationItemInputAudioTranscriptionSegment
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -158,6 +160,7 @@ module OctridevOpenai
   # full content of the Item, including audio data.
   class RealtimeServerEventConversationItemRetrieved
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -223,6 +226,7 @@ module OctridevOpenai
   # heard by the user.
   class RealtimeServerEventConversationItemTruncated
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -293,8 +297,7 @@ module OctridevOpenai
       event_id: 'event_id'
     }.freeze
     REQUIRED_FIELDS = %i[type message].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[code param event_id].freeze
 
     attr_reader :code, :param, :event_id
@@ -328,6 +331,7 @@ module OctridevOpenai
   class RealtimeServerEventError
     include RealtimeServerEvent
     include RealtimeTranslationServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -387,6 +391,7 @@ module OctridevOpenai
   # `input_audio_buffer.clear` event.
   class RealtimeServerEventInputAudioBufferCleared
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type'
@@ -443,6 +448,7 @@ module OctridevOpenai
   # event will also be sent to the client.
   class RealtimeServerEventInputAudioBufferCommitted
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -504,6 +510,7 @@ module OctridevOpenai
   # UTC Unix Timestamp that the server received the event.
   class RealtimeServerEventInputAudioBufferDtmfEventReceived
     include RealtimeServerEvent
+
     FIELDS = {
       type: 'type',
       event: 'event',
@@ -566,6 +573,7 @@ module OctridevOpenai
   # property is the ID of the user message item that will be…
   class RealtimeServerEventInputAudioBufferSpeechStarted
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -631,6 +639,7 @@ module OctridevOpenai
   # event with the user message item that is created from the audio buffer.
   class RealtimeServerEventInputAudioBufferSpeechStopped
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',

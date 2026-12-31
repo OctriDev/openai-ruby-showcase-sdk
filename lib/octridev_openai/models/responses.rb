@@ -15,10 +15,10 @@ module OctridevOpenai
     CONTEXT_COMPACTED = 'context_compacted'
     INPUT_CHANGED = 'input_changed'
     SERVICE_TIER_CHANGED = 'service_tier_changed'
-    VALUES = [
-      'model_changed', 'prompt_cache_key_changed', 'tools_changed', 'text_format_changed',
-      'reasoning_effort_changed', 'verbosity_changed', 'context_compacted', 'input_changed',
-      'service_tier_changed'
+    VALUES = %w[
+      model_changed prompt_cache_key_changed tools_changed text_format_changed
+      reasoning_effort_changed verbosity_changed context_compacted input_changed
+      service_tier_changed
     ].freeze
     def self.from_value(value)
       value
@@ -31,8 +31,7 @@ module OctridevOpenai
       compact_threshold: 'compact_threshold'
     }.freeze
     REQUIRED_FIELDS = %i[type].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[compact_threshold].freeze
 
     attr_reader :compact_threshold
@@ -62,7 +61,7 @@ module OctridevOpenai
   module CreateResponseTruncationPreset
     AUTO = 'auto'
     DISABLED = 'disabled'
-    VALUES = ['auto', 'disabled'].freeze
+    VALUES = %w[auto disabled].freeze
     def self.from_value(value)
       value
     end
@@ -167,10 +166,24 @@ module OctridevOpenai
       context_management max_output_tokens
     ].freeze
 
-    attr_reader :temperature, :top_p, :safety_identifier, :prompt_cache_key, :prompt_cache_retention,
-                :previous_response_id, :background, :max_tool_calls, :service_tier, :truncation,
-                :reasoning, :parallel_tool_calls, :store, :instructions, :moderation, :stream,
-                :conversation, :max_output_tokens
+    attr_reader :temperature,
+                :top_p,
+                :safety_identifier,
+                :prompt_cache_key,
+                :prompt_cache_retention,
+                :previous_response_id,
+                :background,
+                :max_tool_calls,
+                :service_tier,
+                :truncation,
+                :reasoning,
+                :parallel_tool_calls,
+                :store,
+                :instructions,
+                :moderation,
+                :stream,
+                :conversation,
+                :max_output_tokens
     # @return [Metadata] Set of 16 key-value pairs that can be attached to an
     #   object. This can be useful for storing additional information about the
     #   object in a structured format, and querying for objects via API or the
@@ -266,7 +279,7 @@ module OctridevOpenai
     STANDARD = 'standard'
     DAYBREAK_BLUE = 'daybreak_blue'
     DAYBREAK_RED = 'daybreak_red'
-    VALUES = ['standard', 'daybreak_blue', 'daybreak_red'].freeze
+    VALUES = %w[standard daybreak_blue daybreak_red].freeze
     def self.from_value(value)
       value
     end
@@ -275,7 +288,7 @@ module OctridevOpenai
   module ListInputItemsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -294,8 +307,7 @@ module OctridevOpenai
       stderr: 'stderr'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The stdout delta that was emitted.
@@ -324,6 +336,7 @@ module OctridevOpenai
   module ToolsArray
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::Tool.from_hash(item) }
     end
   end
@@ -331,7 +344,7 @@ module OctridevOpenai
   module TruncationEnum
     AUTO = 'auto'
     DISABLED = 'disabled'
-    VALUES = ['auto', 'disabled'].freeze
+    VALUES = %w[auto disabled].freeze
     def self.from_value(value)
       value
     end

@@ -37,35 +37,34 @@ module OctridevOpenai
       'custom_tool_call_output' => -> { BetaCustomToolCallOutput },
       'custom_tool_call' => -> { BetaCustomToolCall }
     }.freeze
-    UNDECIDED_VARIANTS = (
-      [
-        -> { BetaInputMessage },
-        -> { BetaOutputMessage },
-        -> { BetaComputerCallOutputItemParam },
-        -> { BetaWebSearchToolCall },
-        -> { BetaFunctionToolCall },
-        -> { BetaFunctionCallOutputItemParam },
-        -> { BetaMultiAgentCallItemParam },
-        -> { BetaMultiAgentCallOutputItemParam },
-        -> { BetaToolSearchCallItemParam },
-        -> { BetaToolSearchOutputItemParam },
-        -> { BetaAdditionalToolsItemParam },
-        -> { BetaResponseConfigurationUpdateItemParam },
-        -> { BetaCompactionSummaryItemParam },
-        -> { BetaLocalShellToolCall },
-        -> { BetaLocalShellToolCallOutput },
-        -> { BetaFunctionShellCallItemParam },
-        -> { BetaFunctionShellCallOutputItemParam },
-        -> { BetaApplyPatchToolCallOutputItemParam },
-        -> { BetaMCPListTools },
-        -> { BetaMCPApprovalRequest },
-        -> { BetaMCPToolCall },
-        -> { BetaCustomToolCallOutput }
-      ]
-    ).freeze
+    UNDECIDED_VARIANTS = [
+      -> { BetaInputMessage },
+      -> { BetaOutputMessage },
+      -> { BetaComputerCallOutputItemParam },
+      -> { BetaWebSearchToolCall },
+      -> { BetaFunctionToolCall },
+      -> { BetaFunctionCallOutputItemParam },
+      -> { BetaMultiAgentCallItemParam },
+      -> { BetaMultiAgentCallOutputItemParam },
+      -> { BetaToolSearchCallItemParam },
+      -> { BetaToolSearchOutputItemParam },
+      -> { BetaAdditionalToolsItemParam },
+      -> { BetaResponseConfigurationUpdateItemParam },
+      -> { BetaCompactionSummaryItemParam },
+      -> { BetaLocalShellToolCall },
+      -> { BetaLocalShellToolCallOutput },
+      -> { BetaFunctionShellCallItemParam },
+      -> { BetaFunctionShellCallOutputItemParam },
+      -> { BetaApplyPatchToolCallOutputItemParam },
+      -> { BetaMCPListTools },
+      -> { BetaMCPApprovalRequest },
+      -> { BetaMCPToolCall },
+      -> { BetaCustomToolCallOutput }
+    ].freeze
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -124,6 +123,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -148,6 +148,7 @@ module OctridevOpenai
   # An internal identifier for an item to reference.
   class BetaItemReferenceParam
     include BetaInputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -221,35 +222,34 @@ module OctridevOpenai
       'custom_tool_call' => -> { BetaCustomToolCallResource },
       'custom_tool_call_output' => -> { BetaCustomToolCallOutputResource }
     }.freeze
-    UNDECIDED_VARIANTS = (
-      [
-        -> { BetaInputMessageResource },
-        -> { BetaOutputMessage },
-        -> { BetaComputerToolCallOutputResource },
-        -> { BetaWebSearchToolCall },
-        -> { BetaFunctionToolCallResource },
-        -> { BetaFunctionToolCallOutputResource },
-        -> { BetaMultiAgentCall },
-        -> { BetaMultiAgentCallOutput },
-        -> { BetaToolSearchCall },
-        -> { BetaToolSearchOutput },
-        -> { BetaAdditionalTools },
-        -> { BetaResponseConfigurationUpdate },
-        -> { BetaProgramOutput },
-        -> { BetaCompactionBody },
-        -> { BetaImageGenToolCall },
-        -> { BetaLocalShellToolCall },
-        -> { BetaLocalShellToolCallOutput },
-        -> { BetaApplyPatchToolCallOutput },
-        -> { BetaMCPListTools },
-        -> { BetaMCPApprovalRequest },
-        -> { BetaMCPToolCall },
-        -> { BetaCustomToolCallOutputResource }
-      ]
-    ).freeze
+    UNDECIDED_VARIANTS = [
+      -> { BetaInputMessageResource },
+      -> { BetaOutputMessage },
+      -> { BetaComputerToolCallOutputResource },
+      -> { BetaWebSearchToolCall },
+      -> { BetaFunctionToolCallResource },
+      -> { BetaFunctionToolCallOutputResource },
+      -> { BetaMultiAgentCall },
+      -> { BetaMultiAgentCallOutput },
+      -> { BetaToolSearchCall },
+      -> { BetaToolSearchOutput },
+      -> { BetaAdditionalTools },
+      -> { BetaResponseConfigurationUpdate },
+      -> { BetaProgramOutput },
+      -> { BetaCompactionBody },
+      -> { BetaImageGenToolCall },
+      -> { BetaLocalShellToolCall },
+      -> { BetaLocalShellToolCallOutput },
+      -> { BetaApplyPatchToolCallOutput },
+      -> { BetaMCPListTools },
+      -> { BetaMCPApprovalRequest },
+      -> { BetaMCPToolCall },
+      -> { BetaCustomToolCallOutputResource }
+    ].freeze
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

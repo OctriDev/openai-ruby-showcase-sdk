@@ -10,6 +10,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -61,6 +62,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -112,6 +114,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -162,6 +165,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type',
       name: 'name'
@@ -215,6 +219,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -267,6 +272,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -318,6 +324,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -369,6 +376,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -420,6 +428,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -471,6 +480,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type'
     }.freeze

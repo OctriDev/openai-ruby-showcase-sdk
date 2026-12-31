@@ -11,8 +11,7 @@ module OctridevOpenai
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = %i[enabled].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether the hosted tool is enabled for the project.
@@ -41,8 +40,7 @@ module OctridevOpenai
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = %i[enabled].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether to enable the hosted tool for the project.

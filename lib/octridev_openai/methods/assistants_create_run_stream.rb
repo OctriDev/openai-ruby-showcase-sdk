@@ -93,39 +93,42 @@ module OctridevOpenai
         request_options: nil,
         &block
       )
-        return enum_for(
-          __method__,
-          config: config,
-          thread_id: thread_id,
-          assistant_id: assistant_id,
-          include: include,
-          model: model,
-          reasoning_effort: reasoning_effort,
-          instructions: instructions,
-          additional_instructions: additional_instructions,
-          additional_messages: additional_messages,
-          tools: tools,
-          metadata: metadata,
-          temperature: temperature,
-          top_p: top_p,
-          max_prompt_tokens: max_prompt_tokens,
-          max_completion_tokens: max_completion_tokens,
-          truncation_strategy: truncation_strategy,
-          tool_choice: tool_choice,
-          parallel_tool_calls: parallel_tool_calls,
-          response_format: response_format,
-          request_options: request_options
-        ) unless block
+        unless block
+          return enum_for(
+            __method__,
+            config: config,
+            thread_id: thread_id,
+            assistant_id: assistant_id,
+            include: include,
+            model: model,
+            reasoning_effort: reasoning_effort,
+            instructions: instructions,
+            additional_instructions: additional_instructions,
+            additional_messages: additional_messages,
+            tools: tools,
+            metadata: metadata,
+            temperature: temperature,
+            top_p: top_p,
+            max_prompt_tokens: max_prompt_tokens,
+            max_completion_tokens: max_completion_tokens,
+            truncation_strategy: truncation_strategy,
+            tool_choice: tool_choice,
+            parallel_tool_calls: parallel_tool_calls,
+            response_format: response_format,
+            request_options: request_options
+          )
+        end
         SdkClient.stream(
-          'POST', [
+          'POST',
+          [
             '/threads/',
             SdkClient.encode_path_segment(thread_id, name: 'thread_id'),
             '/runs'
           ].join,
           config: config,
           query: {
-          'include[]' => QueryValue.new(include, style: 'form', explode: true)
-        },
+            'include[]' => QueryValue.new(include, style: 'form', explode: true)
+          },
           body: {
             'assistant_id' => assistant_id,
             'model' => model,
@@ -151,12 +154,13 @@ module OctridevOpenai
           content_type: 'application/json',
           operation_id: 'create_run_stream',
           stream_format: :sse,
-          stream_media_type: "text/event-stream",
+          stream_media_type: 'text/event-stream',
           request_options: request_options,
           errors: { '429' => ::OctridevOpenai::ErrorResponse },
           declares_error: true
         ).each do |ev|
           break if ev.data == '[DONE]'
+
           decoded = JSON.parse(ev.data)
           block.call(SdkClient.decode_event(decoded, ::OctridevOpenai::AssistantStreamEvent))
         end
@@ -383,10 +387,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -419,10 +426,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListRunStepsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end

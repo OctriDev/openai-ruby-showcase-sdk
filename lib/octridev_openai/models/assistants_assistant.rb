@@ -10,8 +10,7 @@ module OctridevOpenai
       file_ids: 'file_ids'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] A list of file IDs made available to the
@@ -42,8 +41,7 @@ module OctridevOpenai
       vector_store_ids: 'vector_store_ids'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] The ID of the vector store attached to this
@@ -214,6 +212,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -230,6 +229,7 @@ module OctridevOpenai
   module AssistantStreamEvent
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'error' => ErrorEvent, 'done' => DoneEvent }
       type = mapping[hash['event']]
       return type.from_hash(hash) if type
@@ -312,6 +312,7 @@ module OctridevOpenai
     include CreateRunRequestToolsItem
     include CreateThreadAndRunRequestToolsItem
     include ModifyAssistantRequestToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -406,6 +407,7 @@ module OctridevOpenai
     include CreateRunRequestToolsItem
     include CreateThreadAndRunRequestToolsItem
     include ModifyAssistantRequestToolsItem
+
     FIELDS = {
       type: 'type',
       file_search: 'file_search'
@@ -463,6 +465,7 @@ module OctridevOpenai
   class AssistantToolsFileSearchTypeOnly
     include MessageObjectAttachmentsItemToolsItem
     include CreateMessageRequestAttachmentsItemToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -517,6 +520,7 @@ module OctridevOpenai
     include CreateRunRequestToolsItem
     include CreateThreadAndRunRequestToolsItem
     include ModifyAssistantRequestToolsItem
+
     FIELDS = {
       type: 'type',
       function: 'function'

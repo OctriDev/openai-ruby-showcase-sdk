@@ -8,6 +8,7 @@ module OctridevOpenai
   # References an image URL in the content of a message.
   class MessageDeltaContentImageUrlObject
     include MessageDeltaObjectDeltaContentItem
+
     FIELDS = {
       index: 'index',
       type: 'type',
@@ -52,7 +53,7 @@ module OctridevOpenai
     AUTO = 'auto'
     LOW = 'low'
     HIGH = 'high'
-    VALUES = ['auto', 'low', 'high'].freeze
+    VALUES = %w[auto low high].freeze
     def self.from_value(value)
       value
     end
@@ -75,6 +76,7 @@ module OctridevOpenai
   # The refusal content that is part of a message.
   class MessageDeltaContentRefusalObject
     include MessageDeltaObjectDeltaContentItem
+
     FIELDS = {
       index: 'index',
       type: 'type',
@@ -132,8 +134,7 @@ module OctridevOpenai
       quote: 'quote'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the specific File the citation is from.
@@ -164,6 +165,7 @@ module OctridevOpenai
   # the assistant uses the "file_search" tool to search files.
   class MessageDeltaContentTextAnnotationsFileCitationObject
     include MessageDeltaContentTextObjectTextAnnotationsItem
+
     FIELDS = {
       index: 'index',
       type: 'type',
@@ -229,8 +231,7 @@ module OctridevOpenai
       file_id: 'file_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the file that was generated.
@@ -258,6 +259,7 @@ module OctridevOpenai
   # `code_interpreter` tool to generate a file.
   class MessageDeltaContentTextAnnotationsFilePathObject
     include MessageDeltaContentTextObjectTextAnnotationsItem
+
     FIELDS = {
       index: 'index',
       type: 'type',
@@ -356,6 +358,7 @@ module OctridevOpenai
   # The text content that is part of a message.
   class MessageDeltaContentTextObject
     include MessageDeltaObjectDeltaContentItem
+
     FIELDS = {
       index: 'index',
       type: 'type',
@@ -418,6 +421,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -523,7 +527,7 @@ module OctridevOpenai
   module MessageDeltaObjectDeltaRole
     USER = 'user'
     ASSISTANT = 'assistant'
-    VALUES = ['user', 'assistant'].freeze
+    VALUES = %w[user assistant].freeze
     def self.from_value(value)
       value
     end
@@ -547,6 +551,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

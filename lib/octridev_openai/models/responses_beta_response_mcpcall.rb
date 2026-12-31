@@ -9,6 +9,7 @@ module OctridevOpenai
   # tool call.
   class BetaResponseMCPCallArgumentsDeltaEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -80,6 +81,7 @@ module OctridevOpenai
   # Emitted when the arguments for an MCP tool call are finalized.
   class BetaResponseMCPCallArgumentsDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -151,6 +153,7 @@ module OctridevOpenai
   # Emitted when an MCP tool call has completed successfully.
   class BetaResponseMCPCallCompletedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -216,6 +219,7 @@ module OctridevOpenai
   # Emitted when an MCP tool call has failed.
   class BetaResponseMCPCallFailedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -281,6 +285,7 @@ module OctridevOpenai
   # Emitted when an MCP tool call is in progress.
   class BetaResponseMCPCallInProgressEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

@@ -98,8 +98,13 @@ module OctridevOpenai
       prompt_cache_options service_tier
     ].freeze
 
-    attr_reader :input, :previous_response_id, :instructions, :prompt_cache_key,
-                :prompt_cache_retention, :prompt_cache_options, :service_tier
+    attr_reader :input,
+                :previous_response_id,
+                :instructions,
+                :prompt_cache_key,
+                :prompt_cache_retention,
+                :prompt_cache_options,
+                :service_tier
     # @return [BetaModelIdsCompaction] Model ID used to generate the response,
     #   like `gpt-6-astra`. OpenAI offers a wide range of models with different
     #   capabilities, performance characteristics, and price points. Refer to the

@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when there is a partial refusal text.
   class ResponseRefusalDeltaEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -76,6 +77,7 @@ module OctridevOpenai
   # Emitted when refusal text is finalized.
   class ResponseRefusalDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',

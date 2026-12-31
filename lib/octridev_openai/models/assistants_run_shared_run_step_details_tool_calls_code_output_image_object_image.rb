@@ -10,8 +10,7 @@ module OctridevOpenai
       file_id: 'file_id'
     }.freeze
     REQUIRED_FIELDS = %i[file_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The file ID of the image.
@@ -37,6 +36,7 @@ module OctridevOpenai
 
   class RunStepDetailsToolCallsCodeOutputImageObject
     include RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem
+
     FIELDS = {
       type: 'type',
       image: 'image'
@@ -91,6 +91,7 @@ module OctridevOpenai
   # Text output from the Code Interpreter tool call as part of a run step.
   class RunStepDetailsToolCallsCodeOutputLogsObject
     include RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem
+
     FIELDS = {
       type: 'type',
       logs: 'logs'
@@ -184,6 +185,7 @@ module OctridevOpenai
 
   class RunStepDetailsToolCallsFileSearchObject
     include RunStepDetailsToolCallsObjectToolCallsItem
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -379,8 +381,7 @@ module OctridevOpenai
       output: 'output'
     }.freeze
     REQUIRED_FIELDS = %i[name arguments output].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[output].freeze
 
     attr_reader :output
@@ -409,6 +410,7 @@ module OctridevOpenai
 
   class RunStepDetailsToolCallsFunctionObject
     include RunStepDetailsToolCallsObjectToolCallsItem
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -469,6 +471,7 @@ module OctridevOpenai
   # Details of the tool call.
   class RunStepDetailsToolCallsObject
     include RunStepObjectStepDetails
+
     FIELDS = {
       type: 'type',
       tool_calls: 'tool_calls'
@@ -532,6 +535,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -693,7 +697,7 @@ module OctridevOpenai
   module RunStepObjectLastErrorCode
     SERVER_ERROR = 'server_error'
     RATE_LIMIT_EXCEEDED = 'rate_limit_exceeded'
-    VALUES = ['server_error', 'rate_limit_exceeded'].freeze
+    VALUES = %w[server_error rate_limit_exceeded].freeze
     def self.from_value(value)
       value
     end

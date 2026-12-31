@@ -22,6 +22,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -44,6 +45,7 @@ module OctridevOpenai
   # `error` event will be sent.
   class RealtimeClientEventConversationItemCreate
     include RealtimeClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -115,6 +117,7 @@ module OctridevOpenai
   # the server will respond with an error.
   class RealtimeClientEventConversationItemDelete
     include RealtimeClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -176,6 +179,7 @@ module OctridevOpenai
   # error.
   class RealtimeClientEventConversationItemRetrieve
     include RealtimeClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -238,6 +242,7 @@ module OctridevOpenai
   # hasn't been heard by the user. If…
   class RealtimeClientEventConversationItemTruncate
     include RealtimeClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -310,6 +315,7 @@ module OctridevOpenai
   # When Server VAD is disabled,…
   class RealtimeClientEventInputAudioBufferAppend
     include RealtimeClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -368,6 +374,7 @@ module OctridevOpenai
   # respond with an `input_audio_buffer.cleared` event.
   class RealtimeClientEventInputAudioBufferClear
     include RealtimeClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type'
@@ -427,6 +434,7 @@ module OctridevOpenai
   # a response from the model. The…
   class RealtimeClientEventInputAudioBufferCommit
     include RealtimeClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type'
@@ -484,6 +492,7 @@ module OctridevOpenai
   # response. Learn more.
   class RealtimeClientEventOutputAudioBufferClear
     include RealtimeClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type'
@@ -541,6 +550,7 @@ module OctridevOpenai
   # error will be returned the session will remain unaffected.
   class RealtimeClientEventResponseCancel
     include RealtimeClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -604,6 +614,7 @@ module OctridevOpenai
   # finally a `response.done` event…
   class RealtimeClientEventResponseCreate
     include RealtimeClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -670,6 +681,7 @@ module OctridevOpenai
   # field like `instructions`, pass an…
   class RealtimeClientEventSessionUpdate
     include RealtimeClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',

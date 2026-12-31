@@ -8,7 +8,7 @@ module OctridevOpenai
   module ModelResponsePropertiesPromptCacheRetentionPreset
     IN_MEMORY = 'in_memory'
     V_24_H = '24h'
-    VALUES = ['in_memory', '24h'].freeze
+    VALUES = %w[in_memory 24h].freeze
     def self.from_value(value)
       value
     end
@@ -262,8 +262,15 @@ module OctridevOpenai
       max_tokens count prediction seed stream_options
     ].freeze
 
-    attr_reader :temperature, :top_p, :safety_identifier, :prompt_cache_key, :prompt_cache_retention,
-                :service_tier, :verbosity, :reasoning_effort, :moderation
+    attr_reader :temperature,
+                :top_p,
+                :safety_identifier,
+                :prompt_cache_key,
+                :prompt_cache_retention,
+                :service_tier,
+                :verbosity,
+                :reasoning_effort,
+                :moderation
     # @return [Metadata] Set of 16 key-value pairs that can be attached to an
     #   object. This can be useful for storing additional information about the
     #   object in a structured format, and querying for objects via API or the
@@ -436,7 +443,7 @@ module OctridevOpenai
     FLAC = 'flac'
     OPUS = 'opus'
     PCM16 = 'pcm16'
-    VALUES = ['wav', 'aac', 'mp3', 'flac', 'opus', 'pcm16'].freeze
+    VALUES = %w[wav aac mp3 flac opus pcm16].freeze
     def self.from_value(value)
       value
     end
@@ -445,7 +452,7 @@ module OctridevOpenai
   module CreateChatCompletionRequestFunctionCallPreset
     NONE = 'none'
     AUTO = 'auto'
-    VALUES = ['none', 'auto'].freeze
+    VALUES = %w[none auto].freeze
     def self.from_value(value)
       value
     end
@@ -647,7 +654,7 @@ module OctridevOpenai
     TOOL_CALLS = 'tool_calls'
     CONTENT_FILTER = 'content_filter'
     FUNCTION_CALL = 'function_call'
-    VALUES = ['stop', 'length', 'tool_calls', 'content_filter', 'function_call'].freeze
+    VALUES = %w[stop length tool_calls content_filter function_call].freeze
     def self.from_value(value)
       value
     end

@@ -10,8 +10,7 @@ module OctridevOpenai
       stream_id: 'stream_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The WebSocket lane that emitted this event. This field is

@@ -7,6 +7,7 @@
 module OctridevOpenai
   class InputMessageResource
     include ItemResource
+
     FIELDS = {
       type: 'type',
       role: 'role',
@@ -68,6 +69,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
       return hash.map { |item| InputItem.from_hash(item) } if hash.is_a?(::Array)
+
       raise SdkValidationError.new('InputParam', 'variant', "Could not deserialize InputParam from #{hash.inspect}")
     end
   end

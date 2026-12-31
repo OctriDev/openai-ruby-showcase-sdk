@@ -12,8 +12,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[name].freeze
 
     # @return [Hash] Replaces all metadata. Omit to leave unchanged, or pass {} to

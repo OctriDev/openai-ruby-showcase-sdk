@@ -8,6 +8,7 @@ module OctridevOpenai
   # Constrains the tools available to the model to a pre-defined set.
   class ToolChoiceAllowed
     include ToolChoiceParam
+
     FIELDS = {
       type: 'type',
       mode: 'mode',
@@ -60,7 +61,7 @@ module OctridevOpenai
   module ToolChoiceAllowedMode
     AUTO = 'auto'
     REQUIRED = 'required'
-    VALUES = ['auto', 'required'].freeze
+    VALUES = %w[auto required].freeze
     def self.from_value(value)
       value
     end
@@ -79,6 +80,7 @@ module OctridevOpenai
   # Use this option to force the model to call a specific custom tool.
   class ToolChoiceCustom
     include ToolChoiceParam
+
     FIELDS = {
       type: 'type',
       name: 'name'
@@ -147,6 +149,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return ToolChoiceOptions.from_value(hash) if hash.is_a?(::String)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -164,6 +167,7 @@ module OctridevOpenai
   # Learn more about built-in tools.
   class ToolChoiceTypes
     include ToolChoiceParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -208,9 +212,9 @@ module OctridevOpenai
     WEB_SEARCH_PREVIEW_2025_03_11 = 'web_search_preview_2025_03_11'
     IMAGE_GENERATION = 'image_generation'
     CODE_INTERPRETER = 'code_interpreter'
-    VALUES = [
-      'file_search', 'web_search_preview', 'computer', 'computer_use_preview', 'computer_use',
-      'web_search_preview_2025_03_11', 'image_generation', 'code_interpreter'
+    VALUES = %w[
+      file_search web_search_preview computer computer_use_preview computer_use
+      web_search_preview_2025_03_11 image_generation code_interpreter
     ].freeze
     def self.from_value(value)
       return value if VALUES.include?(value)

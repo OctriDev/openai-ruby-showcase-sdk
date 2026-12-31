@@ -12,8 +12,7 @@ module OctridevOpenai
       input: 'input'
     }.freeze
     REQUIRED_FIELDS = %i[name input].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the custom tool to call.
@@ -42,6 +41,7 @@ module OctridevOpenai
   # A call to a custom tool created by the model.
   class ChatCompletionMessageCustomToolCall
     include ChatCompletionMessageToolCallsItem
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -105,8 +105,7 @@ module OctridevOpenai
       detail: 'detail'
     }.freeze
     REQUIRED_FIELDS = %i[url].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[detail].freeze
 
     attr_reader :url, :detail
@@ -135,8 +134,7 @@ module OctridevOpenai
       format: 'format'
     }.freeze
     REQUIRED_FIELDS = %i[data format].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :data, :format
@@ -166,8 +164,7 @@ module OctridevOpenai
       file_id: 'file_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[file_data filename file_id].freeze
 
     attr_reader :file_data, :filename, :file_id
@@ -277,6 +274,7 @@ module OctridevOpenai
   # An object representing a list of chat completion messages.
   class ChatCompletionMessageList
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -336,7 +334,7 @@ module OctridevOpenai
     IMAGE_URL = 'image_url'
     INPUT_AUDIO = 'input_audio'
     FILE = 'file'
-    VALUES = ['text', 'image_url', 'input_audio', 'file'].freeze
+    VALUES = %w[text image_url input_audio file].freeze
     def self.from_value(value)
       value
     end
@@ -349,7 +347,7 @@ module OctridevOpenai
     SYSTEM = 'system'
     FUNCTION = 'function'
     DEVELOPER = 'developer'
-    VALUES = ['user', 'assistant', 'tool', 'system', 'function', 'developer'].freeze
+    VALUES = %w[user assistant tool system function developer].freeze
     def self.from_value(value)
       value
     end
@@ -370,8 +368,7 @@ module OctridevOpenai
       arguments: 'arguments'
     }.freeze
     REQUIRED_FIELDS = %i[name arguments].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the function to call.
@@ -403,6 +400,7 @@ module OctridevOpenai
   # A call to a function tool created by the model.
   class ChatCompletionMessageToolCall
     include ChatCompletionMessageToolCallsItem
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -466,8 +464,7 @@ module OctridevOpenai
       arguments: 'arguments'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the function to call.
@@ -550,6 +547,7 @@ module OctridevOpenai
   module ChatCompletionMessageToolCalls
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::ChatCompletionMessageToolCallsItem.from_hash(item) }
     end
   end
@@ -562,6 +560,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

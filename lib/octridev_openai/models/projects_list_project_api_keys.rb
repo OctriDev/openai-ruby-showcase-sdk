@@ -9,7 +9,7 @@ module OctridevOpenai
     ACTIVE = 'active'
     INACTIVE = 'inactive'
     ANY = 'any'
-    VALUES = ['active', 'inactive', 'any'].freeze
+    VALUES = %w[active inactive any].freeze
     def self.from_value(value)
       value
     end
@@ -210,7 +210,7 @@ module OctridevOpenai
   module ProjectApiKeyOwnerType
     USER = 'user'
     SERVICE_ACCOUNT = 'service_account'
-    VALUES = ['user', 'service_account'].freeze
+    VALUES = %w[user service_account].freeze
     def self.from_value(value)
       value
     end
@@ -219,7 +219,7 @@ module OctridevOpenai
   module ProjectApiKeyOwnerProjectAccess
     ACTIVE = 'active'
     INACTIVE = 'inactive'
-    VALUES = ['active', 'inactive'].freeze
+    VALUES = %w[active inactive].freeze
     def self.from_value(value)
       value
     end
@@ -269,6 +269,7 @@ module OctridevOpenai
 
   class ProjectApiKeyListResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -329,8 +330,7 @@ module OctridevOpenai
       role: 'role'
     }.freeze
     REQUIRED_FIELDS = %i[id name created_at role].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The identifier, which can be referenced in API endpoints
@@ -371,8 +371,7 @@ module OctridevOpenai
       role: 'role'
     }.freeze
     REQUIRED_FIELDS = %i[id email name created_at role].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The identifier, which can be referenced in API endpoints
@@ -458,6 +457,7 @@ module OctridevOpenai
 
   class ProjectListResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -512,6 +512,7 @@ module OctridevOpenai
   # Represents the model allowlist or denylist policy for a project.
   class ProjectModelPermissions
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       mode: 'mode',
@@ -564,7 +565,7 @@ module OctridevOpenai
   module ProjectModelPermissionsMode
     ALLOW_LIST = 'allow_list'
     DENY_LIST = 'deny_list'
-    VALUES = ['allow_list', 'deny_list'].freeze
+    VALUES = %w[allow_list deny_list].freeze
     def self.from_value(value)
       value
     end
@@ -664,7 +665,7 @@ module OctridevOpenai
   module ProjectModelPermissionsUpdateRequestMode
     ALLOW_LIST = 'allow_list'
     DENY_LIST = 'deny_list'
-    VALUES = ['allow_list', 'deny_list'].freeze
+    VALUES = %w[allow_list deny_list].freeze
     def self.from_value(value)
       value
     end

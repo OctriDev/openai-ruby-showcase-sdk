@@ -7,6 +7,7 @@
 module OctridevOpenai
   class ContainerAutoParam
     include FunctionShellToolParamEnvironment
+
     FIELDS = {
       type: 'type',
       file_ids: 'file_ids',
@@ -82,6 +83,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -98,6 +100,7 @@ module OctridevOpenai
   module ContainerAutoParamSkillsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'skill_reference' => SkillReferenceParam, 'inline' => InlineSkillParam }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -115,6 +118,7 @@ module OctridevOpenai
   # A citation for a container file used to generate a model response.
   class ContainerFileCitationBody
     include Annotation
+
     FIELDS = {
       type: 'type',
       container_id: 'container_id',
@@ -184,7 +188,7 @@ module OctridevOpenai
     V_4_G = '4g'
     V_16_G = '16g'
     V_64_G = '64g'
-    VALUES = ['1g', '4g', '16g', '64g'].freeze
+    VALUES = %w[1g 4g 16g 64g].freeze
     def self.from_value(value)
       value
     end
@@ -194,6 +198,7 @@ module OctridevOpenai
     include AutoCodeInterpreterToolParamNetworkPolicy
     include ContainerAutoParamNetworkPolicy
     include CreateContainerBodyNetworkPolicy
+
     FIELDS = {
       type: 'type',
       allowed_domains: 'allowed_domains',
@@ -256,6 +261,7 @@ module OctridevOpenai
     include AutoCodeInterpreterToolParamNetworkPolicy
     include ContainerAutoParamNetworkPolicy
     include CreateContainerBodyNetworkPolicy
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -310,8 +316,7 @@ module OctridevOpenai
       value: 'value'
     }.freeze
     REQUIRED_FIELDS = %i[domain name value].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The domain associated with the secret.
@@ -342,6 +347,7 @@ module OctridevOpenai
   class ContainerReferenceParam
     include FunctionShellToolParamEnvironment
     include FunctionShellCallItemParamEnvironment
+
     FIELDS = {
       type: 'type',
       container_id: 'container_id'
@@ -395,6 +401,7 @@ module OctridevOpenai
   # Represents a container created with /v1/containers.
   class ContainerReferenceResource
     include FunctionShellCallEnvironment
+
     FIELDS = {
       type: 'type',
       container_id: 'container_id'

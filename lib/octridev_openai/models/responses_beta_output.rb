@@ -14,6 +14,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -64,6 +65,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -82,6 +84,7 @@ module OctridevOpenai
     include BetaItem
     include BetaItemResource
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -164,7 +167,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -183,6 +186,7 @@ module OctridevOpenai
   module BetaOutputMessageContent
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'output_text' => BetaOutputTextContent, 'refusal' => BetaRefusalContent }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -203,6 +207,7 @@ module OctridevOpenai
     include BetaOutputContent
     include BetaAgentMessageContentItem
     include BetaMessageContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text',
@@ -321,6 +326,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

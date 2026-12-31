@@ -10,8 +10,7 @@ module OctridevOpenai
       file_ids: 'file_ids'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] A list of file IDs made available to the
@@ -210,7 +209,12 @@ module OctridevOpenai
       response_format
     ].freeze
 
-    attr_reader :name, :description, :instructions, :reasoning_effort, :temperature, :top_p,
+    attr_reader :name,
+                :description,
+                :instructions,
+                :reasoning_effort,
+                :temperature,
+                :top_p,
                 :response_format
     # @return [Object] ID of the model to use. You can use the List models API to
     #   see all of your available models, or see our Model overview for descriptions
@@ -292,8 +296,7 @@ module OctridevOpenai
       chunk_overlap_tokens: 'chunk_overlap_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[max_chunk_size_tokens chunk_overlap_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The maximum number of tokens in each chunk. The default
@@ -364,16 +367,17 @@ module OctridevOpenai
 
   module CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
     DISCRIMINATOR_MAPPING = {
-      'auto' => -> {
+      'auto' => lambda {
         CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy
       },
-      'static' => -> {
+      'static' => lambda {
         CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy
       }
     }.freeze
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -422,6 +426,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -533,7 +538,7 @@ module OctridevOpenai
   module CreateMessageRequestRole
     USER = 'user'
     ASSISTANT = 'assistant'
-    VALUES = ['user', 'assistant'].freeze
+    VALUES = %w[user assistant].freeze
     def self.from_value(value)
       value
     end
@@ -547,6 +552,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -569,6 +575,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

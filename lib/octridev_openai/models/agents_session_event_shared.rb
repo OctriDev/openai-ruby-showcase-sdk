@@ -41,43 +41,42 @@ module OctridevOpenai
       'agent.session.turn.reasoning_summary_part.done' => -> { SessionEventAgentSessionTurnReasoningSummaryPartDone },
       'agent.session.turn.reasoning_summary_text.delta' => -> { SessionEventAgentSessionTurnReasoningSummaryTextDelta }
     }.freeze
-    UNDECIDED_VARIANTS = (
-      [
-        -> { SessionEventAgentSessionEnvironmentReady },
-        -> { SessionEventAgentSessionEnvironmentSuspended },
-        -> { SessionEventAgentSessionEnvironmentExpired },
-        -> { SessionEventAgentOutputCommandExecutionOutputDelta },
-        -> { SessionEventAgentSessionCreated },
-        -> { SessionEventAgentSessionTurnCreated },
-        -> { SessionEventAgentSessionTurnInProgress },
-        -> { SessionEventAgentSessionTurnCompleted },
-        -> { SessionEventAgentSessionTurnFailed },
-        -> { SessionEventAgentSessionTurnCancelled },
-        -> { SessionEventAgentSessionTurnItemAdded },
-        -> { SessionEventAgentSessionIdle },
-        -> { SessionEventAgentSessionInProgress },
-        -> { SessionEventAgentSessionRequiresAction },
-        -> { SessionEventAgentSessionFailed },
-        -> { SessionEventAgentSessionEnvironmentPending },
-        -> { SessionEventAgentSessionEnvironmentConnected },
-        -> { SessionEventAgentSessionEnvironmentDisconnected },
-        -> { SessionEventAgentSessionEnvironmentFailed },
-        -> { SessionEventAgentSessionSubagentCreated },
-        -> { SessionEventAgentSessionSubagentActive },
-        -> { SessionEventAgentSessionSubagentClosed },
-        -> { SessionEventAgentSessionTurnItemDone },
-        -> { SessionEventAgentSessionTurnContentPartAdded },
-        -> { SessionEventAgentSessionTurnContentPartDone },
-        -> { SessionEventAgentSessionTurnOutputTextDelta },
-        -> { SessionEventAgentSessionTurnOutputTextDone },
-        -> { SessionEventAgentSessionTurnReasoningSummaryPartAdded },
-        -> { SessionEventAgentSessionTurnReasoningSummaryTextDelta },
-        -> { SessionEventAgentSessionTurnReasoningSummaryTextDone }
-      ]
-    ).freeze
+    UNDECIDED_VARIANTS = [
+      -> { SessionEventAgentSessionEnvironmentReady },
+      -> { SessionEventAgentSessionEnvironmentSuspended },
+      -> { SessionEventAgentSessionEnvironmentExpired },
+      -> { SessionEventAgentOutputCommandExecutionOutputDelta },
+      -> { SessionEventAgentSessionCreated },
+      -> { SessionEventAgentSessionTurnCreated },
+      -> { SessionEventAgentSessionTurnInProgress },
+      -> { SessionEventAgentSessionTurnCompleted },
+      -> { SessionEventAgentSessionTurnFailed },
+      -> { SessionEventAgentSessionTurnCancelled },
+      -> { SessionEventAgentSessionTurnItemAdded },
+      -> { SessionEventAgentSessionIdle },
+      -> { SessionEventAgentSessionInProgress },
+      -> { SessionEventAgentSessionRequiresAction },
+      -> { SessionEventAgentSessionFailed },
+      -> { SessionEventAgentSessionEnvironmentPending },
+      -> { SessionEventAgentSessionEnvironmentConnected },
+      -> { SessionEventAgentSessionEnvironmentDisconnected },
+      -> { SessionEventAgentSessionEnvironmentFailed },
+      -> { SessionEventAgentSessionSubagentCreated },
+      -> { SessionEventAgentSessionSubagentActive },
+      -> { SessionEventAgentSessionSubagentClosed },
+      -> { SessionEventAgentSessionTurnItemDone },
+      -> { SessionEventAgentSessionTurnContentPartAdded },
+      -> { SessionEventAgentSessionTurnContentPartDone },
+      -> { SessionEventAgentSessionTurnOutputTextDelta },
+      -> { SessionEventAgentSessionTurnOutputTextDone },
+      -> { SessionEventAgentSessionTurnReasoningSummaryPartAdded },
+      -> { SessionEventAgentSessionTurnReasoningSummaryTextDelta },
+      -> { SessionEventAgentSessionTurnReasoningSummaryTextDone }
+    ].freeze
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -94,6 +93,7 @@ module OctridevOpenai
   # Emitted when command execution produces an output delta.
   class SessionEventAgentOutputCommandExecutionOutputDelta
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -163,6 +163,7 @@ module OctridevOpenai
   # Emitted when a session is created.
   class SessionEventAgentSessionCreated
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -222,6 +223,7 @@ module OctridevOpenai
   # Emitted when a session environment connects.
   class SessionEventAgentSessionEnvironmentConnected
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -288,6 +290,7 @@ module OctridevOpenai
   # Emitted when a session environment disconnects.
   class SessionEventAgentSessionEnvironmentDisconnected
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -355,6 +358,7 @@ module OctridevOpenai
   # expire.
   class SessionEventAgentSessionEnvironmentExpired
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -421,6 +425,7 @@ module OctridevOpenai
   # Emitted when a session environment fails.
   class SessionEventAgentSessionEnvironmentFailed
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -487,6 +492,7 @@ module OctridevOpenai
   # Emitted while a session environment is being prepared.
   class SessionEventAgentSessionEnvironmentPending
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -553,6 +559,7 @@ module OctridevOpenai
   # Emitted when a hosted session environment is ready to connect.
   class SessionEventAgentSessionEnvironmentReady
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -620,6 +627,7 @@ module OctridevOpenai
   # changes to the previous sandbox's files and processes do not.
   class SessionEventAgentSessionEnvironmentReset
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',

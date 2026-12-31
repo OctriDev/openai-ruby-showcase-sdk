@@ -87,10 +87,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -115,10 +118,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListCertificatesForOrganizationPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end
@@ -409,10 +414,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -439,10 +447,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListCertificatesForProjectPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end

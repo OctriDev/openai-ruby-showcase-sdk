@@ -14,6 +14,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -31,7 +32,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -41,6 +42,7 @@ module OctridevOpenai
   class FunctionCallOutputItemParam
     include Item
     include ResponseSteerInputItem
+
     FIELDS = {
       id: 'id',
       call_id: 'call_id',
@@ -114,6 +116,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -131,7 +134,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -141,7 +144,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -197,6 +200,7 @@ module OctridevOpenai
   module FunctionParameters
     def self.from_hash(value)
       return nil if value.nil?
+
       value
     end
   end
@@ -209,8 +213,7 @@ module OctridevOpenai
       max_output_length: 'max_output_length'
     }.freeze
     REQUIRED_FIELDS = %i[commands timeout_ms max_output_length].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[timeout_ms max_output_length].freeze
 
     attr_reader :commands, :timeout_ms, :max_output_length
@@ -241,8 +244,7 @@ module OctridevOpenai
       max_output_length: 'max_output_length'
     }.freeze
     REQUIRED_FIELDS = %i[commands].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[timeout_ms max_output_length].freeze
 
     attr_reader :timeout_ms, :max_output_length
@@ -276,6 +278,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -360,6 +363,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -376,6 +380,7 @@ module OctridevOpenai
   # A tool representing a request to execute one or more shell commands.
   class FunctionShellCallItemParam
     include Item
+
     FIELDS = {
       id: 'id',
       call_id: 'call_id',
@@ -455,6 +460,7 @@ module OctridevOpenai
   module FunctionShellCallItemParamEnvironment
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'local' => LocalEnvironmentParam, 'container_reference' => ContainerReferenceParam }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -473,7 +479,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -485,6 +491,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -616,6 +623,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -673,6 +681,7 @@ module OctridevOpenai
   # Indicates that the shell commands finished and returned an exit code.
   class FunctionShellCallOutputExitOutcome
     include FunctionShellCallOutputContentOutcome
+
     FIELDS = {
       type: 'type',
       exit_code: 'exit_code'

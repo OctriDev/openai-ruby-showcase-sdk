@@ -13,7 +13,7 @@ module OctridevOpenai
     HIGH = 'high'
     XHIGH = 'xhigh'
     MAX = 'max'
-    VALUES = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'].freeze
+    VALUES = %w[none minimal low medium high xhigh max].freeze
     def self.from_value(value)
       value
     end
@@ -27,7 +27,7 @@ module OctridevOpenai
     HIGH = 'high'
     XHIGH = 'xhigh'
     MAX = 'max'
-    VALUES = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'].freeze
+    VALUES = %w[none minimal low medium high xhigh max].freeze
     def self.from_value(value)
       value
     end
@@ -37,6 +37,7 @@ module OctridevOpenai
   class ReasoningItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -187,7 +188,7 @@ module OctridevOpenai
     CONCISE = 'concise'
     DETAILED = 'detailed'
     AUTO = 'auto'
-    VALUES = ['concise', 'detailed', 'auto'].freeze
+    VALUES = %w[concise detailed auto].freeze
     def self.from_value(value)
       value
     end
@@ -197,7 +198,7 @@ module OctridevOpenai
     CONCISE = 'concise'
     DETAILED = 'detailed'
     AUTO = 'auto'
-    VALUES = ['concise', 'detailed', 'auto'].freeze
+    VALUES = %w[concise detailed auto].freeze
     def self.from_value(value)
       value
     end

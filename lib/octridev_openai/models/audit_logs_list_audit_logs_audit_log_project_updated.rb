@@ -49,8 +49,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The project ID.
@@ -80,8 +79,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The project ID.
@@ -116,8 +114,7 @@ module OctridevOpenai
       batch1_day_max_input_tokens: 'batch_1_day_max_input_tokens'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The maximum requests per minute.
@@ -199,8 +196,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The rate limit ID
@@ -234,8 +230,7 @@ module OctridevOpenai
       resource_id: 'resource_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The role ID.
@@ -279,8 +274,7 @@ module OctridevOpenai
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The updated role name, when provided.
@@ -360,8 +354,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The role ID.
@@ -395,8 +388,7 @@ module OctridevOpenai
       resource_type: 'resource_type'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The identifier of the role assignment.
@@ -439,8 +431,7 @@ module OctridevOpenai
       resource_type: 'resource_type'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The identifier of the role assignment.
@@ -615,8 +606,7 @@ module OctridevOpenai
       role: 'role'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The role of the service account. Is either `owner` or

@@ -8,7 +8,7 @@ module OctridevOpenai
   module CostsResultApiSourcePreset
     AGENTS_API = 'agents_api'
     UNLABELED = 'unlabeled'
-    VALUES = ['agents_api', 'unlabeled'].freeze
+    VALUES = %w[agents_api unlabeled].freeze
     def self.from_value(value)
       value
     end
@@ -21,8 +21,7 @@ module OctridevOpenai
       currency: 'currency'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Float] The numeric value of the cost.
@@ -51,6 +50,7 @@ module OctridevOpenai
   # The aggregated costs details of the specific time bucket.
   class CostsResult
     include UsageTimeBucketResultsItem
+
     FIELDS = {
       api_source: 'api_source',
       object: 'object',
@@ -123,7 +123,7 @@ module OctridevOpenai
     V_1_M = '1m'
     V_1_H = '1h'
     V_1_D = '1d'
-    VALUES = ['1m', '1h', '1d'].freeze
+    VALUES = %w[1m 1h 1d].freeze
     def self.from_value(value)
       value
     end
@@ -134,7 +134,7 @@ module OctridevOpenai
     USER_ID = 'user_id'
     API_KEY_ID = 'api_key_id'
     MODEL = 'model'
-    VALUES = ['project_id', 'user_id', 'api_key_id', 'model'].freeze
+    VALUES = %w[project_id user_id api_key_id model].freeze
     def self.from_value(value)
       value
     end
@@ -143,6 +143,7 @@ module OctridevOpenai
   # The aggregated audio speeches usage details of the specific time bucket.
   class UsageAudioSpeechesResult
     include UsageTimeBucketResultsItem
+
     FIELDS = {
       object: 'object',
       characters: 'characters',
@@ -202,7 +203,7 @@ module OctridevOpenai
     V_1_M = '1m'
     V_1_H = '1h'
     V_1_D = '1d'
-    VALUES = ['1m', '1h', '1d'].freeze
+    VALUES = %w[1m 1h 1d].freeze
     def self.from_value(value)
       value
     end
@@ -213,7 +214,7 @@ module OctridevOpenai
     USER_ID = 'user_id'
     API_KEY_ID = 'api_key_id'
     MODEL = 'model'
-    VALUES = ['project_id', 'user_id', 'api_key_id', 'model'].freeze
+    VALUES = %w[project_id user_id api_key_id model].freeze
     def self.from_value(value)
       value
     end
@@ -223,6 +224,7 @@ module OctridevOpenai
   # bucket.
   class UsageAudioTranscriptionsResult
     include UsageTimeBucketResultsItem
+
     FIELDS = {
       object: 'object',
       seconds: 'seconds',
@@ -282,7 +284,7 @@ module OctridevOpenai
     V_1_M = '1m'
     V_1_H = '1h'
     V_1_D = '1d'
-    VALUES = ['1m', '1h', '1d'].freeze
+    VALUES = %w[1m 1h 1d].freeze
     def self.from_value(value)
       value
     end
@@ -300,6 +302,7 @@ module OctridevOpenai
   # bucket.
   class UsageCodeInterpreterSessionsResult
     include UsageTimeBucketResultsItem
+
     FIELDS = {
       object: 'object',
       num_sessions: 'num_sessions',
@@ -353,7 +356,7 @@ module OctridevOpenai
     V_1_M = '1m'
     V_1_H = '1h'
     V_1_D = '1d'
-    VALUES = ['1m', '1h', '1d'].freeze
+    VALUES = %w[1m 1h 1d].freeze
     def self.from_value(value)
       value
     end
@@ -367,8 +370,8 @@ module OctridevOpenai
     BATCH = 'batch'
     SERVICE_TIER = 'service_tier'
     API_SOURCE = 'api_source'
-    VALUES = [
-      'project_id', 'user_id', 'api_key_id', 'model', 'batch', 'service_tier', 'api_source'
+    VALUES = %w[
+      project_id user_id api_key_id model batch service_tier api_source
     ].freeze
     def self.from_value(value)
       value
@@ -378,7 +381,7 @@ module OctridevOpenai
   module UsageCompletionsResultApiSourcePreset
     AGENTS_API = 'agents_api'
     UNLABELED = 'unlabeled'
-    VALUES = ['agents_api', 'unlabeled'].freeze
+    VALUES = %w[agents_api unlabeled].freeze
     def self.from_value(value)
       value
     end
@@ -387,6 +390,7 @@ module OctridevOpenai
   # The aggregated completions usage details of the specific time bucket.
   class UsageCompletionsResult
     include UsageTimeBucketResultsItem
+
     FIELDS = {
       api_source: 'api_source',
       object: 'object',
@@ -520,7 +524,7 @@ module OctridevOpenai
     LINE_ITEM = 'line_item'
     API_KEY_ID = 'api_key_id'
     API_SOURCE = 'api_source'
-    VALUES = ['project_id', 'user_id', 'line_item', 'api_key_id', 'api_source'].freeze
+    VALUES = %w[project_id user_id line_item api_key_id api_source].freeze
     def self.from_value(value)
       value
     end
@@ -530,7 +534,7 @@ module OctridevOpenai
     V_1_M = '1m'
     V_1_H = '1h'
     V_1_D = '1d'
-    VALUES = ['1m', '1h', '1d'].freeze
+    VALUES = %w[1m 1h 1d].freeze
     def self.from_value(value)
       value
     end
@@ -541,7 +545,7 @@ module OctridevOpenai
     USER_ID = 'user_id'
     API_KEY_ID = 'api_key_id'
     MODEL = 'model'
-    VALUES = ['project_id', 'user_id', 'api_key_id', 'model'].freeze
+    VALUES = %w[project_id user_id api_key_id model].freeze
     def self.from_value(value)
       value
     end
@@ -550,6 +554,7 @@ module OctridevOpenai
   # The aggregated embeddings usage details of the specific time bucket.
   class UsageEmbeddingsResult
     include UsageTimeBucketResultsItem
+
     FIELDS = {
       object: 'object',
       input_tokens: 'input_tokens',
@@ -609,7 +614,7 @@ module OctridevOpenai
     V_1_M = '1m'
     V_1_H = '1h'
     V_1_D = '1d'
-    VALUES = ['1m', '1h', '1d'].freeze
+    VALUES = %w[1m 1h 1d].freeze
     def self.from_value(value)
       value
     end
@@ -620,7 +625,7 @@ module OctridevOpenai
     USER_ID = 'user_id'
     API_KEY_ID = 'api_key_id'
     VECTOR_STORE_ID = 'vector_store_id'
-    VALUES = ['project_id', 'user_id', 'api_key_id', 'vector_store_id'].freeze
+    VALUES = %w[project_id user_id api_key_id vector_store_id].freeze
     def self.from_value(value)
       value
     end
@@ -629,6 +634,7 @@ module OctridevOpenai
   # The aggregated file search calls usage details of the specific time bucket.
   class UsageFileSearchCallsResult
     include UsageTimeBucketResultsItem
+
     FIELDS = {
       object: 'object',
       num_requests: 'num_requests',
@@ -685,7 +691,7 @@ module OctridevOpenai
     V_1_M = '1m'
     V_1_H = '1h'
     V_1_D = '1d'
-    VALUES = ['1m', '1h', '1d'].freeze
+    VALUES = %w[1m 1h 1d].freeze
     def self.from_value(value)
       value
     end

@@ -8,6 +8,7 @@ module OctridevOpenai
   module InlineCapabilitySourceParam
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'base64' => InlineCapabilitySourceParamBase64 }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -25,6 +26,7 @@ module OctridevOpenai
   # Provides ZIP bytes encoded with standard base64.
   class InlineCapabilitySourceParamBase64
     include InlineCapabilitySourceParam
+
     FIELDS = {
       type: 'type',
       media_type: 'media_type',

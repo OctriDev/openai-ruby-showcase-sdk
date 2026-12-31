@@ -59,6 +59,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -75,6 +76,7 @@ module OctridevOpenai
   # A registered form awaiting the application's response.
   class ComputerUseApprovalRequestKindResourceBrowserAuthentication
     include ComputerUseApprovalRequestKindResource
+
     FIELDS = {
       type: 'type',
       reason: 'reason',
@@ -146,6 +148,7 @@ module OctridevOpenai
   # A browser origin awaiting the application's approval decision.
   class ComputerUseApprovalRequestKindResourceBrowserOriginAccess
     include ComputerUseApprovalRequestKindResource
+
     FIELDS = {
       type: 'type',
       reason: 'reason',
@@ -203,6 +206,7 @@ module OctridevOpenai
   # A credential-free record of an admitted response, not proof of completion.
   class ComputerUseApprovalRequestResultItemResource
     include SessionTurnItemResource
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -272,6 +276,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['action']]&.call
       return type.from_hash(hash) if type
 
@@ -287,6 +292,7 @@ module OctridevOpenai
 
   class ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource
     include ComputerUseApprovalResponseKindResource
+
     FIELDS = {
       type: 'type',
       action: 'action'
@@ -346,6 +352,7 @@ module OctridevOpenai
 
   class ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource
     include ComputerUseApprovalResponseKindResource
+
     FIELDS = {
       type: 'type',
       action: 'action',
@@ -415,6 +422,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -436,6 +444,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['action']]&.call
       return type.from_hash(hash) if type
 
@@ -465,6 +474,7 @@ module OctridevOpenai
 
   class ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam
     include ComputerUseApprovalResponseParamBrowserAuthentication
+
     FIELDS = {
       type: 'type',
       action: 'action'
@@ -530,6 +540,7 @@ module OctridevOpenai
 
   class ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam
     include ComputerUseApprovalResponseParamBrowserAuthentication
+
     FIELDS = {
       type: 'type',
       action: 'action',
@@ -608,6 +619,7 @@ module OctridevOpenai
 
   class ComputerUseApprovalResponseParamBrowserOriginAccessParam
     include ComputerUseApprovalResponseParam
+
     FIELDS = {
       type: 'type',
       decision: 'decision'
@@ -664,6 +676,7 @@ module OctridevOpenai
   class ComputerUseCallItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',

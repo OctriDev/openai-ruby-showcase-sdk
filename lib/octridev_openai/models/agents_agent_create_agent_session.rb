@@ -8,6 +8,7 @@ module OctridevOpenai
   # Web search.
   class AgentToolConfigParamWebSearch
     include AgentToolConfigParam
+
     FIELDS = {
       type: 'type',
       mode: 'mode',
@@ -91,6 +92,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -107,6 +109,7 @@ module OctridevOpenai
   # Browser use in an OpenAI-hosted session.
   class AgentToolResourceComputerUse
     include AgentToolResource
+
     FIELDS = {
       type: 'type',
       include_screenshots: 'include_screenshots'
@@ -160,6 +163,7 @@ module OctridevOpenai
   # A function defined by the application.
   class AgentToolResourceFunction
     include AgentToolResource
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -223,6 +227,7 @@ module OctridevOpenai
   # Tools provided by a remote MCP server.
   class AgentToolResourceMcp
     include AgentToolResource
+
     FIELDS = {
       type: 'type',
       server_label: 'server_label',
@@ -303,6 +308,7 @@ module OctridevOpenai
   # Enables calling tools from model-generated code.
   class AgentToolResourceProgrammaticToolCalling
     include AgentToolResource
+
     FIELDS = {
       type: 'type',
       enabled: 'enabled'
@@ -356,6 +362,7 @@ module OctridevOpenai
   # Web search.
   class AgentToolResourceWebSearch
     include AgentToolResource
+
     FIELDS = {
       type: 'type',
       mode: 'mode',

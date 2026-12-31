@@ -7,6 +7,7 @@
 module OctridevOpenai
   class LiveLocalEnvironmentParam
     include LiveHostedShellToolInputParamEnvironment
+
     FIELDS = {
       type: 'type',
       skills: 'skills'
@@ -67,8 +68,7 @@ module OctridevOpenai
       path: 'path'
     }.freeze
     REQUIRED_FIELDS = %i[name description path].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the skill.

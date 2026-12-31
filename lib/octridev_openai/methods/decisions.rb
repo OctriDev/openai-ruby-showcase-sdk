@@ -43,7 +43,7 @@ module OctridevOpenai
         prompt_cache_options: nil,
         request_options: nil
       )
-        Validation.validate_length('model', model, min: 0, max: 1048576)
+        Validation.validate_length('model', model, min: 0, max: 1_048_576)
 
         Validation.validate_items('questions', questions, min: 1, max: 200)
 

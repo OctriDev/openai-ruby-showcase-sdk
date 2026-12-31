@@ -17,7 +17,8 @@ module OctridevOpenai
         next
       end
       return lossy unless lossy.nil?
-      raise SdkValidationError.new('Content', 'variant', "Cannot select Content variant without a discriminator")
+
+      raise SdkValidationError.new('Content', 'variant', 'Cannot select Content variant without a discriminator')
     end
   end
 end

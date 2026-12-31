@@ -47,8 +47,7 @@ module OctridevOpenai
       remote_url: 'remote_url'
     }.freeze
     REQUIRED_FIELDS = %i[remote_url].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The URL used to connect the self-hosted environment.
@@ -121,8 +120,7 @@ module OctridevOpenai
       environment_type: 'environment_type'
     }.freeze
     REQUIRED_FIELDS = %i[id environment_type].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the session.
@@ -187,7 +185,7 @@ module OctridevOpenai
     COMPUTER_USE_APPROVAL_REQUEST = 'computer_use_approval_request'
     FUNCTION_CALL = 'function_call'
     ENVIRONMENT_CONNECTION = 'environment_connection'
-    VALUES = ['computer_use_approval_request', 'function_call', 'environment_connection'].freeze
+    VALUES = %w[computer_use_approval_request function_call environment_connection].freeze
     def self.from_value(value)
       value
     end

@@ -10,8 +10,7 @@ module OctridevOpenai
       project_ids: 'project_ids'
     }.freeze
     REQUIRED_FIELDS = %i[project_ids].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] The project identifiers to grant access to.
@@ -45,8 +44,7 @@ module OctridevOpenai
       n_epochs: 'n_epochs'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Object] Number of examples in each batch. A larger batch size means
@@ -97,8 +95,7 @@ module OctridevOpenai
       tags: 'tags'
     }.freeze
     REQUIRED_FIELDS = %i[project].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[name entity].freeze
 
     # @return [String] The name of the project that the new run will be created
@@ -357,8 +354,7 @@ module OctridevOpenai
       n_epochs: 'n_epochs'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Object] The beta value for the DPO method. A higher beta value will
@@ -518,7 +514,7 @@ module OctridevOpenai
     SUPERVISED = 'supervised'
     DPO = 'dpo'
     REINFORCEMENT = 'reinforcement'
-    VALUES = ['supervised', 'dpo', 'reinforcement'].freeze
+    VALUES = %w[supervised dpo reinforcement].freeze
     def self.from_value(value)
       value
     end
@@ -634,7 +630,7 @@ module OctridevOpenai
     LOW = 'low'
     MEDIUM = 'medium'
     HIGH = 'high'
-    VALUES = ['default', 'low', 'medium', 'high'].freeze
+    VALUES = %w[default low medium high].freeze
     def self.from_value(value)
       value
     end

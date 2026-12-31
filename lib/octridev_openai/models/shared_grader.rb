@@ -77,6 +77,7 @@ module OctridevOpenai
     include RunGraderRequestGrader
     include ValidateGraderRequestGrader
     include ValidateGraderResponseGrader
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -134,6 +135,7 @@ module OctridevOpenai
     include RunGraderRequestGrader
     include ValidateGraderRequestGrader
     include ValidateGraderResponseGrader
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -209,6 +211,7 @@ module OctridevOpenai
     include RunGraderRequestGrader
     include ValidateGraderRequestGrader
     include ValidateGraderResponseGrader
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -263,7 +266,7 @@ module OctridevOpenai
     NE = 'ne'
     LIKE = 'like'
     ILIKE = 'ilike'
-    VALUES = ['eq', 'ne', 'like', 'ilike'].freeze
+    VALUES = %w[eq ne like ilike].freeze
     def self.from_value(value)
       value
     end
@@ -285,6 +288,7 @@ module OctridevOpenai
     include RunGraderRequestGrader
     include ValidateGraderRequestGrader
     include ValidateGraderResponseGrader
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -346,9 +350,9 @@ module OctridevOpenai
     ROUGE_4 = 'rouge_4'
     ROUGE_5 = 'rouge_5'
     ROUGE_L = 'rouge_l'
-    VALUES = [
-      'cosine', 'fuzzy_match', 'bleu', 'gleu', 'meteor', 'rouge_1', 'rouge_2', 'rouge_3', 'rouge_4',
-      'rouge_5', 'rouge_l'
+    VALUES = %w[
+      cosine fuzzy_match bleu gleu meteor rouge_1 rouge_2 rouge_3 rouge_4
+      rouge_5 rouge_l
     ].freeze
     def self.from_value(value)
       value

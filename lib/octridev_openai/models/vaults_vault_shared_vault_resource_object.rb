@@ -17,6 +17,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return VaultStatusParam.from_value(hash) if hash.is_a?(::String)
       return hash.map { |item| VaultStatusParam.from_value(item) } if hash.is_a?(::Array)
+
       raise SdkValidationError.new(
         'VaultStatusFilterParam',
         'variant',
@@ -28,7 +29,7 @@ module OctridevOpenai
   module VaultStatusParam
     ACTIVE = 'active'
     ARCHIVED = 'archived'
-    VALUES = ['active', 'archived'].freeze
+    VALUES = %w[active archived].freeze
     def self.from_value(value)
       value
     end

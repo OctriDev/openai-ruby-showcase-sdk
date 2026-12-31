@@ -9,6 +9,7 @@ module OctridevOpenai
   # retrieved.
   class BetaResponseMCPListToolsCompletedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -74,6 +75,7 @@ module OctridevOpenai
   # Emitted when the attempt to list available MCP tools has failed.
   class BetaResponseMCPListToolsFailedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -140,6 +142,7 @@ module OctridevOpenai
   # available MCP tools.
   class BetaResponseMCPListToolsInProgressEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

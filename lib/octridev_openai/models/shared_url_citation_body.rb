@@ -8,6 +8,7 @@ module OctridevOpenai
   # A citation for a web resource used to generate a model response.
   class UrlCitationBody
     include Annotation
+
     FIELDS = {
       type: 'type',
       url: 'url',
@@ -68,6 +69,7 @@ module OctridevOpenai
   module VectorStoreFileAttributes
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.transform_values { |item| item }
     end
   end
@@ -75,6 +77,7 @@ module OctridevOpenai
   module Verbosity
     def self.from_hash(hash)
       return VerbosityPreset.from_value(hash) if hash.is_a?(::String)
+
       hash
     end
   end
@@ -83,7 +86,7 @@ module OctridevOpenai
     LOW = 'low'
     MEDIUM = 'medium'
     HIGH = 'high'
-    VALUES = ['low', 'medium', 'high'].freeze
+    VALUES = %w[low medium high].freeze
     def self.from_value(value)
       value
     end
@@ -92,6 +95,7 @@ module OctridevOpenai
   # A wait action.
   class WaitParam
     include ComputerAction
+
     FIELDS = {
       type: 'type'
     }.freeze

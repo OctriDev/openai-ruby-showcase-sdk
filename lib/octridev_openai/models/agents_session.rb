@@ -15,8 +15,7 @@ module OctridevOpenai
       param: 'param'
     }.freeze
     REQUIRED_FIELDS = %i[type code message param].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[code param].freeze
 
     # @return [String] The error type.
@@ -49,6 +48,7 @@ module OctridevOpenai
   # A page of messages, reasoning, and tool calls from a session's item history.
   class SessionItemListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -117,6 +117,7 @@ module OctridevOpenai
   # A page of Agents API resources, with IDs for retrieving additional pages.
   class SessionListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -184,7 +185,7 @@ module OctridevOpenai
   module SessionMessageRoleResource
     USER = 'user'
     ASSISTANT = 'assistant'
-    VALUES = ['user', 'assistant'].freeze
+    VALUES = %w[user assistant].freeze
     def self.from_value(value)
       value
     end
@@ -299,7 +300,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     REQUIRES_ACTION = 'requires_action'
     FAILED = 'failed'
-    VALUES = ['idle', 'in_progress', 'requires_action', 'failed'].freeze
+    VALUES = %w[idle in_progress requires_action failed].freeze
     def self.from_value(value)
       value
     end
@@ -308,6 +309,7 @@ module OctridevOpenai
   # A page of Agents API resources, with IDs for retrieving additional pages.
   class SessionTraceListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

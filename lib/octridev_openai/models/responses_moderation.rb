@@ -50,6 +50,7 @@ module OctridevOpenai
   class ModerationErrorBody
     include ModerationInput
     include ModerationOutput
+
     FIELDS = {
       type: 'type',
       code: 'code',
@@ -102,6 +103,7 @@ module OctridevOpenai
   module ModerationInput
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'moderation_result' => ModerationResultBody, 'error' => ModerationErrorBody }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -119,6 +121,7 @@ module OctridevOpenai
   module ModerationOutput
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'moderation_result' => ModerationResultBody, 'error' => ModerationErrorBody }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

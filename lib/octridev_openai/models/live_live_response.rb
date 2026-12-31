@@ -11,6 +11,7 @@ module OctridevOpenai
     include LiveClientEvent
     include LiveForkClientEvent
     include LiveSidebandClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type'
@@ -66,6 +67,7 @@ module OctridevOpenai
   class LiveResponseEvent
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',
@@ -129,6 +131,7 @@ module OctridevOpenai
     include LiveClientEvent
     include LiveForkClientEvent
     include LiveSidebandClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',

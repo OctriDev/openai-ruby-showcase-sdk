@@ -175,7 +175,7 @@ module OctridevOpenai
   module RealtimeBetaServerEventResponseContentPartAddedPartType
     AUDIO = 'audio'
     TEXT = 'text'
-    VALUES = ['audio', 'text'].freeze
+    VALUES = %w[audio text].freeze
     def self.from_value(value)
       value
     end
@@ -294,7 +294,7 @@ module OctridevOpenai
   module RealtimeBetaServerEventResponseContentPartDonePartType
     AUDIO = 'audio'
     TEXT = 'text'
-    VALUES = ['audio', 'text'].freeze
+    VALUES = %w[audio text].freeze
     def self.from_value(value)
       value
     end

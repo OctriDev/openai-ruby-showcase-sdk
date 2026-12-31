@@ -8,7 +8,7 @@ module OctridevOpenai
   module ResponseTruncationPreset
     AUTO = 'auto'
     DISABLED = 'disabled'
-    VALUES = ['auto', 'disabled'].freeze
+    VALUES = %w[auto disabled].freeze
     def self.from_value(value)
       value
     end
@@ -167,10 +167,26 @@ module OctridevOpenai
       output_text usage moderation conversation max_output_tokens
     ].freeze
 
-    attr_reader :top_logprobs, :temperature, :top_p, :safety_identifier, :prompt_cache_key,
-                :prompt_cache_retention, :previous_response_id, :background, :max_tool_calls,
-                :service_tier, :truncation, :access_programs, :completed_at, :reasoning, :instructions,
-                :output_text, :usage, :moderation, :conversation, :max_output_tokens
+    attr_reader :top_logprobs,
+                :temperature,
+                :top_p,
+                :safety_identifier,
+                :prompt_cache_key,
+                :prompt_cache_retention,
+                :previous_response_id,
+                :background,
+                :max_tool_calls,
+                :service_tier,
+                :truncation,
+                :access_programs,
+                :completed_at,
+                :reasoning,
+                :instructions,
+                :output_text,
+                :usage,
+                :moderation,
+                :conversation,
+                :max_output_tokens
     # @return [Metadata] Set of 16 key-value pairs that can be attached to an
     #   object. This can be useful for storing additional information about the
     #   object in a structured format, and querying for objects via API or the
@@ -264,7 +280,7 @@ module OctridevOpenai
     MAX_MESSAGES = 'max_messages'
     CONTENT_FILTER = 'content_filter'
     STEERED = 'steered'
-    VALUES = ['max_output_tokens', 'max_messages', 'content_filter', 'steered'].freeze
+    VALUES = %w[max_output_tokens max_messages content_filter steered].freeze
     def self.from_value(value)
       value
     end
@@ -285,7 +301,7 @@ module OctridevOpenai
     CANCELLED = 'cancelled'
     QUEUED = 'queued'
     INCOMPLETE = 'incomplete'
-    VALUES = ['completed', 'failed', 'in_progress', 'cancelled', 'queued', 'incomplete'].freeze
+    VALUES = %w[completed failed in_progress cancelled queued incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -295,6 +311,7 @@ module OctridevOpenai
   # Contains no summary content.
   class ResponseCompactionCompactingStreamingEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -354,6 +371,7 @@ module OctridevOpenai
   # Emitted when the model response is complete.
   class ResponseCompletedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       response: 'response',
@@ -413,8 +431,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = %i[id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The unique ID of the conversation that this response was
@@ -442,6 +459,7 @@ module OctridevOpenai
   # An event that is emitted when a response is created.
   class ResponseCreatedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       response: 'response',
@@ -497,6 +515,7 @@ module OctridevOpenai
   # An event that is emitted when a response fails.
   class ResponseFailedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -556,6 +575,7 @@ module OctridevOpenai
   # steering input.
   class ResponseIncompleteEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       response: 'response',
@@ -615,6 +635,7 @@ module OctridevOpenai
   # Emitted when the response is in progress.
   class ResponseInProgressEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       response: 'response',

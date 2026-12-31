@@ -8,6 +8,7 @@ module OctridevOpenai
   # Groups function/custom tools under a shared namespace.
   class BetaNamespaceToolParam
     include BetaTool
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -67,6 +68,7 @@ module OctridevOpenai
   module BetaNamespaceToolParamToolsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'function' => BetaFunctionToolParam, 'custom' => BetaCustomToolParam }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

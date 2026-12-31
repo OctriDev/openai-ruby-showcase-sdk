@@ -8,6 +8,7 @@ module OctridevOpenai
   # A paginated list of live execution environment files.
   class EnvironmentFileListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -127,8 +128,7 @@ module OctridevOpenai
       npm: 'npm'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[python system npm].freeze
 
     # @return [Array_of_String] Python packages to install. Defaults to an empty
@@ -168,8 +168,7 @@ module OctridevOpenai
       npm: 'npm'
     }.freeze
     REQUIRED_FIELDS = %i[python system npm].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] Python packages installed in the environment.
@@ -207,6 +206,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -223,6 +223,7 @@ module OctridevOpenai
   # Runs the agent without an execution environment.
   class EnvironmentParamNone
     include EnvironmentParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -269,6 +270,7 @@ module OctridevOpenai
   # configuration.
   class EnvironmentParamOpenaiHosted
     include EnvironmentParam
+
     FIELDS = {
       type: 'type',
       packages: 'packages',
@@ -395,6 +397,7 @@ module OctridevOpenai
   # An application-hosted environment configured inline.
   class EnvironmentParamSelfHosted
     include EnvironmentParam
+
     FIELDS = {
       type: 'type',
       capability_directories: 'capability_directories',
@@ -460,6 +463,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -477,6 +481,7 @@ module OctridevOpenai
   # environment.
   class EnvironmentResourceNone
     include EnvironmentResource
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -526,6 +531,7 @@ module OctridevOpenai
   # An environment hosted by OpenAI.
   class EnvironmentResourceOpenaiHosted
     include EnvironmentResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -632,6 +638,7 @@ module OctridevOpenai
   # An environment hosted by the application.
   class EnvironmentResourceSelfHosted
     include EnvironmentResource
+
     FIELDS = {
       type: 'type',
       remote_url: 'remote_url',
@@ -702,8 +709,8 @@ module OctridevOpenai
     SUSPENDED = 'suspended'
     EXPIRED = 'expired'
     FAILED = 'failed'
-    VALUES = [
-      'pending', 'ready', 'connected', 'disconnected', 'suspended', 'expired', 'failed'
+    VALUES = %w[
+      pending ready connected disconnected suspended expired failed
     ].freeze
     def self.from_value(value)
       value

@@ -8,6 +8,7 @@ module OctridevOpenai
   # Occurs when a stream ends.
   class DoneEvent
     include AssistantStreamEvent
+
     FIELDS = {
       event: 'event',
       data: 'data'
@@ -65,6 +66,7 @@ module OctridevOpenai
   # or a timeout.
   class ErrorEvent
     include AssistantStreamEvent
+
     FIELDS = {
       event: 'event',
       data: 'data'
@@ -125,8 +127,7 @@ module OctridevOpenai
       output: 'output'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the tool call in the `required_action` object
@@ -236,7 +237,7 @@ module OctridevOpenai
   module TruncationObjectType
     AUTO = 'auto'
     LAST_MESSAGES = 'last_messages'
-    VALUES = ['auto', 'last_messages'].freeze
+    VALUES = %w[auto last_messages].freeze
     def self.from_value(value)
       value
     end

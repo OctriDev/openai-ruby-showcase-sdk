@@ -9,7 +9,7 @@ module OctridevOpenai
     INPUT_TEXT = 'input_text'
     INPUT_AUDIO = 'input_audio'
     INPUT_IMAGE = 'input_image'
-    VALUES = ['input_text', 'input_audio', 'input_image'].freeze
+    VALUES = %w[input_text input_audio input_image].freeze
     def self.from_value(value)
       value
     end
@@ -35,7 +35,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
     IN_PROGRESS = 'in_progress'
-    VALUES = ['completed', 'incomplete', 'in_progress'].freeze
+    VALUES = %w[completed incomplete in_progress].freeze
     def self.from_value(value)
       value
     end
@@ -204,7 +204,7 @@ module OctridevOpenai
     INPUT_TEXT = 'input_text'
     ITEM_REFERENCE = 'item_reference'
     TEXT = 'text'
-    VALUES = ['input_audio', 'input_text', 'item_reference', 'text'].freeze
+    VALUES = %w[input_audio input_text item_reference text].freeze
     def self.from_value(value)
       value
     end
@@ -222,7 +222,7 @@ module OctridevOpenai
     USER = 'user'
     ASSISTANT = 'assistant'
     SYSTEM = 'system'
-    VALUES = ['user', 'assistant', 'system'].freeze
+    VALUES = %w[user assistant system].freeze
     def self.from_value(value)
       value
     end
@@ -232,7 +232,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
     IN_PROGRESS = 'in_progress'
-    VALUES = ['completed', 'incomplete', 'in_progress'].freeze
+    VALUES = %w[completed incomplete in_progress].freeze
     def self.from_value(value)
       value
     end
@@ -242,7 +242,7 @@ module OctridevOpenai
     MESSAGE = 'message'
     FUNCTION_CALL = 'function_call'
     FUNCTION_CALL_OUTPUT = 'function_call_output'
-    VALUES = ['message', 'function_call', 'function_call_output'].freeze
+    VALUES = %w[message function_call function_call_output].freeze
     def self.from_value(value)
       value
     end

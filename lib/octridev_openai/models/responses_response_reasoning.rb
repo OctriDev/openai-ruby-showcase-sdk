@@ -46,6 +46,7 @@ module OctridevOpenai
   # Emitted when a new reasoning summary part is added.
   class ResponseReasoningSummaryPartAddedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -163,6 +164,7 @@ module OctridevOpenai
   # Emitted when a reasoning summary part is completed.
   class ResponseReasoningSummaryPartDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -258,6 +260,7 @@ module OctridevOpenai
   # Emitted when a delta is added to a reasoning summary text.
   class ResponseReasoningSummaryTextDeltaEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -326,6 +329,7 @@ module OctridevOpenai
   # Emitted when a reasoning summary text is completed.
   class ResponseReasoningSummaryTextDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -393,6 +397,7 @@ module OctridevOpenai
   # Emitted when a delta is added to a reasoning text.
   class ResponseReasoningTextDeltaEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -461,6 +466,7 @@ module OctridevOpenai
   # Emitted when a reasoning text is completed.
   class ResponseReasoningTextDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',

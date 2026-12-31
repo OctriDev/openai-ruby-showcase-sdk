@@ -10,6 +10,7 @@ module OctridevOpenai
   class AutoChunkingStrategyRequestParam
     include ChunkingStrategyRequestParam
     include CreateVectorStoreRequestChunkingStrategy
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -64,6 +65,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -266,6 +268,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -368,7 +371,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     FAILED = 'failed'
     CANCELLED = 'cancelled'
-    VALUES = ['in_progress', 'completed', 'failed', 'cancelled'].freeze
+    VALUES = %w[in_progress completed failed cancelled].freeze
     def self.from_value(value)
       value
     end
@@ -377,7 +380,7 @@ module OctridevOpenai
   module ListFilesInVectorStoreBatchOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -388,7 +391,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     FAILED = 'failed'
     CANCELLED = 'cancelled'
-    VALUES = ['in_progress', 'completed', 'failed', 'cancelled'].freeze
+    VALUES = %w[in_progress completed failed cancelled].freeze
     def self.from_value(value)
       value
     end
@@ -397,7 +400,7 @@ module OctridevOpenai
   module ListVectorStoreFilesOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -405,6 +408,7 @@ module OctridevOpenai
 
   class ListVectorStoreFilesResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -448,7 +452,7 @@ module OctridevOpenai
   module ListVectorStoresOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -456,6 +460,7 @@ module OctridevOpenai
 
   class ListVectorStoresResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -501,6 +506,7 @@ module OctridevOpenai
   # introduced in the API.
   class OtherChunkingStrategyResponseParam
     include VectorStoreFileObjectChunkingStrategy
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -553,8 +559,7 @@ module OctridevOpenai
       chunk_overlap_tokens: 'chunk_overlap_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[max_chunk_size_tokens chunk_overlap_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The maximum number of tokens in each chunk. The default
@@ -588,6 +593,7 @@ module OctridevOpenai
   class StaticChunkingStrategyRequestParam
     include ChunkingStrategyRequestParam
     include CreateVectorStoreRequestChunkingStrategy
+
     FIELDS = {
       type: 'type',
       static: 'static'
@@ -641,6 +647,7 @@ module OctridevOpenai
 
   class StaticChunkingStrategyResponseParam
     include VectorStoreFileObjectChunkingStrategy
+
     FIELDS = {
       type: 'type',
       static: 'static'

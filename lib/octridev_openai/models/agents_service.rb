@@ -11,7 +11,7 @@ module OctridevOpenai
     FLEX = 'flex'
     PRIORITY = 'priority'
     FAST = 'fast'
-    VALUES = ['auto', 'default', 'flex', 'priority', 'fast'].freeze
+    VALUES = %w[auto default flex priority fast].freeze
     def self.from_value(value)
       value
     end
@@ -24,7 +24,7 @@ module OctridevOpenai
     PRIORITY = 'priority'
     FAST = 'fast'
     ULTRAFAST = 'ultrafast'
-    VALUES = ['auto', 'default', 'flex', 'priority', 'fast', 'ultrafast'].freeze
+    VALUES = %w[auto default flex priority fast ultrafast].freeze
     def self.from_value(value)
       value
     end

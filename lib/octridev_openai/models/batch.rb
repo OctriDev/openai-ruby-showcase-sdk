@@ -46,8 +46,7 @@ module OctridevOpenai
       cached_tokens: 'cached_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[cached_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of tokens that were retrieved from the cache.
@@ -78,8 +77,7 @@ module OctridevOpenai
       reasoning_tokens: 'reasoning_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[reasoning_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of reasoning tokens.
@@ -306,9 +304,9 @@ module OctridevOpenai
     EXPIRED = 'expired'
     CANCELLING = 'cancelling'
     CANCELLED = 'cancelled'
-    VALUES = [
-      'validating', 'failed', 'in_progress', 'finalizing', 'completed', 'expired', 'cancelling',
-      'cancelled'
+    VALUES = %w[
+      validating failed in_progress finalizing completed expired cancelling
+      cancelled
     ].freeze
     def self.from_value(value)
       value
@@ -323,8 +321,7 @@ module OctridevOpenai
       line: 'line'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[param line].freeze
 
     attr_reader :param, :line
@@ -409,8 +406,7 @@ module OctridevOpenai
       failed: 'failed'
     }.freeze
     REQUIRED_FIELDS = %i[total completed failed].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Total number of requests in the batch.
@@ -535,6 +531,7 @@ module OctridevOpenai
 
   class ListBatchesResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       first_id: 'first_id',

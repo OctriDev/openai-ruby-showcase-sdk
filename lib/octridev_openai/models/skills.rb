@@ -12,8 +12,7 @@ module OctridevOpenai
       files: 'files'
     }.freeze
     REQUIRED_FIELDS = %i[files].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] Skill files to upload (directory upload) or a
@@ -45,8 +44,7 @@ module OctridevOpenai
       default: 'default'
     }.freeze
     REQUIRED_FIELDS = %i[files].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] Skill files to upload (directory upload) or a
@@ -166,8 +164,7 @@ module OctridevOpenai
       default_version: 'default_version'
     }.freeze
     REQUIRED_FIELDS = %i[default_version].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The skill version number to set as default.
@@ -193,6 +190,7 @@ module OctridevOpenai
 
   class SkillListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -312,6 +310,7 @@ module OctridevOpenai
 
   class SkillVersionListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

@@ -7,6 +7,7 @@
 module OctridevOpenai
   class BetaUserMessageItemParam
     include BetaResponseSteerInputItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -86,6 +87,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

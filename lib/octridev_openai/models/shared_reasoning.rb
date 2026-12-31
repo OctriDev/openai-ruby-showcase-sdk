@@ -8,6 +8,7 @@ module OctridevOpenai
   module ReasoningEffort
     def self.from_hash(hash)
       return ReasoningEffortPreset.from_value(hash) if hash.is_a?(::String)
+
       hash
     end
   end
@@ -20,7 +21,7 @@ module OctridevOpenai
     HIGH = 'high'
     XHIGH = 'xhigh'
     MAX = 'max'
-    VALUES = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'].freeze
+    VALUES = %w[none minimal low medium high xhigh max].freeze
     def self.from_value(value)
       value
     end
@@ -36,6 +37,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -97,7 +99,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -117,6 +119,7 @@ module OctridevOpenai
   class ReasoningTextContent
     include OutputContent
     include MessageContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'

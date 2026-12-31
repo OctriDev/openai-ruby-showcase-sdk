@@ -63,7 +63,7 @@ module OctridevOpenai
 
     def initialize
       @enabled = true
-      @header_name = "Idempotency-Key"
+      @header_name = 'Idempotency-Key'
       @methods = %w[POST PATCH]
     end
   end
@@ -101,8 +101,8 @@ module OctridevOpenai
       url:,
       headers: {},
       body: nil,
-      content_type: "application/json",
-      operation_id: "",
+      content_type: 'application/json',
+      operation_id: '',
       attempt: 1
     )
       @method = method

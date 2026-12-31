@@ -8,6 +8,7 @@ module OctridevOpenai
   # An assistant message produced by the agent.
   class AssistantMessageItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -97,6 +98,7 @@ module OctridevOpenai
   class CloseSubagentCallItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -166,6 +168,7 @@ module OctridevOpenai
   class CommandExecutionItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -243,6 +246,7 @@ module OctridevOpenai
   # Encrypted content exchanged between agents.
   class EncryptedContentResource
     include AgentContentResource
+
     FIELDS = {
       type: 'type',
       encrypted_content: 'encrypted_content'
@@ -298,6 +302,7 @@ module OctridevOpenai
   class InterruptSubagentCallItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -448,6 +453,7 @@ module OctridevOpenai
   class ResumeSubagentCallItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -517,6 +523,7 @@ module OctridevOpenai
   class SendSubagentInputCallItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -596,8 +603,7 @@ module OctridevOpenai
       cwd: 'cwd'
     }.freeze
     REQUIRED_FIELDS = %i[command].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[cwd].freeze
 
     # @return [String] The shell command to execute.

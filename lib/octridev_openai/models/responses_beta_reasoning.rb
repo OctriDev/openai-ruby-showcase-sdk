@@ -9,7 +9,7 @@ module OctridevOpenai
     AUTO = 'auto'
     CONCISE = 'concise'
     DETAILED = 'detailed'
-    VALUES = ['auto', 'concise', 'detailed'].freeze
+    VALUES = %w[auto concise detailed].freeze
     def self.from_value(value)
       value
     end
@@ -19,7 +19,7 @@ module OctridevOpenai
     AUTO = 'auto'
     CURRENT_TURN = 'current_turn'
     ALL_TURNS = 'all_turns'
-    VALUES = ['auto', 'current_turn', 'all_turns'].freeze
+    VALUES = %w[auto current_turn all_turns].freeze
     def self.from_value(value)
       value
     end
@@ -29,7 +29,7 @@ module OctridevOpenai
     AUTO = 'auto'
     CONCISE = 'concise'
     DETAILED = 'detailed'
-    VALUES = ['auto', 'concise', 'detailed'].freeze
+    VALUES = %w[auto concise detailed].freeze
     def self.from_value(value)
       value
     end
@@ -92,6 +92,7 @@ module OctridevOpenai
   module BetaReasoningEffort
     def self.from_hash(hash)
       return BetaReasoningEffortPreset.from_value(hash) if hash.is_a?(::String)
+
       hash
     end
   end
@@ -104,7 +105,7 @@ module OctridevOpenai
     HIGH = 'high'
     XHIGH = 'xhigh'
     MAX = 'max'
-    VALUES = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'].freeze
+    VALUES = %w[none minimal low medium high xhigh max].freeze
     def self.from_value(value)
       value
     end
@@ -119,6 +120,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -187,7 +189,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -214,6 +216,7 @@ module OctridevOpenai
     include BetaOutputContent
     include BetaAgentMessageContentItem
     include BetaMessageContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'

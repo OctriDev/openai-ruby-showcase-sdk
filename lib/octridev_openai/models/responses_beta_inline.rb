@@ -7,6 +7,7 @@
 module OctridevOpenai
   class BetaInlineSkillParam
     include BetaContainerAutoParamSkillsItem
+
     FIELDS = {
       type: 'type',
       name: 'name',

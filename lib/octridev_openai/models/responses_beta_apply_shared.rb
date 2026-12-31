@@ -8,7 +8,7 @@ module OctridevOpenai
   module BetaApplyPatchCallOutputStatus
     COMPLETED = 'completed'
     FAILED = 'failed'
-    VALUES = ['completed', 'failed'].freeze
+    VALUES = %w[completed failed].freeze
     def self.from_value(value)
       value
     end
@@ -17,7 +17,7 @@ module OctridevOpenai
   module BetaApplyPatchCallOutputStatusParam
     COMPLETED = 'completed'
     FAILED = 'failed'
-    VALUES = ['completed', 'failed'].freeze
+    VALUES = %w[completed failed].freeze
     def self.from_value(value)
       value
     end
@@ -26,7 +26,7 @@ module OctridevOpenai
   module BetaApplyPatchCallStatus
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
-    VALUES = ['in_progress', 'completed'].freeze
+    VALUES = %w[in_progress completed].freeze
     def self.from_value(value)
       value
     end
@@ -35,7 +35,7 @@ module OctridevOpenai
   module BetaApplyPatchCallStatusParam
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
-    VALUES = ['in_progress', 'completed'].freeze
+    VALUES = %w[in_progress completed].freeze
     def self.from_value(value)
       value
     end
@@ -44,6 +44,7 @@ module OctridevOpenai
   # Instruction describing how to create a file via the apply_patch tool.
   class BetaApplyPatchCreateFileOperation
     include BetaApplyPatchToolCallOperation
+
     FIELDS = {
       type: 'type',
       path: 'path',
@@ -100,6 +101,7 @@ module OctridevOpenai
   # Instruction for creating a new file via the apply_patch tool.
   class BetaApplyPatchCreateFileOperationParam
     include BetaApplyPatchOperationParam
+
     FIELDS = {
       type: 'type',
       path: 'path',
@@ -156,6 +158,7 @@ module OctridevOpenai
   # Instruction describing how to delete a file via the apply_patch tool.
   class BetaApplyPatchDeleteFileOperation
     include BetaApplyPatchToolCallOperation
+
     FIELDS = {
       type: 'type',
       path: 'path'
@@ -208,6 +211,7 @@ module OctridevOpenai
   # Instruction for deleting an existing file via the apply_patch tool.
   class BetaApplyPatchDeleteFileOperationParam
     include BetaApplyPatchOperationParam
+
     FIELDS = {
       type: 'type',
       path: 'path'
@@ -267,6 +271,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -286,6 +291,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -369,6 +375,7 @@ module OctridevOpenai
   # diff patches.
   class BetaApplyPatchToolCallItemParam
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -454,6 +461,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -472,6 +480,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -552,6 +561,7 @@ module OctridevOpenai
   # The streamed output emitted by an apply patch tool call.
   class BetaApplyPatchToolCallOutputItemParam
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -626,6 +636,7 @@ module OctridevOpenai
   class BetaApplyPatchToolParam
     include BetaTool
     include BetaToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       allowed_callers: 'allowed_callers'

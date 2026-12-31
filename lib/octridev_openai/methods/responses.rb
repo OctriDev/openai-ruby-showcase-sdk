@@ -281,44 +281,47 @@ module OctridevOpenai
         request_options: nil,
         &block
       )
-        return enum_for(
-          __method__,
-          config: config,
-          metadata: metadata,
-          top_logprobs: top_logprobs,
-          temperature: temperature,
-          top_p: top_p,
-          user: user,
-          safety_identifier: safety_identifier,
-          prompt_cache_key: prompt_cache_key,
-          prompt_cache_retention: prompt_cache_retention,
-          prompt_cache_options: prompt_cache_options,
-          previous_response_id: previous_response_id,
-          model: model,
-          background: background,
-          max_tool_calls: max_tool_calls,
-          text: text,
-          tools: tools,
-          tool_choice: tool_choice,
-          prompt: prompt,
-          access_programs: access_programs,
-          service_tier: service_tier,
-          truncation: truncation,
-          reasoning: reasoning,
-          input: input,
-          include: include,
-          parallel_tool_calls: parallel_tool_calls,
-          store: store,
-          instructions: instructions,
-          moderation: moderation,
-          stream_options: stream_options,
-          conversation: conversation,
-          context_management: context_management,
-          max_output_tokens: max_output_tokens,
-          request_options: request_options
-        ) unless block
+        unless block
+          return enum_for(
+            __method__,
+            config: config,
+            metadata: metadata,
+            top_logprobs: top_logprobs,
+            temperature: temperature,
+            top_p: top_p,
+            user: user,
+            safety_identifier: safety_identifier,
+            prompt_cache_key: prompt_cache_key,
+            prompt_cache_retention: prompt_cache_retention,
+            prompt_cache_options: prompt_cache_options,
+            previous_response_id: previous_response_id,
+            model: model,
+            background: background,
+            max_tool_calls: max_tool_calls,
+            text: text,
+            tools: tools,
+            tool_choice: tool_choice,
+            prompt: prompt,
+            access_programs: access_programs,
+            service_tier: service_tier,
+            truncation: truncation,
+            reasoning: reasoning,
+            input: input,
+            include: include,
+            parallel_tool_calls: parallel_tool_calls,
+            store: store,
+            instructions: instructions,
+            moderation: moderation,
+            stream_options: stream_options,
+            conversation: conversation,
+            context_management: context_management,
+            max_output_tokens: max_output_tokens,
+            request_options: request_options
+          )
+        end
         SdkClient.stream(
-          'POST', '/responses',
+          'POST',
+          '/responses',
           config: config,
           body: {
             'metadata' => metadata,
@@ -362,7 +365,7 @@ module OctridevOpenai
           content_type: 'application/json',
           operation_id: 'create_response_stream',
           stream_format: :sse,
-          stream_media_type: "text/event-stream",
+          stream_media_type: 'text/event-stream',
           request_options: request_options,
           errors: {
             '400' => ::OctridevOpenai::ErrorResponse,
@@ -373,6 +376,7 @@ module OctridevOpenai
           declares_error: true
         ).each do |ev|
           break if ev.data == '[DONE]'
+
           decoded = JSON.parse(ev.data)
           block.call(SdkClient.decode_event(decoded, ::OctridevOpenai::ResponseStreamEvent))
         end
@@ -464,36 +468,40 @@ module OctridevOpenai
         request_options: nil,
         &block
       )
-        return enum_for(
-          __method__,
-          config: config,
-          response_id: response_id,
-          include: include,
-          stream: stream,
-          starting_after: starting_after,
-          include_obfuscation: include_obfuscation,
-          request_options: request_options
-        ) unless block
+        unless block
+          return enum_for(
+            __method__,
+            config: config,
+            response_id: response_id,
+            include: include,
+            stream: stream,
+            starting_after: starting_after,
+            include_obfuscation: include_obfuscation,
+            request_options: request_options
+          )
+        end
         SdkClient.stream(
-          'GET', [
+          'GET',
+          [
             '/responses/',
             SdkClient.encode_path_segment(response_id, name: 'response_id')
           ].join,
           config: config,
           query: {
-          'include' => QueryValue.new(include, style: 'form', explode: true),
-          'stream' => QueryValue.new(stream, style: 'form', explode: true),
-          'starting_after' => QueryValue.new(starting_after, style: 'form', explode: true),
-          'include_obfuscation' => QueryValue.new(include_obfuscation, style: 'form', explode: true)
-        },
+            'include' => QueryValue.new(include, style: 'form', explode: true),
+            'stream' => QueryValue.new(stream, style: 'form', explode: true),
+            'starting_after' => QueryValue.new(starting_after, style: 'form', explode: true),
+            'include_obfuscation' => QueryValue.new(include_obfuscation, style: 'form', explode: true)
+          },
           operation_id: 'get_response_stream',
           stream_format: :sse,
-          stream_media_type: "text/event-stream",
+          stream_media_type: 'text/event-stream',
           request_options: request_options,
           errors: { '404' => ::OctridevOpenai::ErrorResponse, '429' => ::OctridevOpenai::ErrorResponse },
           declares_error: true
         ).each do |ev|
           break if ev.data == '[DONE]'
+
           decoded = JSON.parse(ev.data)
           block.call(SdkClient.decode_event(decoded, ::OctridevOpenai::ResponseStreamEvent))
         end

@@ -123,6 +123,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -135,8 +136,8 @@ module OctridevOpenai
   end
 
   module RealtimeAudioFormatsPCMAudioFormatRate
-    V_24000 = 24000
-    VALUES = [24000].freeze
+    V_24000 = 24_000
+    VALUES = [24_000].freeze
     def self.from_value(value)
       value
     end
@@ -188,6 +189,7 @@ module OctridevOpenai
     include RealtimeSessionCreateRequestGAToolsItem
     include RealtimeResponseCreateParamsToolsItem
     include RealtimeSessionCreateResponseGAToolsItem
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -243,6 +245,7 @@ module OctridevOpenai
 
   class RealtimeMCPHTTPError
     include RealtimeMCPToolCallError
+
     FIELDS = {
       type: 'type',
       code: 'code',
@@ -289,6 +292,7 @@ module OctridevOpenai
   # A Realtime item listing tools available on an MCP server.
   class RealtimeMCPListTools
     include RealtimeConversationItem
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -346,6 +350,7 @@ module OctridevOpenai
 
   class RealtimeMCPProtocolError
     include RealtimeMCPToolCallError
+
     FIELDS = {
       type: 'type',
       code: 'code',
@@ -400,8 +405,7 @@ module OctridevOpenai
       post_instructions: 'post_instructions'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Maximum tokens allowed in the conversation after
@@ -481,14 +485,15 @@ module OctridevOpenai
   module RealtimeTruncation
     def self.from_hash(hash)
       return RealtimeTruncationPreset.from_value(hash) if hash.is_a?(::String)
-      return RealtimeTruncationRetentionRatioTruncation.from_hash(hash)
+
+      RealtimeTruncationRetentionRatioTruncation.from_hash(hash)
     end
   end
 
   module RealtimeTruncationPreset
     AUTO = 'auto'
     DISABLED = 'disabled'
-    VALUES = ['auto', 'disabled'].freeze
+    VALUES = %w[auto disabled].freeze
     def self.from_value(value)
       value
     end
@@ -631,6 +636,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -663,7 +669,7 @@ module OctridevOpenai
     MEDIUM = 'medium'
     HIGH = 'high'
     AUTO = 'auto'
-    VALUES = ['low', 'medium', 'high', 'auto'].freeze
+    VALUES = %w[low medium high auto].freeze
     def self.from_value(value)
       value
     end

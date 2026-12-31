@@ -8,7 +8,7 @@ module OctridevOpenai
   module ListEvalsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -17,7 +17,7 @@ module OctridevOpenai
   module ListEvalsOrderBy
     CREATED_AT = 'created_at'
     UPDATED_AT = 'updated_at'
-    VALUES = ['created_at', 'updated_at'].freeze
+    VALUES = %w[created_at updated_at].freeze
     def self.from_value(value)
       value
     end

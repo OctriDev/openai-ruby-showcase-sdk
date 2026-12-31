@@ -173,8 +173,7 @@ module OctridevOpenai
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the workflow to attach to this trace. This is
@@ -209,6 +208,7 @@ module OctridevOpenai
   class RealtimeSessionCreateRequestGA
     include RealtimeClientEventSessionUpdateSession
     include RealtimeCreateClientSecretRequestSession
+
     FIELDS = {
       type: 'type',
       output_modalities: 'output_modalities',
@@ -358,7 +358,7 @@ module OctridevOpenai
   module RealtimeSessionCreateRequestGAOutputModalitiesItem
     TEXT = 'text'
     AUDIO = 'audio'
-    VALUES = ['text', 'audio'].freeze
+    VALUES = %w[text audio].freeze
     def self.from_value(value)
       value
     end
@@ -390,6 +390,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return ToolChoiceOptions.from_value(hash) if hash.is_a?(::String)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'function' => ToolChoiceFunction, 'mcp' => ToolChoiceMCP }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -407,6 +408,7 @@ module OctridevOpenai
   module RealtimeSessionCreateRequestGAToolsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'function' => RealtimeFunctionTool, 'mcp' => MCPTool }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -426,8 +428,7 @@ module OctridevOpenai
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the workflow to attach to this trace. This is
@@ -461,7 +462,8 @@ module OctridevOpenai
   module RealtimeSessionCreateRequestTracing
     def self.from_hash(hash)
       return RealtimeSessionCreateRequestTracingAuto.from_value(hash) if hash.is_a?(::String)
-      return RealtimeSessionCreateRequestTracingTracingConfiguration.from_hash(hash)
+
+      RealtimeSessionCreateRequestTracingTracingConfiguration.from_hash(hash)
     end
   end
 
@@ -518,8 +520,7 @@ module OctridevOpenai
       silence_duration_ms: 'silence_duration_ms'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :threshold, :prefix_padding_ms, :silence_duration_ms

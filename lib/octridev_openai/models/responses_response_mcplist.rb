@@ -9,6 +9,7 @@ module OctridevOpenai
   # retrieved.
   class ResponseMCPListToolsCompletedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -68,6 +69,7 @@ module OctridevOpenai
   # Emitted when the attempt to list available MCP tools has failed.
   class ResponseMCPListToolsFailedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -128,6 +130,7 @@ module OctridevOpenai
   # available MCP tools.
   class ResponseMCPListToolsInProgressEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',

@@ -9,7 +9,7 @@ module OctridevOpenai
     AUTO = 'auto'
     NONE = 'none'
     REQUIRED = 'required'
-    VALUES = ['auto', 'none', 'required'].freeze
+    VALUES = %w[auto none required].freeze
     def self.from_value(value)
       value
     end
@@ -19,7 +19,7 @@ module OctridevOpenai
     NONE = 'none'
     AUTO = 'auto'
     REQUIRED = 'required'
-    VALUES = ['none', 'auto', 'required'].freeze
+    VALUES = %w[none auto required].freeze
     def self.from_value(value)
       value
     end
@@ -28,6 +28,7 @@ module OctridevOpenai
   class LiveToolSearchToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze

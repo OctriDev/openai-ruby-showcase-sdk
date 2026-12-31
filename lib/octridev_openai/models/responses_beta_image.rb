@@ -9,7 +9,7 @@ module OctridevOpenai
     TRANSPARENT = 'transparent'
     OPAQUE = 'opaque'
     AUTO = 'auto'
-    VALUES = ['transparent', 'opaque', 'auto'].freeze
+    VALUES = %w[transparent opaque auto].freeze
     def self.from_value(value)
       value
     end
@@ -20,7 +20,7 @@ module OctridevOpenai
     HIGH = 'high'
     AUTO = 'auto'
     ORIGINAL = 'original'
-    VALUES = ['low', 'high', 'auto', 'original'].freeze
+    VALUES = %w[low high auto original].freeze
     def self.from_value(value)
       value
     end
@@ -30,7 +30,7 @@ module OctridevOpenai
     GENERATE = 'generate'
     EDIT = 'edit'
     AUTO = 'auto'
-    VALUES = ['generate', 'edit', 'auto'].freeze
+    VALUES = %w[generate edit auto].freeze
     def self.from_value(value)
       value
     end
@@ -44,8 +44,7 @@ module OctridevOpenai
       file_id: 'file_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Base64-encoded mask image.
@@ -75,6 +74,7 @@ module OctridevOpenai
   class BetaImageGenTool
     include BetaTool
     include BetaToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       model: 'model',
@@ -185,7 +185,7 @@ module OctridevOpenai
     TRANSPARENT = 'transparent'
     OPAQUE = 'opaque'
     AUTO = 'auto'
-    VALUES = ['transparent', 'opaque', 'auto'].freeze
+    VALUES = %w[transparent opaque auto].freeze
     def self.from_value(value)
       value
     end
@@ -194,7 +194,7 @@ module OctridevOpenai
   module BetaImageGenToolModeration
     AUTO = 'auto'
     LOW = 'low'
-    VALUES = ['auto', 'low'].freeze
+    VALUES = %w[auto low].freeze
     def self.from_value(value)
       value
     end
@@ -204,7 +204,7 @@ module OctridevOpenai
     PNG = 'png'
     WEBP = 'webp'
     JPEG = 'jpeg'
-    VALUES = ['png', 'webp', 'jpeg'].freeze
+    VALUES = %w[png webp jpeg].freeze
     def self.from_value(value)
       value
     end
@@ -217,7 +217,7 @@ module OctridevOpenai
     XHIGH = 'xhigh'
     MAX = 'max'
     AUTO = 'auto'
-    VALUES = ['low', 'medium', 'high', 'xhigh', 'max', 'auto'].freeze
+    VALUES = %w[low medium high xhigh max auto].freeze
     def self.from_value(value)
       value
     end
@@ -240,7 +240,7 @@ module OctridevOpenai
     XHIGH = 'xhigh'
     MAX = 'max'
     AUTO = 'auto'
-    VALUES = ['low', 'medium', 'high', 'xhigh', 'max', 'auto'].freeze
+    VALUES = %w[low medium high xhigh max auto].freeze
     def self.from_value(value)
       value
     end
@@ -252,6 +252,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -297,7 +298,13 @@ module OctridevOpenai
       agent result size quality action background output_format revised_prompt
     ].freeze
 
-    attr_reader :agent, :result, :size, :quality, :action, :background, :output_format,
+    attr_reader :agent,
+                :result,
+                :size,
+                :quality,
+                :action,
+                :background,
+                :output_format,
                 :revised_prompt
     # @return [BetaImageGenToolCallType] The type of the image generation call.
     #   Always `image_generation_call`.
@@ -335,7 +342,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     GENERATING = 'generating'
     FAILED = 'failed'
-    VALUES = ['in_progress', 'completed', 'generating', 'failed'].freeze
+    VALUES = %w[in_progress completed generating failed].freeze
     def self.from_value(value)
       value
     end
@@ -436,7 +443,7 @@ module OctridevOpenai
     INPUT = 'input'
     OUTPUT = 'output'
     UNKNOWN = 'unknown'
-    VALUES = ['input', 'output', 'unknown'].freeze
+    VALUES = %w[input output unknown].freeze
     def self.from_value(value)
       value
     end
@@ -446,7 +453,7 @@ module OctridevOpenai
     PNG = 'png'
     WEBP = 'webp'
     JPEG = 'jpeg'
-    VALUES = ['png', 'webp', 'jpeg'].freeze
+    VALUES = %w[png webp jpeg].freeze
     def self.from_value(value)
       value
     end

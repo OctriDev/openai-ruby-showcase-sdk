@@ -15,6 +15,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -26,6 +27,7 @@ module OctridevOpenai
 
   class ApiError
     include PermissionErrorResponseError
+
     FIELDS = {
       code: 'code',
       message: 'message',
@@ -115,8 +117,7 @@ module OctridevOpenai
       principal_type: 'principal_type'
     }.freeze
     REQUIRED_FIELDS = %i[principal_id principal_type].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :principal_id, :principal_type
@@ -217,6 +218,7 @@ module OctridevOpenai
   class AwsExternalStorageProviderResponse
     include Provider
     include ExternalStorageResponseProvider
+
     FIELDS = {
       type: 'type',
       account_id: 'account_id',
@@ -270,6 +272,7 @@ module OctridevOpenai
   class AzureExternalStorageProviderResponse
     include Provider
     include ExternalStorageResponseProvider
+
     FIELDS = {
       type: 'type',
       tenant_id: 'tenant_id',
@@ -289,7 +292,12 @@ module OctridevOpenai
     }.freeze
     NULLABLE_FIELDS = [].freeze
 
-    attr_reader :type, :tenant_id, :subscription_id, :resource_group, :account_name, :container,
+    attr_reader :type,
+                :tenant_id,
+                :subscription_id,
+                :resource_group,
+                :account_name,
+                :container,
                 :region
 
     def initialize(**attributes)
@@ -327,7 +335,7 @@ module OctridevOpenai
   module CallableToolAllowedCaller
     DIRECT = 'direct'
     PROGRAMMATIC = 'programmatic'
-    VALUES = ['direct', 'programmatic'].freeze
+    VALUES = %w[direct programmatic].freeze
     def self.from_value(value)
       value
     end
@@ -339,6 +347,7 @@ module OctridevOpenai
     include Filters
     include CompoundFilterFiltersItem
     include VectorStoreSearchRequestFilters
+
     FIELDS = {
       type: 'type',
       key: 'key',
@@ -390,7 +399,7 @@ module OctridevOpenai
     LTE = 'lte'
     IN = 'in'
     NIN = 'nin'
-    VALUES = ['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin'].freeze
+    VALUES = %w[eq ne gt gte lt lte in nin].freeze
     def self.from_value(value)
       return value if VALUES.include?(value)
 
@@ -408,8 +417,7 @@ module OctridevOpenai
       rejected_prediction_tokens: 'rejected_prediction_tokens'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] When using Predicted Outputs, the number of tokens in the
@@ -455,8 +463,7 @@ module OctridevOpenai
       cache_write_tokens: 'cache_write_tokens'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Audio input tokens present in the prompt.
@@ -547,8 +554,7 @@ module OctridevOpenai
       y_coordinate: 'y'
     }.freeze
     REQUIRED_FIELDS = %i[x_coordinate y_coordinate].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The x-coordinate.
@@ -655,8 +661,7 @@ module OctridevOpenai
       deleted: 'deleted'
     }.freeze
     REQUIRED_FIELDS = %i[object deleted].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Identifier for the deleted assignment, such as
@@ -688,7 +693,7 @@ module OctridevOpenai
     HIGH = 'high'
     AUTO = 'auto'
     ORIGINAL = 'original'
-    VALUES = ['low', 'high', 'auto', 'original'].freeze
+    VALUES = %w[low high auto original].freeze
     def self.from_value(value)
       value
     end

@@ -27,7 +27,7 @@ module OctridevOpenai
       )
         Validation.if_given(limit) { Validation.validate_range('limit', limit, min: 1, max: 100) }
 
-        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1048576) }
+        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1_048_576) }
 
         SdkClient.request(
           'GET',
@@ -89,10 +89,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -119,10 +122,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListAgentEnvironmentsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end
@@ -193,7 +198,7 @@ module OctridevOpenai
         environment_id:,
         request_options: nil
       )
-        Validation.validate_length('environment_id', environment_id, min: 0, max: 1048576)
+        Validation.validate_length('environment_id', environment_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'GET',
@@ -239,13 +244,13 @@ module OctridevOpenai
         page: nil,
         request_options: nil
       )
-        Validation.validate_length('environment_id', environment_id, min: 0, max: 1048576)
+        Validation.validate_length('environment_id', environment_id, min: 0, max: 1_048_576)
 
-        Validation.if_given(path) { Validation.validate_length('path', path, min: 0, max: 1048576) }
+        Validation.if_given(path) { Validation.validate_length('path', path, min: 0, max: 1_048_576) }
 
         Validation.if_given(limit) { Validation.validate_range('limit', limit, min: 1, max: 100) }
 
-        Validation.if_given(page) { Validation.validate_length('page', page, min: 0, max: 1048576) }
+        Validation.if_given(page) { Validation.validate_length('page', page, min: 0, max: 1_048_576) }
 
         SdkClient.request(
           'GET',
@@ -295,7 +300,7 @@ module OctridevOpenai
         body: nil,
         request_options: nil
       )
-        Validation.validate_length('environment_id', environment_id, min: 0, max: 1048576)
+        Validation.validate_length('environment_id', environment_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'POST',
@@ -341,7 +346,7 @@ module OctridevOpenai
       )
         Validation.if_given(limit) { Validation.validate_range('limit', limit, min: 1, max: 100) }
 
-        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1048576) }
+        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1_048_576) }
 
         SdkClient.request(
           'GET',
@@ -397,10 +402,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -425,10 +433,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListAgentEnvironmentTemplatesPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end
@@ -476,7 +486,7 @@ module OctridevOpenai
         end
 
         Validation.if_given(capability_directories) do
-          Validation.validate_items('capability_directories', capability_directories, min: 0, max: 16384)
+          Validation.validate_items('capability_directories', capability_directories, min: 0, max: 16_384)
         end
 
         Validation.if_given(skills) { Validation.validate_items('skills', skills, min: 0, max: 200) }
@@ -531,7 +541,7 @@ module OctridevOpenai
         environment_template_id:,
         request_options: nil
       )
-        Validation.validate_length('environment_template_id', environment_template_id, min: 0, max: 1048576)
+        Validation.validate_length('environment_template_id', environment_template_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'GET',

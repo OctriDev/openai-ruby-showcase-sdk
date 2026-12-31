@@ -8,6 +8,7 @@ module OctridevOpenai
   # A grammar defined by the user.
   class BetaCustomGrammarFormatParam
     include BetaCustomToolParamFormat
+
     FIELDS = {
       type: 'type',
       syntax: 'syntax',
@@ -67,6 +68,7 @@ module OctridevOpenai
   # Unconstrained free-form text.
   class BetaCustomTextFormatParam
     include BetaCustomToolParamFormat
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -119,6 +121,7 @@ module OctridevOpenai
     include BetaItem
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -199,6 +202,7 @@ module OctridevOpenai
   class BetaCustomToolCallOutput
     include BetaItem
     include BetaItemField
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -273,6 +277,7 @@ module OctridevOpenai
   class BetaCustomToolCallOutputResource
     include BetaItemResource
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -341,6 +346,7 @@ module OctridevOpenai
 
   class BetaCustomToolCallResource
     include BetaItemResource
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -422,6 +428,7 @@ module OctridevOpenai
     include BetaToolSearchOutputTool
     include BetaToolSearchOutputNamespaceToolParamToolsItem
     include BetaNamespaceToolParamToolsItem
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -499,6 +506,7 @@ module OctridevOpenai
   module BetaCustomToolParamFormat
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'text' => BetaCustomTextFormatParam, 'grammar' => BetaCustomGrammarFormatParam }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

@@ -12,8 +12,7 @@ module OctridevOpenai
       max_concurrent_subagents: 'max_concurrent_subagents'
     }.freeze
     REQUIRED_FIELDS = %i[enabled].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether subagent tools are enabled.
@@ -47,8 +46,7 @@ module OctridevOpenai
       max_concurrent_subagents: 'max_concurrent_subagents'
     }.freeze
     REQUIRED_FIELDS = %i[enabled max_concurrent_subagents].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[max_concurrent_subagents].freeze
 
     # @return [Boolean] Whether subagent tools are enabled. Defaults to false.

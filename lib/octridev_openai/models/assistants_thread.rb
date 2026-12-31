@@ -10,8 +10,7 @@ module OctridevOpenai
       file_ids: 'file_ids'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] A list of file IDs made available to the
@@ -42,8 +41,7 @@ module OctridevOpenai
       vector_store_ids: 'vector_store_ids'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] The vector store attached to this thread. There
@@ -180,6 +178,7 @@ module OctridevOpenai
   # Occurs when a new thread is created.
   class ThreadStreamEvent
     include AssistantStreamEvent
+
     FIELDS = {
       enabled: 'enabled',
       event: 'event',

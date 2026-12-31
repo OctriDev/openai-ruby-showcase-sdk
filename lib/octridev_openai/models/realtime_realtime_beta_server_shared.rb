@@ -207,6 +207,7 @@ module OctridevOpenai
   module RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'tokens' => TranscriptTextUsageTokens, 'duration' => TranscriptTextUsageDuration }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -294,8 +295,7 @@ module OctridevOpenai
       param: 'param'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The type of error.
@@ -584,8 +584,7 @@ module OctridevOpenai
       event_id: 'event_id'
     }.freeze
     REQUIRED_FIELDS = %i[type message].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[code param event_id].freeze
 
     attr_reader :code, :param, :event_id

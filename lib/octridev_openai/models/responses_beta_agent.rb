@@ -11,8 +11,7 @@ module OctridevOpenai
       agent_name: 'agent_name'
     }.freeze
     REQUIRED_FIELDS = %i[agent_name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The canonical name of the agent that produced this item.
@@ -40,6 +39,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -120,6 +120,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -136,6 +137,7 @@ module OctridevOpenai
   # A message routed between agents.
   class BetaAgentMessageItemParam
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -212,6 +214,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -230,8 +233,7 @@ module OctridevOpenai
       agent_name: 'agent_name'
     }.freeze
     REQUIRED_FIELDS = %i[agent_name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The canonical name of the agent that produced this item.

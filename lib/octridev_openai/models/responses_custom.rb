@@ -8,6 +8,7 @@ module OctridevOpenai
   class CustomToolCallOutputResource
     include ItemResource
     include OutputItem
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -70,6 +71,7 @@ module OctridevOpenai
 
   class CustomToolCallResource
     include ItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',

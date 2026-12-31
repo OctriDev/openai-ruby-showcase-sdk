@@ -32,7 +32,7 @@ module OctridevOpenai
       )
         Validation.if_given(limit) { Validation.validate_range('limit', limit, min: 1, max: 100) }
 
-        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1048576) }
+        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1_048_576) }
 
         SdkClient.request(
           'GET',
@@ -101,10 +101,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -133,10 +136,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListVaultsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end
@@ -154,7 +159,7 @@ module OctridevOpenai
         metadata: nil,
         request_options: nil
       )
-        Validation.if_given(name) { Validation.validate_length('name', name, min: 1, max: 1048576) }
+        Validation.if_given(name) { Validation.validate_length('name', name, min: 1, max: 1_048_576) }
 
         SdkClient.request(
           'POST',
@@ -189,7 +194,7 @@ module OctridevOpenai
         vault_id:,
         request_options: nil
       )
-        Validation.validate_length('vault_id', vault_id, min: 0, max: 1048576)
+        Validation.validate_length('vault_id', vault_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'GET',
@@ -231,9 +236,9 @@ module OctridevOpenai
         name: nil,
         request_options: nil
       )
-        Validation.validate_length('vault_id', vault_id, min: 0, max: 1048576)
+        Validation.validate_length('vault_id', vault_id, min: 0, max: 1_048_576)
 
-        Validation.if_given(name) { Validation.validate_length('name', name, min: 1, max: 1048576) }
+        Validation.if_given(name) { Validation.validate_length('name', name, min: 1, max: 1_048_576) }
 
         SdkClient.request(
           'POST',
@@ -271,7 +276,7 @@ module OctridevOpenai
         vault_id:,
         request_options: nil
       )
-        Validation.validate_length('vault_id', vault_id, min: 0, max: 1048576)
+        Validation.validate_length('vault_id', vault_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'DELETE',
@@ -323,11 +328,11 @@ module OctridevOpenai
         status: nil,
         request_options: nil
       )
-        Validation.validate_length('vault_id', vault_id, min: 0, max: 1048576)
+        Validation.validate_length('vault_id', vault_id, min: 0, max: 1_048_576)
 
         Validation.if_given(limit) { Validation.validate_range('limit', limit, min: 1, max: 100) }
 
-        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1048576) }
+        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1_048_576) }
 
         SdkClient.request(
           'GET',
@@ -404,10 +409,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -438,10 +446,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListVaultCredentialsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end
@@ -466,9 +476,9 @@ module OctridevOpenai
         metadata: nil,
         request_options: nil
       )
-        Validation.validate_length('vault_id', vault_id, min: 0, max: 1048576)
+        Validation.validate_length('vault_id', vault_id, min: 0, max: 1_048_576)
 
-        Validation.validate_length('name', name, min: 1, max: 1048576)
+        Validation.validate_length('name', name, min: 1, max: 1_048_576)
 
         SdkClient.request(
           'POST',
@@ -510,9 +520,9 @@ module OctridevOpenai
         credential_id:,
         request_options: nil
       )
-        Validation.validate_length('vault_id', vault_id, min: 0, max: 1048576)
+        Validation.validate_length('vault_id', vault_id, min: 0, max: 1_048_576)
 
-        Validation.validate_length('credential_id', credential_id, min: 0, max: 1048576)
+        Validation.validate_length('credential_id', credential_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'GET',
@@ -556,9 +566,9 @@ module OctridevOpenai
         metadata: nil,
         request_options: nil
       )
-        Validation.validate_length('vault_id', vault_id, min: 0, max: 1048576)
+        Validation.validate_length('vault_id', vault_id, min: 0, max: 1_048_576)
 
-        Validation.validate_length('credential_id', credential_id, min: 0, max: 1048576)
+        Validation.validate_length('credential_id', credential_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'POST',
@@ -599,9 +609,9 @@ module OctridevOpenai
         credential_id:,
         request_options: nil
       )
-        Validation.validate_length('vault_id', vault_id, min: 0, max: 1048576)
+        Validation.validate_length('vault_id', vault_id, min: 0, max: 1_048_576)
 
-        Validation.validate_length('credential_id', credential_id, min: 0, max: 1048576)
+        Validation.validate_length('credential_id', credential_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'DELETE',

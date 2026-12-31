@@ -9,6 +9,7 @@ module OctridevOpenai
   class FunctionCallItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -80,6 +81,7 @@ module OctridevOpenai
   # The result supplied for a function call.
   class FunctionCallOutputItemResource
     include SessionTurnItemResource
+
     FIELDS = {
       id: 'id',
       turn_id: 'turn_id',
@@ -156,6 +158,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
       return hash.map { |item| InputContentParam.from_hash(item) } if hash.is_a?(::Array)
+
       raise SdkValidationError.new(
         'FunctionCallOutputParam',
         'variant',
@@ -168,6 +171,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
       return hash.map { |item| InputContentResource.from_hash(item) } if hash.is_a?(::Array)
+
       raise SdkValidationError.new(
         'FunctionCallOutputResource',
         'variant',
@@ -181,7 +185,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     FAILED = 'failed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'failed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed failed incomplete].freeze
     def self.from_value(value)
       value
     end

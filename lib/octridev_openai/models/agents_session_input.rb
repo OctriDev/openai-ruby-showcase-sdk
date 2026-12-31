@@ -7,7 +7,7 @@
 module OctridevOpenai
   module SessionInputParam
     DISCRIMINATOR_MAPPING = {
-      'agent.session.input.computer_use_approval_request_result' => -> {
+      'agent.session.input.computer_use_approval_request_result' => lambda {
         SessionInputParamAgentSessionInputComputerUseApprovalRequestResult
       },
       'agent.session.input.message' => -> { SessionInputParamAgentSessionInputMessage },
@@ -17,6 +17,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -33,6 +34,7 @@ module OctridevOpenai
   # Cancels the session's active turn.
   class SessionInputParamAgentSessionInputCancel
     include SessionInputParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -83,6 +85,7 @@ module OctridevOpenai
   # Responds to a pending Computer Use approval request.
   class SessionInputParamAgentSessionInputComputerUseApprovalRequestResult
     include SessionInputParam
+
     FIELDS = {
       type: 'type',
       request_id: 'request_id',
@@ -146,6 +149,7 @@ module OctridevOpenai
   # Adds one or more user messages and starts a turn.
   class SessionInputParamAgentSessionInputMessage
     include SessionInputParam
+
     FIELDS = {
       type: 'type',
       input: 'input'
@@ -203,6 +207,7 @@ module OctridevOpenai
   # Submits the result of a function call.
   class SessionInputParamAgentSessionInputToolResult
     include SessionInputParam
+
     FIELDS = {
       type: 'type',
       turn_id: 'turn_id',

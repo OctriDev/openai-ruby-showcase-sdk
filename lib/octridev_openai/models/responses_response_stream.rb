@@ -67,66 +67,65 @@ module OctridevOpenai
       'response.custom_tool_call_input.delta' => -> { ResponseCustomToolCallInputDeltaEvent },
       'response.custom_tool_call_input.done' => -> { ResponseCustomToolCallInputDoneEvent }
     }.freeze
-    UNDECIDED_VARIANTS = (
-      [
-        -> { ResponseAudioDeltaEvent },
-        -> { ResponseAudioDoneEvent },
-        -> { ResponseAudioTranscriptDeltaEvent },
-        -> { ResponseAudioTranscriptDoneEvent },
-        -> { ResponseCodeInterpreterCallCodeDeltaEvent },
-        -> { ResponseCodeInterpreterCallCodeDoneEvent },
-        -> { ResponseCodeInterpreterCallCompletedEvent },
-        -> { ResponseCodeInterpreterCallInProgressEvent },
-        -> { ResponseCodeInterpreterCallInterpretingEvent },
-        -> { ResponseCompactionCompactingStreamingEvent },
-        -> { ResponseCompletedEvent },
-        -> { ResponseContentPartAddedEvent },
-        -> { ResponseContentPartDoneEvent },
-        -> { ResponseCreatedEvent },
-        -> { ResponseFileSearchCallCompletedEvent },
-        -> { ResponseFileSearchCallInProgressEvent },
-        -> { ResponseFileSearchCallSearchingEvent },
-        -> { ResponseFunctionCallArgumentsDeltaEvent },
-        -> { ResponseFunctionCallArgumentsDoneEvent },
-        -> { ResponseShellCallCommandAddedStreamingEvent },
-        -> { ResponseShellCallCommandDeltaStreamingEvent },
-        -> { ResponseShellCallCommandDoneStreamingEvent },
-        -> { ResponseShellCallOutputContentDeltaStreamingEvent },
-        -> { ResponseInProgressEvent },
-        -> { ResponseFailedEvent },
-        -> { ResponseIncompleteEvent },
-        -> { ResponseOutputItemAddedEvent },
-        -> { ResponseOutputItemDoneEvent },
-        -> { ResponseReasoningSummaryPartAddedEvent },
-        -> { ResponseReasoningSummaryPartDoneEvent },
-        -> { ResponseReasoningSummaryTextDeltaEvent },
-        -> { ResponseReasoningSummaryTextDoneEvent },
-        -> { ResponseReasoningTextDeltaEvent },
-        -> { ResponseReasoningTextDoneEvent },
-        -> { ResponseRefusalDeltaEvent },
-        -> { ResponseTextDeltaEvent },
-        -> { ResponseTextDoneEvent },
-        -> { ResponseWebSearchCallCompletedEvent },
-        -> { ResponseWebSearchCallInProgressEvent },
-        -> { ResponseWebSearchCallSearchingEvent },
-        -> { ResponseImageGenCallCompletedEvent },
-        -> { ResponseImageGenCallGeneratingEvent },
-        -> { ResponseImageGenCallInProgressEvent },
-        -> { ResponseMCPCallArgumentsDeltaEvent },
-        -> { ResponseMCPCallArgumentsDoneEvent },
-        -> { ResponseMCPCallCompletedEvent },
-        -> { ResponseMCPCallFailedEvent },
-        -> { ResponseMCPCallInProgressEvent },
-        -> { ResponseMCPListToolsCompletedEvent },
-        -> { ResponseMCPListToolsFailedEvent },
-        -> { ResponseMCPListToolsInProgressEvent },
-        -> { ResponseQueuedEvent },
-        -> { ResponseCustomToolCallInputDeltaEvent }
-      ]
-    ).freeze
+    UNDECIDED_VARIANTS = [
+      -> { ResponseAudioDeltaEvent },
+      -> { ResponseAudioDoneEvent },
+      -> { ResponseAudioTranscriptDeltaEvent },
+      -> { ResponseAudioTranscriptDoneEvent },
+      -> { ResponseCodeInterpreterCallCodeDeltaEvent },
+      -> { ResponseCodeInterpreterCallCodeDoneEvent },
+      -> { ResponseCodeInterpreterCallCompletedEvent },
+      -> { ResponseCodeInterpreterCallInProgressEvent },
+      -> { ResponseCodeInterpreterCallInterpretingEvent },
+      -> { ResponseCompactionCompactingStreamingEvent },
+      -> { ResponseCompletedEvent },
+      -> { ResponseContentPartAddedEvent },
+      -> { ResponseContentPartDoneEvent },
+      -> { ResponseCreatedEvent },
+      -> { ResponseFileSearchCallCompletedEvent },
+      -> { ResponseFileSearchCallInProgressEvent },
+      -> { ResponseFileSearchCallSearchingEvent },
+      -> { ResponseFunctionCallArgumentsDeltaEvent },
+      -> { ResponseFunctionCallArgumentsDoneEvent },
+      -> { ResponseShellCallCommandAddedStreamingEvent },
+      -> { ResponseShellCallCommandDeltaStreamingEvent },
+      -> { ResponseShellCallCommandDoneStreamingEvent },
+      -> { ResponseShellCallOutputContentDeltaStreamingEvent },
+      -> { ResponseInProgressEvent },
+      -> { ResponseFailedEvent },
+      -> { ResponseIncompleteEvent },
+      -> { ResponseOutputItemAddedEvent },
+      -> { ResponseOutputItemDoneEvent },
+      -> { ResponseReasoningSummaryPartAddedEvent },
+      -> { ResponseReasoningSummaryPartDoneEvent },
+      -> { ResponseReasoningSummaryTextDeltaEvent },
+      -> { ResponseReasoningSummaryTextDoneEvent },
+      -> { ResponseReasoningTextDeltaEvent },
+      -> { ResponseReasoningTextDoneEvent },
+      -> { ResponseRefusalDeltaEvent },
+      -> { ResponseTextDeltaEvent },
+      -> { ResponseTextDoneEvent },
+      -> { ResponseWebSearchCallCompletedEvent },
+      -> { ResponseWebSearchCallInProgressEvent },
+      -> { ResponseWebSearchCallSearchingEvent },
+      -> { ResponseImageGenCallCompletedEvent },
+      -> { ResponseImageGenCallGeneratingEvent },
+      -> { ResponseImageGenCallInProgressEvent },
+      -> { ResponseMCPCallArgumentsDeltaEvent },
+      -> { ResponseMCPCallArgumentsDoneEvent },
+      -> { ResponseMCPCallCompletedEvent },
+      -> { ResponseMCPCallFailedEvent },
+      -> { ResponseMCPCallInProgressEvent },
+      -> { ResponseMCPListToolsCompletedEvent },
+      -> { ResponseMCPListToolsFailedEvent },
+      -> { ResponseMCPListToolsInProgressEvent },
+      -> { ResponseQueuedEvent },
+      -> { ResponseCustomToolCallInputDeltaEvent }
+    ].freeze
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -146,8 +145,7 @@ module OctridevOpenai
       include_obfuscation: 'include_obfuscation'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] When true, stream obfuscation will be enabled. Stream

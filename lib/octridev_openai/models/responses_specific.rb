@@ -8,6 +8,7 @@ module OctridevOpenai
   # Forces the model to call the apply_patch tool when executing a tool call.
   class SpecificApplyPatchParam
     include ToolChoiceParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -58,6 +59,7 @@ module OctridevOpenai
   # Forces the model to call the shell tool when a tool call is required.
   class SpecificFunctionShellParam
     include ToolChoiceParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -106,6 +108,7 @@ module OctridevOpenai
 
   class SpecificProgrammaticToolCallingParam
     include ToolChoiceParam
+
     FIELDS = {
       type: 'type'
     }.freeze

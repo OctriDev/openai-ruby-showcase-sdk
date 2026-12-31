@@ -8,6 +8,7 @@ module OctridevOpenai
   # Raw, mono G.711 A-law audio for a Live WebSocket connection.
   class LiveSessionAudioFormatPCMAParam
     include LiveAudioFormat
+
     FIELDS = {
       type: 'type',
       rate: 'rate'
@@ -61,6 +62,7 @@ module OctridevOpenai
   # Raw, mono 16-bit little-endian PCM audio for a Live WebSocket connection.
   class LiveSessionAudioFormatPCMParam
     include LiveAudioFormat
+
     FIELDS = {
       type: 'type',
       rate: 'rate'
@@ -102,9 +104,9 @@ module OctridevOpenai
   end
 
   module LiveSessionAudioFormatPCMParamRate
-    V_16000 = 16000
-    V_24000 = 24000
-    VALUES = [16000, 24000].freeze
+    V_16000 = 16_000
+    V_24000 = 24_000
+    VALUES = [16_000, 24_000].freeze
     def self.from_value(value)
       value
     end
@@ -127,6 +129,7 @@ module OctridevOpenai
   # Raw, mono G.711 μ-law audio for a Live WebSocket connection.
   class LiveSessionAudioFormatPCMUParam
     include LiveAudioFormat
+
     FIELDS = {
       type: 'type',
       rate: 'rate'
@@ -191,6 +194,7 @@ module OctridevOpenai
   class LiveSessionClosed
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',
@@ -302,6 +306,7 @@ module OctridevOpenai
     include LiveClientEvent
     include LiveForkClientEvent
     include LiveSidebandClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type'
@@ -440,6 +445,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -547,6 +553,7 @@ module OctridevOpenai
   module LiveSessionCreateRequestTransport
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'webrtc' => LiveWebRTCTransport, 'sip' => LiveSIPTransport }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -564,6 +571,7 @@ module OctridevOpenai
   module LiveSessionCreateRequestTransportRequest
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'webrtc' => LiveWebRTCTransport, 'sip' => LiveSIPTransport }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -662,6 +670,7 @@ module OctridevOpenai
   module LiveSessionCreateResponseTransport
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'webrtc' => LiveWebRTCTransport, 'sip' => LiveSessionCreateResponseTransportSip }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

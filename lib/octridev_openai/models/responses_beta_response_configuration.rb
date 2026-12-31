@@ -44,6 +44,7 @@ module OctridevOpenai
   # replaced by another configuration update.
   class BetaResponseConfigurationUpdate
     include BetaItemResource
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -148,6 +149,7 @@ module OctridevOpenai
   # configuration update.
   class BetaResponseConfigurationUpdateItemParam
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',

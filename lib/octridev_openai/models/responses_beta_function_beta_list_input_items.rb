@@ -7,6 +7,7 @@
 module OctridevOpenai
   class BetaFunctionToolCallResource
     include BetaItemResource
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -83,6 +84,7 @@ module OctridevOpenai
 
   class BetaFunctionToolParam
     include BetaNamespaceToolParamToolsItem
+
     FIELDS = {
       name: 'name',
       description: 'description',

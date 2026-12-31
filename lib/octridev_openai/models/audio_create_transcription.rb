@@ -12,7 +12,7 @@ module OctridevOpenai
     VERBOSE_JSON = 'verbose_json'
     VTT = 'vtt'
     DIARIZED_JSON = 'diarized_json'
-    VALUES = ['json', 'text', 'srt', 'verbose_json', 'vtt', 'diarized_json'].freeze
+    VALUES = %w[json text srt verbose_json vtt diarized_json].freeze
     def self.from_value(value)
       value
     end
@@ -94,7 +94,7 @@ module OctridevOpenai
     FLAC = 'flac'
     WAV = 'wav'
     PCM = 'pcm'
-    VALUES = ['mp3', 'opus', 'aac', 'flac', 'wav', 'pcm'].freeze
+    VALUES = %w[mp3 opus aac flac wav pcm].freeze
     def self.from_value(value)
       value
     end
@@ -103,7 +103,7 @@ module OctridevOpenai
   module CreateSpeechRequestStreamFormat
     SSE = 'sse'
     AUDIO = 'audio'
-    VALUES = ['sse', 'audio'].freeze
+    VALUES = %w[sse audio].freeze
     def self.from_value(value)
       value
     end
@@ -114,8 +114,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = %i[id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The custom voice ID, e.g. `voice_1234`.
@@ -148,7 +147,7 @@ module OctridevOpenai
           next
         end
       end
-      return CreateSpeechRequestVoiceObject.from_hash(hash)
+      CreateSpeechRequestVoiceObject.from_hash(hash)
     end
   end
 
@@ -156,7 +155,7 @@ module OctridevOpenai
     FABLE = 'fable'
     ONYX = 'onyx'
     NOVA = 'nova'
-    VALUES = ['fable', 'onyx', 'nova'].freeze
+    VALUES = %w[fable onyx nova].freeze
     def self.from_value(value)
       value
     end
@@ -170,6 +169,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -310,7 +310,7 @@ module OctridevOpenai
   module CreateTranscriptionRequestTimestampGranularitiesItem
     WORD = 'word'
     SEGMENT = 'segment'
-    VALUES = ['word', 'segment'].freeze
+    VALUES = %w[word segment].freeze
     def self.from_value(value)
       value
     end
@@ -319,7 +319,8 @@ module OctridevOpenai
   module CreateTranscriptionRequestChunkingStrategy
     def self.from_hash(hash)
       return CreateTranscriptionRequestChunkingStrategyAuto.from_value(hash) if hash.is_a?(::String)
-      return VadConfig.from_hash(hash)
+
+      VadConfig.from_hash(hash)
     end
   end
 
@@ -340,7 +341,8 @@ module OctridevOpenai
       type = shape_mapping.find { |required, _type| hash.is_a?(::Hash) && hash.key?(required) }&.last
       decoded = type&.from_hash(hash)
       return decoded unless type.nil?
-      return CreateTranscriptionResponseJson.from_hash(hash)
+
+      CreateTranscriptionResponseJson.from_hash(hash)
     end
   end
 
@@ -348,6 +350,7 @@ module OctridevOpenai
   # including the combined transcript and speaker-segment annotations.
   class CreateTranscriptionResponseDiarizedJson
     include CreateTranscriptionResponse
+
     FIELDS = {
       task: 'task',
       duration: 'duration',
@@ -413,6 +416,7 @@ module OctridevOpenai
   module CreateTranscriptionResponseDiarizedJsonUsage
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'tokens' => TranscriptTextUsageTokens, 'duration' => TranscriptTextUsageDuration }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -434,8 +438,7 @@ module OctridevOpenai
       bytes: 'bytes'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The token in the transcription.
@@ -467,6 +470,7 @@ module OctridevOpenai
   # input.
   class CreateTranscriptionResponseJson
     include CreateTranscriptionResponse
+
     FIELDS = {
       text: 'text',
       languages: 'languages',
@@ -523,6 +527,7 @@ module OctridevOpenai
   module CreateTranscriptionResponseJsonUsage
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'tokens' => TranscriptTextUsageTokens, 'duration' => TranscriptTextUsageDuration }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -546,6 +551,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -563,6 +569,7 @@ module OctridevOpenai
   # the provided input.
   class CreateTranscriptionResponseVerboseJson
     include CreateTranscriptionResponse
+
     FIELDS = {
       language: 'language',
       duration: 'duration',
@@ -680,7 +687,7 @@ module OctridevOpenai
     SRT = 'srt'
     VERBOSE_JSON = 'verbose_json'
     VTT = 'vtt'
-    VALUES = ['json', 'text', 'srt', 'verbose_json', 'vtt'].freeze
+    VALUES = %w[json text srt verbose_json vtt].freeze
     def self.from_value(value)
       value
     end
@@ -694,7 +701,8 @@ module OctridevOpenai
       type = shape_mapping.find { |required, _type| hash.is_a?(::Hash) && hash.key?(required) }&.last
       decoded = type&.from_hash(hash)
       return decoded unless type.nil?
-      return CreateTranslationResponseJson.from_hash(hash)
+
+      CreateTranslationResponseJson.from_hash(hash)
     end
   end
 end

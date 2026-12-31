@@ -11,6 +11,7 @@ module OctridevOpenai
     include ChatCompletionRequestSystemMessageContentPart
     include ChatCompletionRequestToolMessageContentPart
     include ChatCompletionRequestUserMessageContentPart
+
     FIELDS = {
       type: 'type',
       text: 'text',
@@ -74,6 +75,7 @@ module OctridevOpenai
   # messages for this purpose instead.
   class ChatCompletionRequestSystemMessage
     include ChatCompletionRequestMessage
+
     FIELDS = {
       content: 'content',
       role: 'role',
@@ -130,12 +132,13 @@ module OctridevOpenai
 
   module ChatCompletionRequestSystemMessageContentPart
     def self.from_hash(hash)
-      return ChatCompletionRequestMessageContentPartText.from_hash(hash)
+      ChatCompletionRequestMessageContentPartText.from_hash(hash)
     end
   end
 
   class ChatCompletionRequestToolMessage
     include ChatCompletionRequestMessage
+
     FIELDS = {
       role: 'role',
       content: 'content',
@@ -191,7 +194,7 @@ module OctridevOpenai
 
   module ChatCompletionRequestToolMessageContentPart
     def self.from_hash(hash)
-      return ChatCompletionRequestMessageContentPartText.from_hash(hash)
+      ChatCompletionRequestMessageContentPartText.from_hash(hash)
     end
   end
 
@@ -199,6 +202,7 @@ module OctridevOpenai
   # information.
   class ChatCompletionRequestUserMessage
     include ChatCompletionRequestMessage
+
     FIELDS = {
       content: 'content',
       role: 'role',
@@ -263,6 +267,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

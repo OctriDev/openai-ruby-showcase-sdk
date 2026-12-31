@@ -8,6 +8,7 @@ module OctridevOpenai
   # Action type "find_in_page": Searches for a pattern within a loaded page.
   class WebSearchActionFind
     include WebSearchToolCallAction
+
     FIELDS = {
       type: 'type',
       url: 'url',
@@ -61,6 +62,7 @@ module OctridevOpenai
   # Action type "open_page" - Opens a specific URL from search results.
   class WebSearchActionOpenPage
     include WebSearchToolCallAction
+
     FIELDS = {
       type: 'type',
       url: 'url'
@@ -152,6 +154,7 @@ module OctridevOpenai
   # Action type "search" - Performs a web search query.
   class WebSearchActionSearch
     include WebSearchToolCallAction
+
     FIELDS = {
       type: 'type',
       query: 'query',
@@ -270,7 +273,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     FAILED = 'failed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'searching', 'completed', 'failed', 'incomplete'].freeze
+    VALUES = %w[in_progress searching completed failed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -281,6 +284,7 @@ module OctridevOpenai
   class WebSearchPreviewTool
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       user_location: 'user_location',
@@ -335,7 +339,7 @@ module OctridevOpenai
   module WebSearchPreviewToolType
     WEB_SEARCH_PREVIEW = 'web_search_preview'
     WEB_SEARCH_PREVIEW_2025_03_11 = 'web_search_preview_2025_03_11'
-    VALUES = ['web_search_preview', 'web_search_preview_2025_03_11'].freeze
+    VALUES = %w[web_search_preview web_search_preview_2025_03_11].freeze
     def self.from_value(value)
       return value if VALUES.include?(value)
 
@@ -349,8 +353,7 @@ module OctridevOpenai
       allowed_domains: 'allowed_domains'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[allowed_domains].freeze
 
     # @return [Array_of_String] Allowed domains for the search. If not provided,
@@ -382,6 +385,7 @@ module OctridevOpenai
   class WebSearchTool
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       external_web_access: 'external_web_access',
@@ -448,7 +452,7 @@ module OctridevOpenai
     LOW = 'low'
     MEDIUM = 'medium'
     HIGH = 'high'
-    VALUES = ['low', 'medium', 'high'].freeze
+    VALUES = %w[low medium high].freeze
     def self.from_value(value)
       value
     end
@@ -457,7 +461,7 @@ module OctridevOpenai
   module WebSearchToolType
     WEB_SEARCH = 'web_search'
     WEB_SEARCH_2025_08_26 = 'web_search_2025_08_26'
-    VALUES = ['web_search', 'web_search_2025_08_26'].freeze
+    VALUES = %w[web_search web_search_2025_08_26].freeze
     def self.from_value(value)
       return value if VALUES.include?(value)
 
@@ -473,6 +477,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -542,6 +547,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

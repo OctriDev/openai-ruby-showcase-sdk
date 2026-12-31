@@ -8,6 +8,7 @@ module OctridevOpenai
   # The image output from the code interpreter.
   class BetaCodeInterpreterOutputImage
     include BetaCodeInterpreterToolCallOutputsItem
+
     FIELDS = {
       type: 'type',
       url: 'url'
@@ -61,6 +62,7 @@ module OctridevOpenai
   # The logs output from the code interpreter.
   class BetaCodeInterpreterOutputLogs
     include BetaCodeInterpreterToolCallOutputsItem
+
     FIELDS = {
       type: 'type',
       logs: 'logs'
@@ -115,6 +117,7 @@ module OctridevOpenai
   class BetaCodeInterpreterTool
     include BetaTool
     include BetaToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       container: 'container',
@@ -184,6 +187,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -254,7 +258,7 @@ module OctridevOpenai
     INCOMPLETE = 'incomplete'
     INTERPRETING = 'interpreting'
     FAILED = 'failed'
-    VALUES = ['in_progress', 'completed', 'incomplete', 'interpreting', 'failed'].freeze
+    VALUES = %w[in_progress completed incomplete interpreting failed].freeze
     def self.from_value(value)
       value
     end
@@ -277,6 +281,7 @@ module OctridevOpenai
   module BetaCodeInterpreterToolCallOutputsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'logs' => BetaCodeInterpreterOutputLogs, 'image' => BetaCodeInterpreterOutputImage }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -294,7 +299,8 @@ module OctridevOpenai
   module BetaCodeInterpreterToolContainer
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
-      return BetaAutoCodeInterpreterToolParam.from_hash(hash)
+
+      BetaAutoCodeInterpreterToolParam.from_hash(hash)
     end
   end
 end

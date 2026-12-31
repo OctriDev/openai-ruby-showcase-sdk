@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when a file search call is completed (results found).
   class BetaResponseFileSearchCallCompletedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -75,6 +76,7 @@ module OctridevOpenai
   # Emitted when a file search call is initiated.
   class BetaResponseFileSearchCallInProgressEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -142,6 +144,7 @@ module OctridevOpenai
   # Emitted when a file search is currently searching.
   class BetaResponseFileSearchCallSearchingEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

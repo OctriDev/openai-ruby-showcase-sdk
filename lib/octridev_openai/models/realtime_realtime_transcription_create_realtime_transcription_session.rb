@@ -182,7 +182,7 @@ module OctridevOpenai
     PCM16 = 'pcm16'
     G711_ULAW = 'g711_ulaw'
     G711_ALAW = 'g711_alaw'
-    VALUES = ['pcm16', 'g711_ulaw', 'g711_alaw'].freeze
+    VALUES = %w[pcm16 g711_ulaw g711_alaw].freeze
     def self.from_value(value)
       value
     end
@@ -343,6 +343,7 @@ module OctridevOpenai
   class RealtimeTranscriptionSessionCreateRequestGA
     include RealtimeClientEventSessionUpdateSession
     include RealtimeCreateClientSecretRequestSession
+
     FIELDS = {
       type: 'type',
       audio: 'audio',
@@ -422,8 +423,7 @@ module OctridevOpenai
       expires_at: 'expires_at'
     }.freeze
     REQUIRED_FIELDS = %i[value expires_at].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Ephemeral key usable in client environments to authenticate
@@ -463,8 +463,7 @@ module OctridevOpenai
       silence_duration_ms: 'silence_duration_ms'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Type of turn detection, only `server_vad` is currently
@@ -572,7 +571,7 @@ module OctridevOpenai
   module RealtimeTranscriptionSessionCreateResponseModalitiesItem
     TEXT = 'text'
     AUDIO = 'audio'
-    VALUES = ['text', 'audio'].freeze
+    VALUES = %w[text audio].freeze
     def self.from_value(value)
       value
     end
@@ -624,8 +623,7 @@ module OctridevOpenai
       silence_duration_ms: 'silence_duration_ms'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Type of turn detection, only `server_vad` is currently

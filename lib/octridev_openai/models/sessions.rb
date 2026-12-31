@@ -11,8 +11,7 @@ module OctridevOpenai
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Enable automatic thread title generation. Defaults to
@@ -202,8 +201,7 @@ module OctridevOpenai
       max_files: 'max_files'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Enable uploads for this session. Defaults to false.
@@ -240,8 +238,7 @@ module OctridevOpenai
       recent_threads: 'recent_threads'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Enables chat users to access previous ChatKit threads.
@@ -275,8 +272,7 @@ module OctridevOpenai
       max_requests_per1_minute: 'max_requests_per_1_minute'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Maximum number of requests allowed per minute for the
@@ -354,8 +350,7 @@ module OctridevOpenai
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether tracing is enabled during the session. Defaults to

@@ -7,6 +7,7 @@
 module OctridevOpenai
   class LiveDecisionsDelegationParam
     include Delegation
+
     FIELDS = {
       type: 'type',
       decisions: 'decisions'
@@ -59,6 +60,7 @@ module OctridevOpenai
   class LiveDecisionsDelegationParam2
     include LiveSessionCreateParamsDelegation
     include LiveSessionResourceParamDelegation
+
     FIELDS = {
       type: 'type',
       decisions: 'decisions'
@@ -110,6 +112,7 @@ module OctridevOpenai
 
   class LiveDecisionsDelegationUpdateParam
     include LiveSessionUpdateParamsDelegation
+
     FIELDS = {
       type: 'type',
       decisions: 'decisions'

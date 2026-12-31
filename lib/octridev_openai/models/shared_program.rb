@@ -10,6 +10,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -68,6 +69,7 @@ module OctridevOpenai
 
   class ProgramItemParam
     include InputItem
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -129,6 +131,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -189,6 +192,7 @@ module OctridevOpenai
 
   class ProgramOutputItemParam
     include InputItem
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -249,7 +253,7 @@ module OctridevOpenai
   module ProgramOutputItemStatus
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['completed', 'incomplete'].freeze
+    VALUES = %w[completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -258,7 +262,7 @@ module OctridevOpenai
   module ProgramOutputStatus
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['completed', 'incomplete'].freeze
+    VALUES = %w[completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -266,6 +270,7 @@ module OctridevOpenai
 
   class ProgramToolCallCaller
     include ToolCallCaller
+
     FIELDS = {
       type: 'type',
       caller_id: 'caller_id'
@@ -313,6 +318,7 @@ module OctridevOpenai
 
   class ProgramToolCallCallerParam
     include ToolCallCallerParam
+
     FIELDS = {
       type: 'type',
       caller_id: 'caller_id'

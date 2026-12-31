@@ -9,6 +9,7 @@ module OctridevOpenai
   # of the files to run the code on.
   class AutoCodeInterpreterToolParam
     include CodeInterpreterToolContainer
+
     FIELDS = {
       type: 'type',
       file_ids: 'file_ids',
@@ -74,6 +75,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

@@ -9,7 +9,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -20,7 +20,7 @@ module OctridevOpenai
     HIGH = 'high'
     AUTO = 'auto'
     ORIGINAL = 'original'
-    VALUES = ['low', 'high', 'auto', 'original'].freeze
+    VALUES = %w[low high auto original].freeze
     def self.from_value(value)
       value
     end
@@ -32,8 +32,7 @@ module OctridevOpenai
       cache_write_tokens: 'cache_write_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[cached_tokens cache_write_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :cached_tokens, :cache_write_tokens
@@ -59,7 +58,7 @@ module OctridevOpenai
   module MessagePhaseParam
     COMMENTARY = 'commentary'
     FINAL_ANSWER = 'final_answer'
-    VALUES = ['commentary', 'final_answer'].freeze
+    VALUES = %w[commentary final_answer].freeze
     def self.from_value(value)
       value
     end
@@ -70,8 +69,7 @@ module OctridevOpenai
       reasoning_tokens: 'reasoning_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[reasoning_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :reasoning_tokens
@@ -96,6 +94,7 @@ module OctridevOpenai
 
   class PublicDecisionsUsageResponseResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       has_more: 'has_more',
@@ -167,7 +166,10 @@ module OctridevOpenai
     }.freeze
     NULLABLE_FIELDS = [].freeze
 
-    attr_reader :input_tokens, :input_tokens_details, :output_tokens, :output_tokens_details,
+    attr_reader :input_tokens,
+                :input_tokens_details,
+                :output_tokens,
+                :output_tokens_details,
                 :total_tokens
 
     def initialize(**attributes)

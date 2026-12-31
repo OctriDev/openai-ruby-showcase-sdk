@@ -10,6 +10,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -71,6 +72,7 @@ module OctridevOpenai
 
   class AdditionalToolsItemParam
     include Item
+
     FIELDS = {
       id: 'id',
       type: 'type',

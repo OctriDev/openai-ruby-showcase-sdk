@@ -8,6 +8,7 @@ module OctridevOpenai
   module TextFormatParam
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'text' => TextFormatParamText, 'json_schema' => TextFormatParamJsonSchema }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -25,6 +26,7 @@ module OctridevOpenai
   # Constrains generated text to a JSON Schema.
   class TextFormatParamJsonSchema
     include TextFormatParam
+
     FIELDS = {
       type: 'type',
       schema: 'schema'
@@ -78,6 +80,7 @@ module OctridevOpenai
   # Generates ordinary text without a structured-output constraint.
   class TextFormatParamText
     include TextFormatParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -123,6 +126,7 @@ module OctridevOpenai
   module TextFormatResource
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'text' => TextFormatResourceText, 'json_schema' => TextFormatResourceJsonSchema }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -140,6 +144,7 @@ module OctridevOpenai
   # Constrains generated text to a JSON Schema.
   class TextFormatResourceJsonSchema
     include TextFormatResource
+
     FIELDS = {
       type: 'type',
       schema: 'schema'
@@ -193,6 +198,7 @@ module OctridevOpenai
   # Generates ordinary text without a structured-output constraint.
   class TextFormatResourceText
     include TextFormatResource
+
     FIELDS = {
       type: 'type'
     }.freeze

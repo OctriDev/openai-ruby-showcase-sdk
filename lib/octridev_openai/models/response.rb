@@ -51,6 +51,7 @@ module OctridevOpenai
   # Emitted when an error occurs while processing a Responses WebSocket request.
   class ResponseWsError
     include ResponsesServerEvent
+
     FIELDS = {
       type: 'type',
       status: 'status',

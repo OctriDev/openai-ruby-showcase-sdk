@@ -140,7 +140,7 @@ module OctridevOpenai
   module PromptCacheModeEnum
     IMPLICIT = 'implicit'
     EXPLICIT = 'explicit'
-    VALUES = ['implicit', 'explicit'].freeze
+    VALUES = %w[implicit explicit].freeze
     def self.from_value(value)
       value
     end

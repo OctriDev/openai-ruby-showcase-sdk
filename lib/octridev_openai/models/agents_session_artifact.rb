@@ -8,6 +8,7 @@ module OctridevOpenai
   # A page of Agents API resources, with IDs for retrieving additional pages.
   class SessionArtifactListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

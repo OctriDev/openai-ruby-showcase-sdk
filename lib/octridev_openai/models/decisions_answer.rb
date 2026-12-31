@@ -15,6 +15,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -30,6 +31,7 @@ module OctridevOpenai
 
   class AnswerResourceChoice
     include AnswerResource
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -88,6 +90,7 @@ module OctridevOpenai
 
   class AnswerResourcePredicate
     include AnswerResource
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -142,6 +145,7 @@ module OctridevOpenai
   # request can still receive answers.
   class AnswerResourceRefusal
     include AnswerResource
+
     FIELDS = {
       type: 'type',
       name: 'name'
@@ -189,6 +193,7 @@ module OctridevOpenai
 
   class AnswerResourceScore
     include AnswerResource
+
     FIELDS = {
       type: 'type',
       name: 'name',

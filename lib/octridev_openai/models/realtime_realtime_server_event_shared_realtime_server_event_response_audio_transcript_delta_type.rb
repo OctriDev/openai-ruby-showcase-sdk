@@ -24,6 +24,7 @@ module OctridevOpenai
   # cancelled.
   class RealtimeServerEventResponseAudioTranscriptDone
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -139,6 +140,7 @@ module OctridevOpenai
   # during response generation.
   class RealtimeServerEventResponseContentPartAdded
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -197,7 +199,7 @@ module OctridevOpenai
   module RealtimeServerEventResponseContentPartAddedPartType
     AUDIO = 'audio'
     TEXT = 'text'
-    VALUES = ['audio', 'text'].freeze
+    VALUES = %w[audio text].freeze
     def self.from_value(value)
       value
     end
@@ -265,6 +267,7 @@ module OctridevOpenai
   # Also emitted when a Response is interrupted, incomplete, or cancelled.
   class RealtimeServerEventResponseContentPartDone
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -323,7 +326,7 @@ module OctridevOpenai
   module RealtimeServerEventResponseContentPartDonePartType
     AUDIO = 'audio'
     TEXT = 'text'
-    VALUES = ['audio', 'text'].freeze
+    VALUES = %w[audio text].freeze
     def self.from_value(value)
       value
     end
@@ -347,6 +350,7 @@ module OctridevOpenai
   # creation, where the response is in an initial state of `in_progress`.
   class RealtimeServerEventResponseCreated
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -412,6 +416,7 @@ module OctridevOpenai
   # were generated during the…
   class RealtimeServerEventResponseDone
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -471,6 +476,7 @@ module OctridevOpenai
   # Returned when the model-generated function call arguments are updated.
   class RealtimeServerEventResponseFunctionCallArgumentsDelta
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -541,6 +547,7 @@ module OctridevOpenai
   # cancelled.
   class RealtimeServerEventResponseFunctionCallArgumentsDone
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -613,6 +620,7 @@ module OctridevOpenai
   # generation.
   class RealtimeServerEventResponseMCPCallArgumentsDelta
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',

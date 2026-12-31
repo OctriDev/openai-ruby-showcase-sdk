@@ -8,6 +8,7 @@ module OctridevOpenai
   # Groups function/custom tools under a shared namespace.
   class NamespaceToolParam
     include Tool
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -66,6 +67,7 @@ module OctridevOpenai
   module NamespaceToolParamToolsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'function' => FunctionToolParam, 'custom' => CustomToolParam }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

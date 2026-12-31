@@ -8,19 +8,20 @@ module OctridevOpenai
   module BetaConversationParam
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
-      return BetaConversationParam2.from_hash(hash)
+
+      BetaConversationParam2.from_hash(hash)
     end
   end
 
   # The conversation that this response belongs to.
   class BetaConversationParam2
     include BetaConversationParam
+
     FIELDS = {
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = %i[id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The unique ID of the conversation.

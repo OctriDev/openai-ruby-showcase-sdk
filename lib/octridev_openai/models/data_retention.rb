@@ -60,9 +60,9 @@ module OctridevOpenai
     MODIFIED_ABUSE_MONITORING = 'modified_abuse_monitoring'
     ENHANCED_ZERO_DATA_RETENTION = 'enhanced_zero_data_retention'
     ENHANCED_MODIFIED_ABUSE_MONITORING = 'enhanced_modified_abuse_monitoring'
-    VALUES = [
-      'zero_data_retention', 'modified_abuse_monitoring', 'enhanced_zero_data_retention',
-      'enhanced_modified_abuse_monitoring'
+    VALUES = %w[
+      zero_data_retention modified_abuse_monitoring enhanced_zero_data_retention
+      enhanced_modified_abuse_monitoring
     ].freeze
     def self.from_value(value)
       value
@@ -126,9 +126,9 @@ module OctridevOpenai
     MODIFIED_ABUSE_MONITORING = 'modified_abuse_monitoring'
     ENHANCED_ZERO_DATA_RETENTION = 'enhanced_zero_data_retention'
     ENHANCED_MODIFIED_ABUSE_MONITORING = 'enhanced_modified_abuse_monitoring'
-    VALUES = [
-      'organization_default', 'none', 'zero_data_retention', 'modified_abuse_monitoring',
-      'enhanced_zero_data_retention', 'enhanced_modified_abuse_monitoring'
+    VALUES = %w[
+      organization_default none zero_data_retention modified_abuse_monitoring
+      enhanced_zero_data_retention enhanced_modified_abuse_monitoring
     ].freeze
     def self.from_value(value)
       value
@@ -175,9 +175,9 @@ module OctridevOpenai
     MODIFIED_ABUSE_MONITORING = 'modified_abuse_monitoring'
     ENHANCED_ZERO_DATA_RETENTION = 'enhanced_zero_data_retention'
     ENHANCED_MODIFIED_ABUSE_MONITORING = 'enhanced_modified_abuse_monitoring'
-    VALUES = [
-      'zero_data_retention', 'modified_abuse_monitoring', 'enhanced_zero_data_retention',
-      'enhanced_modified_abuse_monitoring'
+    VALUES = %w[
+      zero_data_retention modified_abuse_monitoring enhanced_zero_data_retention
+      enhanced_modified_abuse_monitoring
     ].freeze
     def self.from_value(value)
       value
@@ -226,9 +226,9 @@ module OctridevOpenai
     MODIFIED_ABUSE_MONITORING = 'modified_abuse_monitoring'
     ENHANCED_ZERO_DATA_RETENTION = 'enhanced_zero_data_retention'
     ENHANCED_MODIFIED_ABUSE_MONITORING = 'enhanced_modified_abuse_monitoring'
-    VALUES = [
-      'organization_default', 'none', 'zero_data_retention', 'modified_abuse_monitoring',
-      'enhanced_zero_data_retention', 'enhanced_modified_abuse_monitoring'
+    VALUES = %w[
+      organization_default none zero_data_retention modified_abuse_monitoring
+      enhanced_zero_data_retention enhanced_modified_abuse_monitoring
     ].freeze
     def self.from_value(value)
       value

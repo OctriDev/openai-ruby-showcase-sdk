@@ -9,6 +9,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type',
       server_label: 'server_label',
@@ -60,6 +61,7 @@ module OctridevOpenai
   class LiveMCPToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze

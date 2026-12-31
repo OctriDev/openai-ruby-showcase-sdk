@@ -8,6 +8,7 @@ module OctridevOpenai
   # A paginated list of thread items rendered for the ChatKit API.
   class ThreadItemListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -72,8 +73,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = %i[id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Identifier of the requested tool.
@@ -100,6 +100,7 @@ module OctridevOpenai
   # Annotation that references a URL.
   class UrlAnnotation
     include ResponseOutputTextAnnotationsItem
+
     FIELDS = {
       type: 'type',
       source: 'source'
@@ -197,6 +198,7 @@ module OctridevOpenai
   # Text block that a user contributed to the thread.
   class UserMessageInputText
     include UserMessageItemContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -246,6 +248,7 @@ module OctridevOpenai
   # User-authored messages within a thread.
   class UserMessageItem
     include ThreadItem
+
     FIELDS = {
       id: 'id',
       object: 'object',
@@ -334,6 +337,7 @@ module OctridevOpenai
   module UserMessageItemContentItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'input_text' => UserMessageInputText, 'quoted_text' => UserMessageQuotedText }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -351,6 +355,7 @@ module OctridevOpenai
   # Quoted snippet that the user referenced in their message.
   class UserMessageQuotedText
     include UserMessageItemContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -400,6 +405,7 @@ module OctridevOpenai
   # Thread item that renders a widget payload.
   class WidgetMessageItem
     include ThreadItem
+
     FIELDS = {
       id: 'id',
       object: 'object',

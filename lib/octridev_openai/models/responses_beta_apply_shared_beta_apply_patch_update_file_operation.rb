@@ -8,6 +8,7 @@ module OctridevOpenai
   # Instruction describing how to update a file via the apply_patch tool.
   class BetaApplyPatchUpdateFileOperation
     include BetaApplyPatchToolCallOperation
+
     FIELDS = {
       type: 'type',
       path: 'path',
@@ -64,6 +65,7 @@ module OctridevOpenai
   # Instruction for updating an existing file via the apply_patch tool.
   class BetaApplyPatchUpdateFileOperationParam
     include BetaApplyPatchOperationParam
+
     FIELDS = {
       type: 'type',
       path: 'path',

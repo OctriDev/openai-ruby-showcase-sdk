@@ -9,6 +9,7 @@ module OctridevOpenai
   # stopped.
   class SessionEventAgentSessionEnvironmentSuspended
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -75,6 +76,7 @@ module OctridevOpenai
   # Emitted when a session fails.
   class SessionEventAgentSessionFailed
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -134,6 +136,7 @@ module OctridevOpenai
   # Emitted when a session becomes idle.
   class SessionEventAgentSessionIdle
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -193,6 +196,7 @@ module OctridevOpenai
   # Emitted when a session starts processing a turn.
   class SessionEventAgentSessionInProgress
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -252,6 +256,7 @@ module OctridevOpenai
   # Emitted when a session is waiting for one or more required actions.
   class SessionEventAgentSessionRequiresAction
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -311,6 +316,7 @@ module OctridevOpenai
   # Emitted when a closed subagent successfully resumes.
   class SessionEventAgentSessionSubagentActive
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -370,6 +376,7 @@ module OctridevOpenai
   # Emitted when a subagent is closed.
   class SessionEventAgentSessionSubagentClosed
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -429,6 +436,7 @@ module OctridevOpenai
   # Emitted when a subagent is created.
   class SessionEventAgentSessionSubagentCreated
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -488,6 +496,7 @@ module OctridevOpenai
   # Emitted when a turn is cancelled.
   class SessionEventAgentSessionTurnCancelled
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -560,6 +569,7 @@ module OctridevOpenai
   # Emitted when a turn completes.
   class SessionEventAgentSessionTurnCompleted
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -632,6 +642,7 @@ module OctridevOpenai
   # Emitted when an output text content part is added.
   class SessionEventAgentSessionTurnContentPartAdded
     include SessionEvent
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',

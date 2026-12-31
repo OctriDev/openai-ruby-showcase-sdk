@@ -125,7 +125,7 @@ module OctridevOpenai
   module InviteProjectsItemRole
     MEMBER = 'member'
     OWNER = 'owner'
-    VALUES = ['member', 'owner'].freeze
+    VALUES = %w[member owner].freeze
     def self.from_value(value)
       value
     end
@@ -134,7 +134,7 @@ module OctridevOpenai
   module InviteRole
     OWNER = 'owner'
     READER = 'reader'
-    VALUES = ['owner', 'reader'].freeze
+    VALUES = %w[owner reader].freeze
     def self.from_value(value)
       value
     end
@@ -144,7 +144,7 @@ module OctridevOpenai
     ACCEPTED = 'accepted'
     EXPIRED = 'expired'
     PENDING = 'pending'
-    VALUES = ['accepted', 'expired', 'pending'].freeze
+    VALUES = %w[accepted expired pending].freeze
     def self.from_value(value)
       value
     end
@@ -197,6 +197,7 @@ module OctridevOpenai
 
   class InviteListResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -342,7 +343,7 @@ module OctridevOpenai
   module InviteRequestProjectsItemRole
     MEMBER = 'member'
     OWNER = 'owner'
-    VALUES = ['member', 'owner'].freeze
+    VALUES = %w[member owner].freeze
     def self.from_value(value)
       value
     end
@@ -351,7 +352,7 @@ module OctridevOpenai
   module InviteRequestRole
     READER = 'reader'
     OWNER = 'owner'
-    VALUES = ['reader', 'owner'].freeze
+    VALUES = %w[reader owner].freeze
     def self.from_value(value)
       value
     end

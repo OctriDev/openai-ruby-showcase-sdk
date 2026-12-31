@@ -17,6 +17,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -33,6 +34,7 @@ module OctridevOpenai
   # Browser use in an OpenAI-hosted session.
   class PersistedAgentToolConfigParamComputerUse
     include PersistedAgentToolConfigParam
+
     FIELDS = {
       type: 'type',
       include_screenshots: 'include_screenshots'
@@ -87,6 +89,7 @@ module OctridevOpenai
   # A function defined by the application.
   class PersistedAgentToolConfigParamFunction
     include PersistedAgentToolConfigParam
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -150,6 +153,7 @@ module OctridevOpenai
   # Tools provided by a remote MCP server without stored credentials.
   class PersistedAgentToolConfigParamMcp
     include PersistedAgentToolConfigParam
+
     FIELDS = {
       type: 'type',
       server_label: 'server_label',
@@ -233,6 +237,7 @@ module OctridevOpenai
   # Enables calling tools from model-generated code.
   class PersistedAgentToolConfigParamProgrammaticToolCalling
     include PersistedAgentToolConfigParam
+
     FIELDS = {
       type: 'type',
       enabled: 'enabled'
@@ -287,6 +292,7 @@ module OctridevOpenai
   # Discovers deferred function tools and loads them into the model context.
   class PersistedAgentToolConfigParamToolSearch
     include PersistedAgentToolConfigParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -337,6 +343,7 @@ module OctridevOpenai
   # Web search.
   class PersistedAgentToolConfigParamWebSearch
     include PersistedAgentToolConfigParam
+
     FIELDS = {
       type: 'type',
       mode: 'mode',
@@ -421,6 +428,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -437,6 +445,7 @@ module OctridevOpenai
   # Browser use in an OpenAI-hosted session.
   class PersistedAgentToolResourceComputerUse
     include PersistedAgentToolResource
+
     FIELDS = {
       type: 'type',
       include_screenshots: 'include_screenshots'
@@ -490,6 +499,7 @@ module OctridevOpenai
   # A function defined by the application.
   class PersistedAgentToolResourceFunction
     include PersistedAgentToolResource
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -553,6 +563,7 @@ module OctridevOpenai
   # Tools provided by a remote MCP server without stored credentials.
   class PersistedAgentToolResourceMcp
     include PersistedAgentToolResource
+
     FIELDS = {
       type: 'type',
       server_label: 'server_label',
@@ -637,6 +648,7 @@ module OctridevOpenai
   # Enables calling tools from model-generated code.
   class PersistedAgentToolResourceProgrammaticToolCalling
     include PersistedAgentToolResource
+
     FIELDS = {
       type: 'type',
       enabled: 'enabled'
@@ -690,6 +702,7 @@ module OctridevOpenai
   # Discovers deferred function tools and loads them into the model context.
   class PersistedAgentToolResourceToolSearch
     include PersistedAgentToolResource
+
     FIELDS = {
       type: 'type'
     }.freeze

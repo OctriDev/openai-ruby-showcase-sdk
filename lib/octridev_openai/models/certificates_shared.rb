@@ -12,8 +12,7 @@ module OctridevOpenai
       content: 'content'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The Unix timestamp (in seconds) of when the certificate
@@ -168,7 +167,7 @@ module OctridevOpenai
   module ListCertificatesForOrganizationOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -177,7 +176,7 @@ module OctridevOpenai
   module ListCertificatesForProjectOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -185,6 +184,7 @@ module OctridevOpenai
 
   class ListCertificatesResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       first_id: 'first_id',
@@ -238,6 +238,7 @@ module OctridevOpenai
 
   class ListProjectCertificatesResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       first_id: 'first_id',
@@ -294,8 +295,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The updated name for the certificate
@@ -325,8 +325,7 @@ module OctridevOpenai
       expires_at: 'expires_at'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The Unix timestamp (in seconds) of when the certificate
@@ -516,8 +515,7 @@ module OctridevOpenai
       expires_at: 'expires_at'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The Unix timestamp (in seconds) of when the certificate

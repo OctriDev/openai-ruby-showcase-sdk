@@ -11,8 +11,7 @@ module OctridevOpenai
       user_id: 'user_id'
     }.freeze
     REQUIRED_FIELDS = %i[user_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Identifier of the user to add to the group.
@@ -89,7 +88,7 @@ module OctridevOpenai
   module GroupMemberUserUserType
     USER = 'user'
     TENANT_USER = 'tenant_user'
-    VALUES = ['user', 'tenant_user'].freeze
+    VALUES = %w[user tenant_user].freeze
     def self.from_value(value)
       value
     end
@@ -103,8 +102,7 @@ module OctridevOpenai
       email: 'email'
     }.freeze
     REQUIRED_FIELDS = %i[id name email].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[email].freeze
 
     # @return [String] The identifier, which can be referenced in API endpoints
@@ -228,7 +226,7 @@ module OctridevOpenai
   module ListGroupUsersOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -237,6 +235,7 @@ module OctridevOpenai
   # Paginated list of user objects returned when inspecting group membership.
   class UserListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

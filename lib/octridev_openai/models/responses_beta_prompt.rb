@@ -139,6 +139,7 @@ module OctridevOpenai
 
   class BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody
     include BetaPromptCacheDiagnostics
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -194,6 +195,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -209,6 +211,7 @@ module OctridevOpenai
 
   class BetaPromptCacheHitDiagnosticsBody
     include BetaPromptCacheDiagnostics
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -256,6 +259,7 @@ module OctridevOpenai
 
   class BetaPromptCacheMissDiagnosticsBody
     include BetaPromptCacheDiagnostics
+
     FIELDS = {
       type: 'type',
       reason: 'reason',
@@ -319,7 +323,7 @@ module OctridevOpenai
   module BetaPromptCacheModeEnum
     IMPLICIT = 'implicit'
     EXPLICIT = 'explicit'
-    VALUES = ['implicit', 'explicit'].freeze
+    VALUES = %w[implicit explicit].freeze
     def self.from_value(value)
       value
     end
@@ -428,7 +432,7 @@ module OctridevOpenai
   module BetaPromptCacheRetentionEnum
     IN_MEMORY = 'in_memory'
     V_24_H = '24h'
-    VALUES = ['in_memory', '24h'].freeze
+    VALUES = %w[in_memory 24h].freeze
     def self.from_value(value)
       value
     end
@@ -444,6 +448,7 @@ module OctridevOpenai
 
   class BetaPromptCacheUnavailableDiagnosticsBody
     include BetaPromptCacheDiagnostics
+
     FIELDS = {
       type: 'type'
     }.freeze

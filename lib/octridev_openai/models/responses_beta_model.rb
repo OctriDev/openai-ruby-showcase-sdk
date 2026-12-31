@@ -8,8 +8,9 @@ module OctridevOpenai
   module BetaModelIdsCompaction
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
+
       begin
-        return BetaModelIdsResponses.from_hash(hash)
+        BetaModelIdsResponses.from_hash(hash)
       rescue ::StandardError
         hash
       end
@@ -98,7 +99,11 @@ module OctridevOpenai
       prompt_cache_retention
     ].freeze
 
-    attr_reader :top_logprobs, :temperature, :top_p, :safety_identifier, :prompt_cache_key,
+    attr_reader :top_logprobs,
+                :temperature,
+                :top_p,
+                :safety_identifier,
+                :prompt_cache_key,
                 :prompt_cache_retention
     # @return [BetaMetadata] Set of 16 key-value pairs that can be attached to an
     #   object. This can be useful for storing additional information about the

@@ -76,13 +76,13 @@ module OctridevOpenai
     EMPTY_IMAGE_FILE = 'empty_image_file'
     FAILED_TO_DOWNLOAD_IMAGE = 'failed_to_download_image'
     IMAGE_FILE_NOT_FOUND = 'image_file_not_found'
-    VALUES = [
-      'server_error', 'rate_limit_exceeded', 'invalid_prompt', 'data_residency_mismatch', 'bio_policy',
-      'misalignment_policy_violation', 'vector_store_timeout', 'invalid_image', 'invalid_image_format',
-      'invalid_base64_image', 'invalid_image_url', 'image_too_large', 'image_too_small',
-      'image_parse_error', 'image_content_policy_violation', 'invalid_image_mode',
-      'image_file_too_large', 'unsupported_image_media_type', 'empty_image_file',
-      'failed_to_download_image', 'image_file_not_found'
+    VALUES = %w[
+      server_error rate_limit_exceeded invalid_prompt data_residency_mismatch bio_policy
+      misalignment_policy_violation vector_store_timeout invalid_image invalid_image_format
+      invalid_base64_image invalid_image_url image_too_large image_too_small
+      image_parse_error image_content_policy_violation invalid_image_mode
+      image_file_too_large unsupported_image_media_type empty_image_file
+      failed_to_download_image image_file_not_found
     ].freeze
     def self.from_value(value)
       value
@@ -92,6 +92,7 @@ module OctridevOpenai
   # Emitted when an error occurs.
   class BetaResponseErrorEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

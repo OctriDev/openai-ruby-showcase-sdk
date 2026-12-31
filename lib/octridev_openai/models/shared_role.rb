@@ -69,6 +69,7 @@ module OctridevOpenai
   # Paginated list of roles assigned to a principal.
   class RoleListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

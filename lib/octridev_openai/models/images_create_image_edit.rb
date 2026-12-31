@@ -9,7 +9,7 @@ module OctridevOpenai
     TRANSPARENT = 'transparent'
     OPAQUE = 'opaque'
     AUTO = 'auto'
-    VALUES = ['transparent', 'opaque', 'auto'].freeze
+    VALUES = %w[transparent opaque auto].freeze
     def self.from_value(value)
       value
     end
@@ -19,7 +19,7 @@ module OctridevOpenai
     PNG = 'png'
     JPEG = 'jpeg'
     WEBP = 'webp'
-    VALUES = ['png', 'jpeg', 'webp'].freeze
+    VALUES = %w[png jpeg webp].freeze
     def self.from_value(value)
       value
     end
@@ -33,7 +33,7 @@ module OctridevOpenai
     MAX = 'max'
     AUTO = 'auto'
     STANDARD = 'standard'
-    VALUES = ['low', 'medium', 'high', 'xhigh', 'max', 'auto', 'standard'].freeze
+    VALUES = %w[low medium high xhigh max auto standard].freeze
     def self.from_value(value)
       value
     end
@@ -182,7 +182,7 @@ module OctridevOpenai
   module CreateImageEditRequestResponseFormat
     URL = 'url'
     B64_JSON = 'b64_json'
-    VALUES = ['url', 'b64_json'].freeze
+    VALUES = %w[url b64_json].freeze
     def self.from_value(value)
       value
     end
@@ -197,7 +197,7 @@ module OctridevOpenai
     AUTO = 'auto'
     STANDARD = 'standard'
     HD = 'hd'
-    VALUES = ['low', 'medium', 'high', 'xhigh', 'max', 'auto', 'standard', 'hd'].freeze
+    VALUES = %w[low medium high xhigh max auto standard hd].freeze
     def self.from_value(value)
       value
     end
@@ -207,7 +207,7 @@ module OctridevOpenai
     PNG = 'png'
     JPEG = 'jpeg'
     WEBP = 'webp'
-    VALUES = ['png', 'jpeg', 'webp'].freeze
+    VALUES = %w[png jpeg webp].freeze
     def self.from_value(value)
       value
     end
@@ -216,7 +216,7 @@ module OctridevOpenai
   module CreateImageRequestModerationPreset
     LOW = 'low'
     AUTO = 'auto'
-    VALUES = ['low', 'auto'].freeze
+    VALUES = %w[low auto].freeze
     def self.from_value(value)
       value
     end
@@ -226,7 +226,7 @@ module OctridevOpenai
     TRANSPARENT = 'transparent'
     OPAQUE = 'opaque'
     AUTO = 'auto'
-    VALUES = ['transparent', 'opaque', 'auto'].freeze
+    VALUES = %w[transparent opaque auto].freeze
     def self.from_value(value)
       value
     end
@@ -373,7 +373,7 @@ module OctridevOpenai
   module CreateImageRequestResponseFormat
     URL = 'url'
     B64_JSON = 'b64_json'
-    VALUES = ['url', 'b64_json'].freeze
+    VALUES = %w[url b64_json].freeze
     def self.from_value(value)
       value
     end
@@ -382,7 +382,7 @@ module OctridevOpenai
   module CreateImageRequestStyle
     VIVID = 'vivid'
     NATURAL = 'natural'
-    VALUES = ['vivid', 'natural'].freeze
+    VALUES = %w[vivid natural].freeze
     def self.from_value(value)
       value
     end
@@ -450,7 +450,7 @@ module OctridevOpenai
   module CreateImageVariationRequestResponseFormat
     URL = 'url'
     B64_JSON = 'b64_json'
-    VALUES = ['url', 'b64_json'].freeze
+    VALUES = %w[url b64_json].freeze
     def self.from_value(value)
       value
     end
@@ -460,7 +460,7 @@ module OctridevOpenai
     V_256_X256 = '256x256'
     V_512_X512 = '512x512'
     V_1024_X1024 = '1024x1024'
-    VALUES = ['256x256', '512x512', '1024x1024'].freeze
+    VALUES = %w[256x256 512x512 1024x1024].freeze
     def self.from_value(value)
       value
     end
@@ -473,7 +473,7 @@ module OctridevOpenai
     XHIGH = 'xhigh'
     MAX = 'max'
     AUTO = 'auto'
-    VALUES = ['low', 'medium', 'high', 'xhigh', 'max', 'auto'].freeze
+    VALUES = %w[low medium high xhigh max auto].freeze
     def self.from_value(value)
       value
     end
@@ -482,7 +482,7 @@ module OctridevOpenai
   module EditImageBodyJsonParamInputFidelityPreset
     HIGH = 'high'
     LOW = 'low'
-    VALUES = ['high', 'low'].freeze
+    VALUES = %w[high low].freeze
     def self.from_value(value)
       value
     end
@@ -492,7 +492,7 @@ module OctridevOpenai
     PNG = 'png'
     JPEG = 'jpeg'
     WEBP = 'webp'
-    VALUES = ['png', 'jpeg', 'webp'].freeze
+    VALUES = %w[png jpeg webp].freeze
     def self.from_value(value)
       value
     end
@@ -501,7 +501,7 @@ module OctridevOpenai
   module EditImageBodyJsonParamModerationPreset
     LOW = 'low'
     AUTO = 'auto'
-    VALUES = ['low', 'auto'].freeze
+    VALUES = %w[low auto].freeze
     def self.from_value(value)
       value
     end
@@ -511,7 +511,7 @@ module OctridevOpenai
     TRANSPARENT = 'transparent'
     OPAQUE = 'opaque'
     AUTO = 'auto'
-    VALUES = ['transparent', 'opaque', 'auto'].freeze
+    VALUES = %w[transparent opaque auto].freeze
     def self.from_value(value)
       value
     end

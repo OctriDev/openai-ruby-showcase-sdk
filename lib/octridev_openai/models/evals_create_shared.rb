@@ -78,6 +78,7 @@ module OctridevOpenai
   class CreateEvalCompletionsRunDataSource
     include CreateEvalRunRequestDataSource
     include EvalRunDataSource
+
     FIELDS = {
       type: 'type',
       input_messages: 'input_messages',
@@ -238,6 +239,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -286,6 +288,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -308,6 +311,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -327,6 +331,7 @@ module OctridevOpenai
   # required when creating a run
   class CreateEvalCustomDataSourceConfig
     include CreateEvalRequestDataSourceConfig
+
     FIELDS = {
       type: 'type',
       item_schema: 'item_schema',
@@ -387,8 +392,7 @@ module OctridevOpenai
       content: 'content'
     }.freeze
     REQUIRED_FIELDS = %i[role content].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The role of the message (e.g. "system", "assistant",
@@ -427,10 +431,11 @@ module OctridevOpenai
         next
       end
       return lossy unless lossy.nil?
+
       raise SdkValidationError.new(
         'CreateEvalItem',
         'variant',
-        "Cannot select CreateEvalItem variant without a discriminator"
+        'Cannot select CreateEvalItem variant without a discriminator'
       )
     end
   end
@@ -440,6 +445,7 @@ module OctridevOpenai
   class CreateEvalJsonlRunDataSource
     include CreateEvalRunRequestDataSource
     include EvalRunDataSource
+
     FIELDS = {
       type: 'type',
       source: 'source'
@@ -497,6 +503,7 @@ module OctridevOpenai
   module CreateEvalJsonlRunDataSourceSource
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'file_content' => EvalJsonlFileContentSource, 'file_id' => EvalJsonlFileIdSource }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -515,6 +522,7 @@ module OctridevOpenai
   # in the evaluation.
   class CreateEvalLabelModelGrader
     include CreateEvalRequestTestingCriteriaItem
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -590,6 +598,7 @@ module OctridevOpenai
   # `prompt-version=v2`, etc.
   class CreateEvalLogsDataSourceConfig
     include CreateEvalRequestDataSourceConfig
+
     FIELDS = {
       type: 'type',
       metadata: 'metadata'
@@ -708,6 +717,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

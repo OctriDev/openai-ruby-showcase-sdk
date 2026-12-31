@@ -8,7 +8,7 @@ module OctridevOpenai
   module GetEvalRunOutputItemsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -17,7 +17,7 @@ module OctridevOpenai
   module GetEvalRunOutputItemsStatus
     FAIL = 'fail'
     PASS = 'pass'
-    VALUES = ['fail', 'pass'].freeze
+    VALUES = %w[fail pass].freeze
     def self.from_value(value)
       value
     end
@@ -26,7 +26,7 @@ module OctridevOpenai
   module GetEvalRunsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -38,7 +38,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     CANCELED = 'canceled'
     FAILED = 'failed'
-    VALUES = ['queued', 'in_progress', 'completed', 'canceled', 'failed'].freeze
+    VALUES = %w[queued in_progress completed canceled failed].freeze
     def self.from_value(value)
       value
     end

@@ -52,8 +52,7 @@ module OctridevOpenai
       role: 'role'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[id name role].freeze
 
     attr_reader :id, :name, :role

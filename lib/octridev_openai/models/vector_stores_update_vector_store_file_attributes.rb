@@ -183,8 +183,7 @@ module OctridevOpenai
       total: 'total'
     }.freeze
     REQUIRED_FIELDS = %i[in_progress completed failed cancelled total].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of files that are currently being processed.
@@ -287,7 +286,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     CANCELLED = 'cancelled'
     FAILED = 'failed'
-    VALUES = ['in_progress', 'completed', 'cancelled', 'failed'].freeze
+    VALUES = %w[in_progress completed cancelled failed].freeze
     def self.from_value(value)
       value
     end
@@ -299,8 +298,7 @@ module OctridevOpenai
       text: 'text'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The content type (currently only `"text"`)
@@ -329,6 +327,7 @@ module OctridevOpenai
   # Represents the parsed content of a vector store file.
   class VectorStoreFileContentResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -513,7 +512,7 @@ module OctridevOpenai
     SERVER_ERROR = 'server_error'
     UNSUPPORTED_FILE = 'unsupported_file'
     INVALID_FILE = 'invalid_file'
-    VALUES = ['server_error', 'unsupported_file', 'invalid_file'].freeze
+    VALUES = %w[server_error unsupported_file invalid_file].freeze
     def self.from_value(value)
       value
     end
@@ -532,7 +531,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     CANCELLED = 'cancelled'
     FAILED = 'failed'
-    VALUES = ['in_progress', 'completed', 'cancelled', 'failed'].freeze
+    VALUES = %w[in_progress completed cancelled failed].freeze
     def self.from_value(value)
       value
     end
@@ -546,6 +545,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -568,8 +568,7 @@ module OctridevOpenai
       total: 'total'
     }.freeze
     REQUIRED_FIELDS = %i[in_progress completed failed cancelled total].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of files that are currently being processed.

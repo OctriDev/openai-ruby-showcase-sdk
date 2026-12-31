@@ -182,10 +182,25 @@ module OctridevOpenai
       context_management max_output_tokens multi_agent
     ].freeze
 
-    attr_reader :temperature, :top_p, :safety_identifier, :prompt_cache_key, :prompt_cache_retention,
-                :previous_response_id, :background, :max_tool_calls, :service_tier, :truncation,
-                :reasoning, :parallel_tool_calls, :store, :instructions, :moderation, :stream,
-                :conversation, :max_output_tokens, :multi_agent
+    attr_reader :temperature,
+                :top_p,
+                :safety_identifier,
+                :prompt_cache_key,
+                :prompt_cache_retention,
+                :previous_response_id,
+                :background,
+                :max_tool_calls,
+                :service_tier,
+                :truncation,
+                :reasoning,
+                :parallel_tool_calls,
+                :store,
+                :instructions,
+                :moderation,
+                :stream,
+                :conversation,
+                :max_output_tokens,
+                :multi_agent
     # @return [BetaMetadata] Set of 16 key-value pairs that can be attached to an
     #   object. This can be useful for storing additional information about the
     #   object in a structured format, and querying for objects via API or the

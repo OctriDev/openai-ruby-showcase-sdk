@@ -65,6 +65,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -81,6 +82,7 @@ module OctridevOpenai
   # Sends the client ID and secret using HTTP Basic authentication.
   class McpOauthTokenEndpointAuthResourceClientSecretBasic
     include McpOauthTokenEndpointAuthResource
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -131,6 +133,7 @@ module OctridevOpenai
   # Sends the client ID and secret in the token request body.
   class McpOauthTokenEndpointAuthResourceClientSecretPost
     include McpOauthTokenEndpointAuthResource
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -181,6 +184,7 @@ module OctridevOpenai
   # Sends the client ID without a client secret.
   class McpOauthTokenEndpointAuthResourceNone
     include McpOauthTokenEndpointAuthResource
+
     FIELDS = {
       type: 'type'
     }.freeze

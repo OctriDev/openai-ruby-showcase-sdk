@@ -7,6 +7,7 @@
 module OctridevOpenai
   class BetaDirectToolCallCaller
     include BetaToolCallCaller
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -54,6 +55,7 @@ module OctridevOpenai
 
   class BetaDirectToolCallCallerParam
     include BetaToolCallCallerParam
+
     FIELDS = {
       type: 'type'
     }.freeze

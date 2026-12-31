@@ -9,6 +9,7 @@ module OctridevOpenai
   # call.
   class ResponseCustomToolCallInputDeltaEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -73,6 +74,7 @@ module OctridevOpenai
   # Event indicating that input for a custom tool call is complete.
   class ResponseCustomToolCallInputDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',

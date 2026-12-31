@@ -7,6 +7,7 @@
 module OctridevOpenai
   class WebhookEventTypeListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data'

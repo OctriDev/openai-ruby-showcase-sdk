@@ -12,7 +12,7 @@ module OctridevOpenai
     MODEL = 'model'
     SIZE = 'size'
     SOURCE = 'source'
-    VALUES = ['project_id', 'user_id', 'api_key_id', 'model', 'size', 'source'].freeze
+    VALUES = %w[project_id user_id api_key_id model size source].freeze
     def self.from_value(value)
       value
     end
@@ -21,6 +21,7 @@ module OctridevOpenai
   # The aggregated images usage details of the specific time bucket.
   class UsageImagesResult
     include UsageTimeBucketResultsItem
+
     FIELDS = {
       object: 'object',
       images: 'images',
@@ -80,7 +81,7 @@ module OctridevOpenai
     V_1024_X1024 = '1024x1024'
     V_1792_X1792 = '1792x1792'
     V_1024_X1792 = '1024x1792'
-    VALUES = ['256x256', '512x512', '1024x1024', '1792x1792', '1024x1792'].freeze
+    VALUES = %w[256x256 512x512 1024x1024 1792x1792 1024x1792].freeze
     def self.from_value(value)
       value
     end
@@ -100,7 +101,7 @@ module OctridevOpenai
     V_1_M = '1m'
     V_1_H = '1h'
     V_1_D = '1d'
-    VALUES = ['1m', '1h', '1d'].freeze
+    VALUES = %w[1m 1h 1d].freeze
     def self.from_value(value)
       value
     end
@@ -111,7 +112,7 @@ module OctridevOpenai
     USER_ID = 'user_id'
     API_KEY_ID = 'api_key_id'
     MODEL = 'model'
-    VALUES = ['project_id', 'user_id', 'api_key_id', 'model'].freeze
+    VALUES = %w[project_id user_id api_key_id model].freeze
     def self.from_value(value)
       value
     end
@@ -120,6 +121,7 @@ module OctridevOpenai
   # The aggregated moderations usage details of the specific time bucket.
   class UsageModerationsResult
     include UsageTimeBucketResultsItem
+
     FIELDS = {
       object: 'object',
       input_tokens: 'input_tokens',
@@ -177,6 +179,7 @@ module OctridevOpenai
 
   class UsageResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -290,6 +293,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['object']]&.call
       return type.from_hash(hash) if type
 
@@ -307,7 +311,7 @@ module OctridevOpenai
     V_1_M = '1m'
     V_1_H = '1h'
     V_1_D = '1d'
-    VALUES = ['1m', '1h', '1d'].freeze
+    VALUES = %w[1m 1h 1d].freeze
     def self.from_value(value)
       value
     end
@@ -324,6 +328,7 @@ module OctridevOpenai
   # The aggregated vector stores usage details of the specific time bucket.
   class UsageVectorStoresResult
     include UsageTimeBucketResultsItem
+
     FIELDS = {
       object: 'object',
       usage_bytes: 'usage_bytes',
@@ -377,7 +382,7 @@ module OctridevOpenai
     V_1_M = '1m'
     V_1_H = '1h'
     V_1_D = '1d'
-    VALUES = ['1m', '1h', '1d'].freeze
+    VALUES = %w[1m 1h 1d].freeze
     def self.from_value(value)
       value
     end
@@ -387,7 +392,7 @@ module OctridevOpenai
     LOW = 'low'
     MEDIUM = 'medium'
     HIGH = 'high'
-    VALUES = ['low', 'medium', 'high'].freeze
+    VALUES = %w[low medium high].freeze
     def self.from_value(value)
       value
     end
@@ -400,7 +405,7 @@ module OctridevOpenai
     MODEL = 'model'
     CONTEXT_LEVEL = 'context_level'
     API_SOURCE = 'api_source'
-    VALUES = ['project_id', 'user_id', 'api_key_id', 'model', 'context_level', 'api_source'].freeze
+    VALUES = %w[project_id user_id api_key_id model context_level api_source].freeze
     def self.from_value(value)
       value
     end
@@ -409,7 +414,7 @@ module OctridevOpenai
   module UsageWebSearchCallsResultApiSourcePreset
     AGENTS_API = 'agents_api'
     UNLABELED = 'unlabeled'
-    VALUES = ['agents_api', 'unlabeled'].freeze
+    VALUES = %w[agents_api unlabeled].freeze
     def self.from_value(value)
       value
     end
@@ -418,6 +423,7 @@ module OctridevOpenai
   # The aggregated web search calls usage details of the specific time bucket.
   class UsageWebSearchCallsResult
     include UsageTimeBucketResultsItem
+
     FIELDS = {
       api_source: 'api_source',
       object: 'object',

@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when a new content part is added.
   class ResponseContentPartAddedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -78,6 +79,7 @@ module OctridevOpenai
   # Emitted when a content part is done.
   class ResponseContentPartDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',

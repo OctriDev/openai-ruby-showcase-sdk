@@ -9,6 +9,7 @@ module OctridevOpenai
   class BetaCompoundFilter
     include BetaFilters
     include BetaCompoundFilterFiltersItem
+
     FIELDS = {
       type: 'type',
       filters: 'filters'
@@ -51,7 +52,7 @@ module OctridevOpenai
   module BetaCompoundFilterType
     AND = 'and'
     OR = 'or'
-    VALUES = ['and', 'or'].freeze
+    VALUES = %w[and or].freeze
     def self.from_value(value)
       return value if VALUES.include?(value)
 
@@ -75,6 +76,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

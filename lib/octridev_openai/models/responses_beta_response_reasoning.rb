@@ -46,6 +46,7 @@ module OctridevOpenai
   # Emitted when a new reasoning summary part is added.
   class BetaResponseReasoningSummaryPartAddedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -169,6 +170,7 @@ module OctridevOpenai
   # Emitted when a reasoning summary part is completed.
   class BetaResponseReasoningSummaryPartDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -270,6 +272,7 @@ module OctridevOpenai
   # Emitted when a delta is added to a reasoning summary text.
   class BetaResponseReasoningSummaryTextDeltaEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -344,6 +347,7 @@ module OctridevOpenai
   # Emitted when a reasoning summary text is completed.
   class BetaResponseReasoningSummaryTextDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -417,6 +421,7 @@ module OctridevOpenai
   # Emitted when a delta is added to a reasoning text.
   class BetaResponseReasoningTextDeltaEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -491,6 +496,7 @@ module OctridevOpenai
   # Emitted when a reasoning text is completed.
   class BetaResponseReasoningTextDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

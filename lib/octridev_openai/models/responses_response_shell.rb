@@ -8,6 +8,7 @@ module OctridevOpenai
   # A streaming event that indicated a shell command was added to a tool call.
   class ResponseShellCallCommandAddedStreamingEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -70,6 +71,7 @@ module OctridevOpenai
   # A streaming event that indicated a shell command was incrementally updated.
   class ResponseShellCallCommandDeltaStreamingEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -136,6 +138,7 @@ module OctridevOpenai
   # A streaming event that indicated a shell command was completed.
   class ResponseShellCallCommandDoneStreamingEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -198,6 +201,7 @@ module OctridevOpenai
   # A streaming event that indicated shell call output was incrementally added.
   class ResponseShellCallOutputContentDeltaStreamingEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -266,6 +270,7 @@ module OctridevOpenai
   # A streaming event that indicated shell call output was completed.
   class ResponseShellCallOutputContentDoneStreamingEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',

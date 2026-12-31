@@ -75,7 +75,7 @@ module OctridevOpenai
     MEDIUM = 'medium'
     HIGH = 'high'
     XHIGH = 'xhigh'
-    VALUES = ['minimal', 'low', 'medium', 'high', 'xhigh'].freeze
+    VALUES = %w[minimal low medium high xhigh].freeze
     def self.from_value(value)
       value
     end
@@ -89,8 +89,7 @@ module OctridevOpenai
       prompt: 'prompt'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[language].freeze
 
     # @return [String] The model used for transcription. Current options are

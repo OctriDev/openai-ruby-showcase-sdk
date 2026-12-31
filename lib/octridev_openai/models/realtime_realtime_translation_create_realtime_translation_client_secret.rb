@@ -9,6 +9,7 @@ module OctridevOpenai
   # event, unless there is an error.
   class RealtimeTranslationServerEventSessionUpdated
     include RealtimeTranslationServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -73,8 +74,7 @@ module OctridevOpenai
       model: 'model'
     }.freeze
     REQUIRED_FIELDS = %i[model].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The transcription model used for source transcript deltas.
@@ -182,8 +182,7 @@ module OctridevOpenai
       language: 'language'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Target language for translated output audio and transcript
@@ -317,8 +316,7 @@ module OctridevOpenai
       model: 'model'
     }.freeze
     REQUIRED_FIELDS = %i[model].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The transcription model to use for source transcript
@@ -428,8 +426,7 @@ module OctridevOpenai
       language: 'language'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Target language for translated output audio and transcript
@@ -539,8 +536,7 @@ module OctridevOpenai
       model: 'model'
     }.freeze
     REQUIRED_FIELDS = %i[model].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The transcription model to use for source transcript
@@ -649,8 +645,7 @@ module OctridevOpenai
       language: 'language'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Target language for translated output audio and transcript

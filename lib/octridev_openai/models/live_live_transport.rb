@@ -10,6 +10,7 @@ module OctridevOpenai
   class LiveTransportAnswered
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       session_id: 'session_id',
@@ -107,6 +108,7 @@ module OctridevOpenai
   # observers.
   class LiveTransportDTMFReceived
     include LiveServerEvent2
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -158,6 +160,7 @@ module OctridevOpenai
   # sideband observers; this is not a client command.
   class LiveTransportDTMFSend
     include LiveServerEvent2
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -209,6 +212,7 @@ module OctridevOpenai
   class LiveTransportFailed
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       session_id: 'session_id',
@@ -263,6 +267,7 @@ module OctridevOpenai
   class LiveTransportRinging
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       session_id: 'session_id',

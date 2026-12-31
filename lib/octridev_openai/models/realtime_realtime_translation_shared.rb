@@ -14,6 +14,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -36,6 +37,7 @@ module OctridevOpenai
   # server buffers it until it has…
   class RealtimeTranslationClientEventInputAudioBufferAppend
     include RealtimeTranslationClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -94,6 +96,7 @@ module OctridevOpenai
   # the session.
   class RealtimeTranslationClientEventSessionClose
     include RealtimeTranslationClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type'
@@ -149,6 +152,7 @@ module OctridevOpenai
   # `audio.input.transcription`, and `audio.input.noise_reduction`.
   class RealtimeTranslationClientEventSessionUpdate
     include RealtimeTranslationClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -363,6 +367,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -379,6 +384,7 @@ module OctridevOpenai
   # Returned when a realtime translation session is closed.
   class RealtimeTranslationServerEventSessionClosed
     include RealtimeTranslationServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type'
@@ -434,6 +440,7 @@ module OctridevOpenai
   # the default translation session configuration.
   class RealtimeTranslationServerEventSessionCreated
     include RealtimeTranslationServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -496,6 +503,7 @@ module OctridevOpenai
   # unconditional spaces between deltas.
   class RealtimeTranslationServerEventSessionInputTranscriptDelta
     include RealtimeTranslationServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -556,6 +564,7 @@ module OctridevOpenai
   # complete delta instead of assuming a fixed byte or sample count.
   class RealtimeTranslationServerEventSessionOutputAudioDelta
     include RealtimeTranslationServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -637,6 +646,7 @@ module OctridevOpenai
   # between deltas.
   class RealtimeTranslationServerEventSessionOutputTranscriptDelta
     include RealtimeTranslationServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',

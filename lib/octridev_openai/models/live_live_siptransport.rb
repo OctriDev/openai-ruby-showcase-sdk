@@ -10,6 +10,7 @@ module OctridevOpenai
   # Opus audio, and SDES-SRTP media. See Telephony and SIP.
   class LiveSIPTransport
     include LiveSessionCreateRequestTransport
+
     FIELDS = {
       type: 'type',
       destination: 'destination',
@@ -70,6 +71,7 @@ module OctridevOpenai
   # Opus audio, and SDES-SRTP media. See Telephony and SIP.
   class LiveSIPTransportRequest
     include LiveSessionCreateRequestTransportRequest
+
     FIELDS = {
       type: 'type',
       destination: 'destination',

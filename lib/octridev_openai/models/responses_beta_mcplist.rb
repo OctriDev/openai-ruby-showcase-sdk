@@ -11,6 +11,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -84,8 +85,7 @@ module OctridevOpenai
       annotations: 'annotations'
     }.freeze
     REQUIRED_FIELDS = %i[name input_schema].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[description annotations].freeze
 
     attr_reader :description, :annotations

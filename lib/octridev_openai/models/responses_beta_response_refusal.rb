@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when there is a partial refusal text.
   class BetaResponseRefusalDeltaEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -82,6 +83,7 @@ module OctridevOpenai
   # Emitted when refusal text is finalized.
   class BetaResponseRefusalDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

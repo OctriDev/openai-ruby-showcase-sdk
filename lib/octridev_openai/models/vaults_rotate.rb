@@ -58,6 +58,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -74,6 +75,7 @@ module OctridevOpenai
   # Updates credentials sent using HTTP Basic authentication.
   class RotateMcpOauthTokenEndpointAuthParamClientSecretBasic
     include RotateMcpOauthTokenEndpointAuthParam
+
     FIELDS = {
       type: 'type',
       client_secret: 'client_secret'
@@ -129,6 +131,7 @@ module OctridevOpenai
   # Updates credentials sent in the token request body.
   class RotateMcpOauthTokenEndpointAuthParamClientSecretPost
     include RotateMcpOauthTokenEndpointAuthParam
+
     FIELDS = {
       type: 'type',
       client_secret: 'client_secret'
@@ -190,6 +193,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -207,6 +211,7 @@ module OctridevOpenai
   # environment variable name and networking configuration remain unchanged.
   class RotateVaultCredentialAuthParamEnvironmentVariable
     include RotateVaultCredentialAuthParam
+
     FIELDS = {
       type: 'type',
       secret_value: 'secret_value'
@@ -262,6 +267,7 @@ module OctridevOpenai
   # Rotate an OAuth credential for an HTTPS MCP destination.
   class RotateVaultCredentialAuthParamMcpOauth
     include RotateVaultCredentialAuthParam
+
     FIELDS = {
       type: 'type',
       access_token: 'access_token',
@@ -328,6 +334,7 @@ module OctridevOpenai
   # Replace the bearer token for the credential's MCP server.
   class RotateVaultCredentialAuthParamStaticBearer
     include RotateVaultCredentialAuthParam
+
     FIELDS = {
       type: 'type',
       token: 'token'

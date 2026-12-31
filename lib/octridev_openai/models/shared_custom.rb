@@ -8,6 +8,7 @@ module OctridevOpenai
   # A grammar defined by the user.
   class CustomGrammarFormatParam
     include CustomToolParamFormat
+
     FIELDS = {
       type: 'type',
       syntax: 'syntax',
@@ -67,6 +68,7 @@ module OctridevOpenai
   # Unconstrained free-form text.
   class CustomTextFormatParam
     include CustomToolParamFormat
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -116,6 +118,7 @@ module OctridevOpenai
     include Item
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -191,6 +194,7 @@ module OctridevOpenai
     include ConversationItem
     include Item
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -259,6 +263,7 @@ module OctridevOpenai
     include ToolSearchOutputTool
     include NamespaceToolParamToolsItem
     include ToolSearchOutputNamespaceToolParamToolsItem
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -334,6 +339,7 @@ module OctridevOpenai
   module CustomToolParamFormat
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'text' => CustomTextFormatParam, 'grammar' => CustomGrammarFormatParam }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

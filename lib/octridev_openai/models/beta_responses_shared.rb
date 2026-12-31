@@ -14,6 +14,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -30,7 +31,7 @@ module OctridevOpenai
   module BetaCreateResponseTruncationPreset
     AUTO = 'auto'
     DISABLED = 'disabled'
-    VALUES = ['auto', 'disabled'].freeze
+    VALUES = %w[auto disabled].freeze
     def self.from_value(value)
       value
     end
@@ -44,6 +45,7 @@ module OctridevOpenai
   # /v1/responses`.
   class BetaResponsesClientEventResponseCreate
     include BetaResponsesClientEvent
+
     FIELDS = {
       type: 'type',
       stream_id: 'stream_id',
@@ -151,10 +153,25 @@ module OctridevOpenai
       context_management max_output_tokens multi_agent
     ].freeze
 
-    attr_reader :temperature, :top_p, :safety_identifier, :prompt_cache_key, :prompt_cache_retention,
-                :previous_response_id, :background, :max_tool_calls, :service_tier, :truncation,
-                :reasoning, :parallel_tool_calls, :store, :instructions, :moderation, :stream,
-                :conversation, :max_output_tokens, :multi_agent
+    attr_reader :temperature,
+                :top_p,
+                :safety_identifier,
+                :prompt_cache_key,
+                :prompt_cache_retention,
+                :previous_response_id,
+                :background,
+                :max_tool_calls,
+                :service_tier,
+                :truncation,
+                :reasoning,
+                :parallel_tool_calls,
+                :store,
+                :instructions,
+                :moderation,
+                :stream,
+                :conversation,
+                :max_output_tokens,
+                :multi_agent
     # @return [BetaResponsesClientEventResponseCreateType] The type of the client
     #   event. Always `response.create`.
     attr_reader :type

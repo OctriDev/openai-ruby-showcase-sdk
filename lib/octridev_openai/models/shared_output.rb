@@ -10,6 +10,7 @@ module OctridevOpenai
     include Item
     include ItemResource
     include OutputItem
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -85,7 +86,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -104,6 +105,7 @@ module OctridevOpenai
   module OutputMessageContent
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'output_text' => OutputTextContent, 'refusal' => RefusalContent }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -123,6 +125,7 @@ module OctridevOpenai
     include OutputContent
     include OutputMessageContent
     include MessageContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text',

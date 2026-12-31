@@ -10,6 +10,7 @@ module OctridevOpenai
     include Delegation
     include LiveSessionCreateParamsDelegation
     include LiveSessionResourceParamDelegation
+
     FIELDS = {
       type: 'type',
       responses: 'responses'
@@ -100,7 +101,11 @@ module OctridevOpenai
       instructions max_output_tokens service_tier reasoning text parallel_tool_calls
     ].freeze
 
-    attr_reader :instructions, :max_output_tokens, :service_tier, :reasoning, :text,
+    attr_reader :instructions,
+                :max_output_tokens,
+                :service_tier,
+                :reasoning,
+                :text,
                 :parallel_tool_calls
     # @return [String] The model used for server-owned Responses delegations.
     attr_reader :model
@@ -135,6 +140,7 @@ module OctridevOpenai
   module LiveResponsesDelegationSettingsInputParamToolChoice
     def self.from_hash(hash)
       return LiveToolChoiceEnum.from_value(hash) if hash.is_a?(::String)
+
       shape_mapping = {
         'server_label' => LiveMCPToolChoiceParam,
         'tools' => LiveAllowedToolsChoiceParam
@@ -142,6 +148,7 @@ module OctridevOpenai
       type = shape_mapping.find { |required, _type| hash.is_a?(::Hash) && hash.key?(required) }&.last
       decoded = type&.from_hash(hash)
       return decoded unless type.nil?
+
       lossy = nil
       [
         LiveFunctionToolChoiceParam,
@@ -164,10 +171,11 @@ module OctridevOpenai
         next
       end
       return lossy unless lossy.nil?
+
       raise SdkValidationError.new(
         'LiveResponsesDelegationSettingsInputParamToolChoice',
         'variant',
-        "Cannot select LiveResponsesDelegationSettingsInputParamToolChoice variant without a discriminator"
+        'Cannot select LiveResponsesDelegationSettingsInputParamToolChoice variant without a discriminator'
       )
     end
   end
@@ -191,6 +199,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -240,7 +249,11 @@ module OctridevOpenai
       instructions max_output_tokens service_tier reasoning text parallel_tool_calls
     ].freeze
 
-    attr_reader :instructions, :max_output_tokens, :service_tier, :reasoning, :text,
+    attr_reader :instructions,
+                :max_output_tokens,
+                :service_tier,
+                :reasoning,
+                :text,
                 :parallel_tool_calls
     # @return [String] The Responses backend model to use for subsequent delegated
     #   requests. Omit to keep the current backend model.
@@ -276,6 +289,7 @@ module OctridevOpenai
   module LiveResponsesDelegationSettingsUpdateInputParamToolChoice
     def self.from_hash(hash)
       return LiveToolChoiceEnum.from_value(hash) if hash.is_a?(::String)
+
       shape_mapping = {
         'server_label' => LiveMCPToolChoiceParam,
         'tools' => LiveAllowedToolsChoiceParam
@@ -283,6 +297,7 @@ module OctridevOpenai
       type = shape_mapping.find { |required, _type| hash.is_a?(::Hash) && hash.key?(required) }&.last
       decoded = type&.from_hash(hash)
       return decoded unless type.nil?
+
       lossy = nil
       [
         LiveFunctionToolChoiceParam,
@@ -305,10 +320,11 @@ module OctridevOpenai
         next
       end
       return lossy unless lossy.nil?
+
       raise SdkValidationError.new(
         'LiveResponsesDelegationSettingsUpdateInputParamToolChoice',
         'variant',
-        "Cannot select LiveResponsesDelegationSettingsUpdateInputParamToolChoice variant without a discriminator"
+        'Cannot select LiveResponsesDelegationSettingsUpdateInputParamToolChoice variant without a discriminator'
       )
     end
   end
@@ -332,6 +348,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -349,6 +366,7 @@ module OctridevOpenai
   # delegation ownership.
   class LiveResponsesDelegationUpdateParam
     include LiveSessionUpdateParamsDelegation
+
     FIELDS = {
       type: 'type',
       responses: 'responses'
@@ -410,7 +428,7 @@ module OctridevOpenai
     FLEX = 'flex'
     PRIORITY = 'priority'
     ULTRAFAST = 'ultrafast'
-    VALUES = ['auto', 'default', 'fast_tier_temp_pilot', 'flex', 'priority', 'ultrafast'].freeze
+    VALUES = %w[auto default fast_tier_temp_pilot flex priority ultrafast].freeze
     def self.from_value(value)
       value
     end

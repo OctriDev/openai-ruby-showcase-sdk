@@ -41,7 +41,8 @@ module OctridevOpenai
   module PermissionErrorResponseError
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
-      return ApiError.from_hash(hash)
+
+      ApiError.from_hash(hash)
     end
   end
 end

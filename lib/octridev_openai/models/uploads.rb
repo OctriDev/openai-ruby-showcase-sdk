@@ -10,8 +10,7 @@ module OctridevOpenai
       data: 'data'
     }.freeze
     REQUIRED_FIELDS = %i[data].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The chunk of bytes for this Part.
@@ -41,8 +40,7 @@ module OctridevOpenai
       md5: 'md5'
     }.freeze
     REQUIRED_FIELDS = %i[part_ids].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] The ordered list of Part IDs.
@@ -127,7 +125,7 @@ module OctridevOpenai
     BATCH = 'batch'
     FINE_TUNE = 'fine-tune'
     VISION = 'vision'
-    VALUES = ['assistants', 'batch', 'fine-tune', 'vision'].freeze
+    VALUES = %w[assistants batch fine-tune vision].freeze
     def self.from_value(value)
       value
     end
@@ -214,7 +212,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     CANCELLED = 'cancelled'
     EXPIRED = 'expired'
-    VALUES = ['pending', 'completed', 'cancelled', 'expired'].freeze
+    VALUES = %w[pending completed cancelled expired].freeze
     def self.from_value(value)
       value
     end

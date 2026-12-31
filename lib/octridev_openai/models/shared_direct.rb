@@ -7,6 +7,7 @@
 module OctridevOpenai
   class DirectToolCallCaller
     include ToolCallCaller
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -50,6 +51,7 @@ module OctridevOpenai
 
   class DirectToolCallCallerParam
     include ToolCallCallerParam
+
     FIELDS = {
       type: 'type'
     }.freeze

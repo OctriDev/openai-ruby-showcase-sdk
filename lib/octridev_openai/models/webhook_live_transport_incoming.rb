@@ -12,8 +12,7 @@ module OctridevOpenai
       value: 'value'
     }.freeze
     REQUIRED_FIELDS = %i[name value].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Name of the SIP Header.

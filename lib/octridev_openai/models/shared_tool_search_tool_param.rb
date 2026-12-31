@@ -9,6 +9,7 @@ module OctridevOpenai
   class ToolSearchToolParam
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       execution: 'execution',

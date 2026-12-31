@@ -92,8 +92,7 @@ module OctridevOpenai
       message: 'message'
     }.freeze
     REQUIRED_FIELDS = %i[code message].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The error code.
@@ -125,6 +124,7 @@ module OctridevOpenai
   # required when creating a run
   class EvalCustomDataSourceConfig
     include EvalDataSourceConfig
+
     FIELDS = {
       type: 'type',
       schema: 'schema'
@@ -185,6 +185,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -200,6 +201,7 @@ module OctridevOpenai
 
   class EvalGraderLabelModel
     include EvalTestingCriteriaItem
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -256,6 +258,7 @@ module OctridevOpenai
   class EvalGraderPython
     include CreateEvalRequestTestingCriteriaItem
     include EvalTestingCriteriaItem
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -341,6 +344,7 @@ module OctridevOpenai
   class EvalGraderScoreModel
     include CreateEvalRequestTestingCriteriaItem
     include EvalTestingCriteriaItem
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -405,6 +409,7 @@ module OctridevOpenai
   class EvalGraderStringCheck
     include CreateEvalRequestTestingCriteriaItem
     include EvalTestingCriteriaItem
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -457,6 +462,7 @@ module OctridevOpenai
   class EvalGraderTextSimilarity
     include CreateEvalRequestTestingCriteriaItem
     include EvalTestingCriteriaItem
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -515,8 +521,7 @@ module OctridevOpenai
       sample: 'sample'
     }.freeze
     REQUIRED_FIELDS = %i[item].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :item, :sample
@@ -543,6 +548,7 @@ module OctridevOpenai
     include CreateEvalCompletionsRunDataSourceSource
     include CreateEvalJsonlRunDataSourceSource
     include CreateEvalResponsesRunDataSourceSource
+
     FIELDS = {
       type: 'type',
       content: 'content'
@@ -601,6 +607,7 @@ module OctridevOpenai
     include CreateEvalCompletionsRunDataSourceSource
     include CreateEvalJsonlRunDataSourceSource
     include CreateEvalResponsesRunDataSourceSource
+
     FIELDS = {
       type: 'type',
       id: 'id'

@@ -40,7 +40,7 @@ module OctridevOpenai
   module SafetyCaseNoticeType
     WARNING = 'warning'
     DEACTIVATION = 'deactivation'
-    VALUES = ['warning', 'deactivation'].freeze
+    VALUES = %w[warning deactivation].freeze
     def self.from_value(value)
       value
     end

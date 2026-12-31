@@ -8,7 +8,7 @@ module OctridevOpenai
   module DecisionsUsageApiSource
     AGENTS_API = 'agents_api'
     UNLABELED = 'unlabeled'
-    VALUES = ['agents_api', 'unlabeled'].freeze
+    VALUES = %w[agents_api unlabeled].freeze
     def self.from_value(value)
       value
     end
@@ -64,7 +64,7 @@ module OctridevOpenai
     V_1_M = '1m'
     V_1_H = '1h'
     V_1_D = '1d'
-    VALUES = ['1m', '1h', '1d'].freeze
+    VALUES = %w[1m 1h 1d].freeze
     def self.from_value(value)
       value
     end
@@ -72,6 +72,7 @@ module OctridevOpenai
 
   class DecisionsUsageErrorDetails
     include DecisionsUsagePermissionErrorResponseError
+
     FIELDS = {
       code: 'code',
       message: 'message',
@@ -79,8 +80,7 @@ module OctridevOpenai
       type: 'type'
     }.freeze
     REQUIRED_FIELDS = %i[code message param type].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[code param].freeze
 
     attr_reader :code, :message, :param, :type
@@ -143,8 +143,8 @@ module OctridevOpenai
     BATCH = 'batch'
     SERVICE_TIER = 'service_tier'
     API_SOURCE = 'api_source'
-    VALUES = [
-      'project_id', 'user_id', 'api_key_id', 'model', 'batch', 'service_tier', 'api_source'
+    VALUES = %w[
+      project_id user_id api_key_id model batch service_tier api_source
     ].freeze
     def self.from_value(value)
       value
@@ -188,7 +188,8 @@ module OctridevOpenai
   module DecisionsUsagePermissionErrorResponseError
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
-      return DecisionsUsageErrorDetails.from_hash(hash)
+
+      DecisionsUsageErrorDetails.from_hash(hash)
     end
   end
 
@@ -237,12 +238,27 @@ module OctridevOpenai
       service_tier
     ].freeze
 
-    attr_reader :api_source, :object, :input_cached_tokens, :input_cache_write_tokens,
-                :input_cache_write12h_tokens, :input_uncached_tokens, :input_text_tokens,
-                :output_text_tokens, :input_cached_text_tokens, :input_audio_tokens,
-                :input_cached_audio_tokens, :output_audio_tokens, :input_image_tokens,
-                :input_cached_image_tokens, :output_image_tokens, :project_id, :user_id, :api_key_id,
-                :model, :batch, :service_tier
+    attr_reader :api_source,
+                :object,
+                :input_cached_tokens,
+                :input_cache_write_tokens,
+                :input_cache_write12h_tokens,
+                :input_uncached_tokens,
+                :input_text_tokens,
+                :output_text_tokens,
+                :input_cached_text_tokens,
+                :input_audio_tokens,
+                :input_cached_audio_tokens,
+                :output_audio_tokens,
+                :input_image_tokens,
+                :input_cached_image_tokens,
+                :output_image_tokens,
+                :project_id,
+                :user_id,
+                :api_key_id,
+                :model,
+                :batch,
+                :service_tier
     # @return [Integer] The aggregated number of input tokens used, including
     #   cached and cache-write tokens. This includes text, audio, and image tokens.
     #   For customers subscribed to Scale Tier, this includes Scale Tier tokens.

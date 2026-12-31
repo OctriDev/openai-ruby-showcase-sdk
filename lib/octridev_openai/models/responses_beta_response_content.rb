@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when a new content part is added.
   class BetaResponseContentPartAddedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -84,6 +85,7 @@ module OctridevOpenai
   # Emitted when a content part is done.
   class BetaResponseContentPartDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

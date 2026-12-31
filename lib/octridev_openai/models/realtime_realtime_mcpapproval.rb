@@ -8,6 +8,7 @@ module OctridevOpenai
   # A Realtime item requesting human approval of a tool invocation.
   class RealtimeMCPApprovalRequest
     include RealtimeConversationItem
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -70,6 +71,7 @@ module OctridevOpenai
   # A Realtime item responding to an MCP approval request.
   class RealtimeMCPApprovalResponse
     include RealtimeConversationItem
+
     FIELDS = {
       type: 'type',
       id: 'id',

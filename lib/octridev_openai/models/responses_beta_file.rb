@@ -8,6 +8,7 @@ module OctridevOpenai
   # A citation to a file.
   class BetaFileCitationBody
     include BetaAnnotation
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -63,6 +64,7 @@ module OctridevOpenai
 
   class BetaFileCitationParam
     include BetaOutputTextContentParamAnnotationsItem
+
     FIELDS = {
       type: 'type',
       index: 'index',
@@ -119,7 +121,7 @@ module OctridevOpenai
     AUTO = 'auto'
     LOW = 'low'
     HIGH = 'high'
-    VALUES = ['auto', 'low', 'high'].freeze
+    VALUES = %w[auto low high].freeze
     def self.from_value(value)
       value
     end
@@ -129,7 +131,7 @@ module OctridevOpenai
     AUTO = 'auto'
     LOW = 'low'
     HIGH = 'high'
-    VALUES = ['auto', 'low', 'high'].freeze
+    VALUES = %w[auto low high].freeze
     def self.from_value(value)
       value
     end
@@ -138,6 +140,7 @@ module OctridevOpenai
   # A path to a file.
   class BetaFilePath
     include BetaAnnotation
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -191,6 +194,7 @@ module OctridevOpenai
   class BetaFileSearchTool
     include BetaTool
     include BetaToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       vector_store_ids: 'vector_store_ids',
@@ -311,6 +315,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -377,7 +382,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
     FAILED = 'failed'
-    VALUES = ['in_progress', 'searching', 'completed', 'incomplete', 'failed'].freeze
+    VALUES = %w[in_progress searching completed incomplete failed].freeze
     def self.from_value(value)
       value
     end

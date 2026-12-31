@@ -12,8 +12,8 @@ module OctridevOpenai
     SEND_MESSAGE = 'send_message'
     FOLLOWUP_TASK = 'followup_task'
     WAIT_AGENT = 'wait_agent'
-    VALUES = [
-      'spawn_agent', 'interrupt_agent', 'list_agents', 'send_message', 'followup_task', 'wait_agent'
+    VALUES = %w[
+      spawn_agent interrupt_agent list_agents send_message followup_task wait_agent
     ].freeze
     def self.from_value(value)
       value
@@ -27,8 +27,8 @@ module OctridevOpenai
     SEND_MESSAGE = 'send_message'
     FOLLOWUP_TASK = 'followup_task'
     WAIT_AGENT = 'wait_agent'
-    VALUES = [
-      'spawn_agent', 'interrupt_agent', 'list_agents', 'send_message', 'followup_task', 'wait_agent'
+    VALUES = %w[
+      spawn_agent interrupt_agent list_agents send_message followup_task wait_agent
     ].freeze
     def self.from_value(value)
       value
@@ -39,6 +39,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -105,6 +106,7 @@ module OctridevOpenai
 
   class BetaMultiAgentCallItemParam
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -175,6 +177,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -250,6 +253,7 @@ module OctridevOpenai
 
   class BetaMultiAgentCallOutputItemParam
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -328,8 +332,7 @@ module OctridevOpenai
       max_concurrent_subagents: 'max_concurrent_subagents'
     }.freeze
     REQUIRED_FIELDS = %i[enabled].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether to enable server-hosted multi-agent execution for

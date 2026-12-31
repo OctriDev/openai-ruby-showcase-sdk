@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when there is an additional text delta.
   class ResponseTextDeltaEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -80,6 +81,7 @@ module OctridevOpenai
   # Emitted when text content is finalized.
   class ResponseTextDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',

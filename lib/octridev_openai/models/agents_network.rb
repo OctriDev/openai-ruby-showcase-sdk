@@ -9,7 +9,7 @@ module OctridevOpenai
     ENABLED = 'enabled'
     DISABLED = 'disabled'
     RESTRICTED = 'restricted'
-    VALUES = ['enabled', 'disabled', 'restricted'].freeze
+    VALUES = %w[enabled disabled restricted].freeze
     def self.from_value(value)
       value
     end
@@ -19,7 +19,7 @@ module OctridevOpenai
     ENABLED = 'enabled'
     DISABLED = 'disabled'
     RESTRICTED = 'restricted'
-    VALUES = ['enabled', 'disabled', 'restricted'].freeze
+    VALUES = %w[enabled disabled restricted].freeze
     def self.from_value(value)
       value
     end

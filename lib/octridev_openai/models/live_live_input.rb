@@ -9,6 +9,7 @@ module OctridevOpenai
   # sideband connection before model-input muting.
   class LiveInputAudioAppend
     include LiveServerEvent2
+
     FIELDS = {
       type: 'type',
       audio: 'audio'
@@ -63,6 +64,7 @@ module OctridevOpenai
   class LiveInputAudioAppendEvent
     include LiveClientEvent
     include LiveForkClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -125,6 +127,7 @@ module OctridevOpenai
   class LiveInputAudioMuted
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',
@@ -181,6 +184,7 @@ module OctridevOpenai
     include LiveClientEvent
     include LiveForkClientEvent
     include LiveSidebandClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type'
@@ -236,6 +240,7 @@ module OctridevOpenai
   class LiveInputAudioUnmuted
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',
@@ -293,6 +298,7 @@ module OctridevOpenai
     include LiveClientEvent
     include LiveForkClientEvent
     include LiveSidebandClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type'
@@ -348,6 +354,7 @@ module OctridevOpenai
   class LiveInputTranscriptDelta
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',

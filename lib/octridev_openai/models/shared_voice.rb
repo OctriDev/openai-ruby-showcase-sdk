@@ -10,8 +10,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = %i[id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The custom voice ID, e.g. `voice_1234`.
@@ -38,7 +37,8 @@ module OctridevOpenai
   module VoiceIdsOrCustomVoice
     def self.from_hash(hash)
       return VoiceIdsShared.from_value(hash) if hash.is_a?(::String)
-      return VoiceIdsOrCustomVoiceObject.from_hash(hash)
+
+      VoiceIdsOrCustomVoiceObject.from_hash(hash)
     end
   end
 

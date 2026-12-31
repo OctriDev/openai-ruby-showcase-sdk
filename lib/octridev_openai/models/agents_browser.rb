@@ -14,8 +14,7 @@ module OctridevOpenai
       required: 'required'
     }.freeze
     REQUIRED_FIELDS = %i[id label type required].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The field ID to submit as field_id in a fields entry.
@@ -53,8 +52,7 @@ module OctridevOpenai
       value: 'value'
     }.freeze
     REQUIRED_FIELDS = %i[field_id value].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The field ID from the required action.
@@ -87,6 +85,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -103,6 +102,7 @@ module OctridevOpenai
   # A registered form awaiting the application's response.
   class BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication
     include BrowserAuthenticationHistoryRequestKindResource
+
     FIELDS = {
       type: 'type',
       reason: 'reason',
@@ -180,8 +180,7 @@ module OctridevOpenai
       field_ids: 'field_ids'
     }.freeze
     REQUIRED_FIELDS = %i[id label field_ids].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The option ID to submit as selected_option.
@@ -214,6 +213,7 @@ module OctridevOpenai
   class BrowserAuthenticationRequestItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       turn_id: 'turn_id',
       request_id: 'request_id',
@@ -275,7 +275,7 @@ module OctridevOpenai
     APPROVE = 'approve'
     DENY = 'deny'
     CANCEL = 'cancel'
-    VALUES = ['approve', 'deny', 'cancel'].freeze
+    VALUES = %w[approve deny cancel].freeze
     def self.from_value(value)
       value
     end

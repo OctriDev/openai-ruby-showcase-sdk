@@ -14,6 +14,7 @@ module OctridevOpenai
   # written to the input audio buffer. This means…
   class RealtimeServerEventInputAudioBufferTimeoutTriggered
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -78,6 +79,7 @@ module OctridevOpenai
   # Returned when listing MCP tools has completed for an item.
   class RealtimeServerEventMCPListToolsCompleted
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -134,6 +136,7 @@ module OctridevOpenai
   # Returned when listing MCP tools has failed for an item.
   class RealtimeServerEventMCPListToolsFailed
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -190,6 +193,7 @@ module OctridevOpenai
   # Returned when listing MCP tools is in progress for an item.
   class RealtimeServerEventMCPListToolsInProgress
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -250,6 +254,7 @@ module OctridevOpenai
   # response. Learn more.
   class RealtimeServerEventOutputAudioBufferCleared
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -308,6 +313,7 @@ module OctridevOpenai
   # (`response.content_part.added`) to the response. Learn more.
   class RealtimeServerEventOutputAudioBufferStarted
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -367,6 +373,7 @@ module OctridevOpenai
   # (`response.done`). Learn more.
   class RealtimeServerEventOutputAudioBufferStopped
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -469,6 +476,7 @@ module OctridevOpenai
   # adjusted accordingly once the Response is completed.
   class RealtimeServerEventRateLimitsUpdated
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -515,7 +523,7 @@ module OctridevOpenai
   module RealtimeServerEventRateLimitsUpdatedRateLimitsItemName
     REQUESTS = 'requests'
     TOKENS = 'tokens'
-    VALUES = ['requests', 'tokens'].freeze
+    VALUES = %w[requests tokens].freeze
     def self.from_value(value)
       value
     end
@@ -538,6 +546,7 @@ module OctridevOpenai
   # Returned when the model-generated audio is updated.
   class RealtimeServerEventResponseAudioDelta
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -607,6 +616,7 @@ module OctridevOpenai
   # Response is interrupted, incomplete, or cancelled.
   class RealtimeServerEventResponseAudioDone
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -672,6 +682,7 @@ module OctridevOpenai
   # Returned when the model-generated transcription of audio output is updated.
   class RealtimeServerEventResponseAudioTranscriptDelta
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',

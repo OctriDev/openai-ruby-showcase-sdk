@@ -13,8 +13,7 @@ module OctridevOpenai
       message: 'message'
     }.freeze
     REQUIRED_FIELDS = %i[type code message].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The error type.
@@ -98,8 +97,8 @@ module OctridevOpenai
     SUSPENDED = 'suspended'
     EXPIRED = 'expired'
     FAILED = 'failed'
-    VALUES = [
-      'pending', 'ready', 'connected', 'disconnected', 'suspended', 'expired', 'failed'
+    VALUES = %w[
+      pending ready connected disconnected suspended expired failed
     ].freeze
     def self.from_value(value)
       value

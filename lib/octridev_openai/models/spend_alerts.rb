@@ -76,7 +76,7 @@ module OctridevOpenai
   module ListOrganizationSpendAlertsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -85,7 +85,7 @@ module OctridevOpenai
   module ListProjectSpendAlertsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -229,6 +229,7 @@ module OctridevOpenai
   # Paginated list of organization spend alerts.
   class OrganizationSpendAlertListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -427,6 +428,7 @@ module OctridevOpenai
   # Paginated list of project spend alerts.
   class ProjectSpendAlertListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

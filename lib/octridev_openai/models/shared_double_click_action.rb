@@ -8,6 +8,7 @@ module OctridevOpenai
   # A double click action.
   class DoubleClickAction
     include ComputerAction
+
     FIELDS = {
       type: 'type',
       x_coordinate: 'x',
@@ -63,6 +64,7 @@ module OctridevOpenai
   # A drag action.
   class DragParam
     include ComputerAction
+
     FIELDS = {
       type: 'type',
       path: 'path',
@@ -125,6 +127,7 @@ module OctridevOpenai
   # previous interactions.
   class EasyInputMessage
     include InputItem
+
     FIELDS = {
       role: 'role',
       content: 'content',
@@ -180,7 +183,7 @@ module OctridevOpenai
     ASSISTANT = 'assistant'
     SYSTEM = 'system'
     DEVELOPER = 'developer'
-    VALUES = ['user', 'assistant', 'system', 'developer'].freeze
+    VALUES = %w[user assistant system developer].freeze
     def self.from_value(value)
       value
     end
@@ -239,6 +242,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -251,6 +255,7 @@ module OctridevOpenai
   class GcpExternalStorageProviderResponse
     include Provider
     include ExternalStorageResponseProvider
+
     FIELDS = {
       type: 'type',
       bucket: 'bucket',
@@ -271,8 +276,13 @@ module OctridevOpenai
     }.freeze
     NULLABLE_FIELDS = [].freeze
 
-    attr_reader :type, :bucket, :workload_identity_project_number, :workload_identity_pool_id,
-                :workload_identity_provider_id, :region, :audience
+    attr_reader :type,
+                :bucket,
+                :workload_identity_project_number,
+                :workload_identity_pool_id,
+                :workload_identity_provider_id,
+                :region,
+                :audience
 
     def initialize(**attributes)
       SdkModel.assign(self, attributes)
@@ -309,7 +319,7 @@ module OctridevOpenai
   module GrammarSyntax1
     LARK = 'lark'
     REGEX = 'regex'
-    VALUES = ['lark', 'regex'].freeze
+    VALUES = %w[lark regex].freeze
     def self.from_value(value)
       value
     end
@@ -317,6 +327,7 @@ module OctridevOpenai
 
   class HTTPError
     include MCPToolCallError
+
     FIELDS = {
       type: 'type',
       code: 'code',
@@ -366,8 +377,7 @@ module OctridevOpenai
       text_weight: 'text_weight'
     }.freeze
     REQUIRED_FIELDS = %i[embedding_weight text_weight].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Float] The weight of the embedding in the reciprocal ranking
@@ -416,6 +426,7 @@ module OctridevOpenai
   # A collection of keypresses the model would like to perform.
   class KeyPressAction
     include ComputerAction
+
     FIELDS = {
       type: 'type',
       keys: 'keys'
@@ -466,7 +477,7 @@ module OctridevOpenai
   module ListOrderParam
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -510,6 +521,7 @@ module OctridevOpenai
 
   class MCPProtocolError
     include MCPToolCallError
+
     FIELDS = {
       type: 'type',
       code: 'code',
@@ -556,6 +568,7 @@ module OctridevOpenai
   module Metadata
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.transform_values { |item| item }
     end
   end
@@ -563,6 +576,7 @@ module OctridevOpenai
   # A mouse move action.
   class MoveParam
     include ComputerAction
+
     FIELDS = {
       type: 'type',
       x_coordinate: 'x',
@@ -619,6 +633,7 @@ module OctridevOpenai
   class OciExternalStorageProviderResponse
     include Provider
     include ExternalStorageResponseProvider
+
     FIELDS = {
       type: 'type',
       tenancy_ocid: 'tenancy_ocid',

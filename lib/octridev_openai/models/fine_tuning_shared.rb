@@ -58,6 +58,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -79,8 +80,7 @@ module OctridevOpenai
       n_epochs: 'n_epochs'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Object] Number of examples in each batch. A larger batch size means
@@ -237,8 +237,7 @@ module OctridevOpenai
       tags: 'tags'
     }.freeze
     REQUIRED_FIELDS = %i[project].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[name entity].freeze
 
     attr_reader :name, :entity
@@ -330,8 +329,7 @@ module OctridevOpenai
       param: 'param'
     }.freeze
     REQUIRED_FIELDS = %i[code message param].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[param].freeze
 
     attr_reader :param
@@ -367,8 +365,7 @@ module OctridevOpenai
       n_epochs: 'n_epochs'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[batch_size].freeze
 
     # @return [Object] Number of examples in each batch. A larger batch size means
@@ -452,8 +449,13 @@ module OctridevOpenai
       seed estimated_finish method metadata
     ].freeze
 
-    attr_reader :error, :fine_tuned_model, :finished_at, :trained_tokens, :validation_file,
-                :estimated_finish, :method
+    attr_reader :error,
+                :fine_tuned_model,
+                :finished_at,
+                :trained_tokens,
+                :validation_file,
+                :estimated_finish,
+                :method
     # @return [String] The object identifier, which can be referenced in the API
     #   endpoints.
     attr_reader :id
@@ -514,7 +516,7 @@ module OctridevOpenai
   module FineTuningJobMethodType
     DPO = 'dpo'
     REINFORCEMENT = 'reinforcement'
-    VALUES = ['dpo', 'reinforcement'].freeze
+    VALUES = %w[dpo reinforcement].freeze
     def self.from_value(value)
       value
     end
@@ -561,8 +563,8 @@ module OctridevOpenai
     CANCELLED = 'cancelled'
     PAUSING = 'pausing'
     PAUSED = 'paused'
-    VALUES = [
-      'validating_files', 'queued', 'running', 'succeeded', 'failed', 'cancelled', 'pausing', 'paused'
+    VALUES = %w[
+      validating_files queued running succeeded failed cancelled pausing paused
     ].freeze
     def self.from_value(value)
       value
@@ -581,12 +583,16 @@ module OctridevOpenai
       full_valid_mean_token_accuracy: 'full_valid_mean_token_accuracy'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
-    attr_reader :step, :train_loss, :train_mean_token_accuracy, :valid_loss,
-                :valid_mean_token_accuracy, :full_valid_loss, :full_valid_mean_token_accuracy
+    attr_reader :step,
+                :train_loss,
+                :train_mean_token_accuracy,
+                :valid_loss,
+                :valid_mean_token_accuracy,
+                :full_valid_loss,
+                :full_valid_mean_token_accuracy
 
     def initialize(**attributes)
       SdkModel.assign(self, attributes)

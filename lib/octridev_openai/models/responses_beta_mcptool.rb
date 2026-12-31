@@ -10,6 +10,7 @@ module OctridevOpenai
   class BetaMCPTool
     include BetaTool
     include BetaToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       server_label: 'server_label',
@@ -113,10 +114,10 @@ module OctridevOpenai
     CONNECTOR_OUTLOOKCALENDAR = 'connector_outlookcalendar'
     CONNECTOR_OUTLOOKEMAIL = 'connector_outlookemail'
     CONNECTOR_SHAREPOINT = 'connector_sharepoint'
-    VALUES = [
-      'connector_dropbox', 'connector_gmail', 'connector_googlecalendar', 'connector_googledrive',
-      'connector_microsoftteams', 'connector_outlookcalendar', 'connector_outlookemail',
-      'connector_sharepoint'
+    VALUES = %w[
+      connector_dropbox connector_gmail connector_googlecalendar connector_googledrive
+      connector_microsoftteams connector_outlookcalendar connector_outlookemail
+      connector_sharepoint
     ].freeze
     def self.from_value(value)
       value
@@ -139,6 +140,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -225,6 +227,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -244,7 +247,7 @@ module OctridevOpenai
     INCOMPLETE = 'incomplete'
     CALLING = 'calling'
     FAILED = 'failed'
-    VALUES = ['in_progress', 'completed', 'incomplete', 'calling', 'failed'].freeze
+    VALUES = %w[in_progress completed incomplete calling failed].freeze
     def self.from_value(value)
       value
     end
@@ -252,6 +255,7 @@ module OctridevOpenai
 
   class BetaMCPToolExecutionError
     include BetaMCPToolCallError
+
     FIELDS = {
       type: 'type',
       content: 'content'
@@ -305,8 +309,7 @@ module OctridevOpenai
       read_only: 'read_only'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] List of allowed tool names.
@@ -378,14 +381,15 @@ module OctridevOpenai
   module BetaMCPToolRequireApproval
     def self.from_hash(hash)
       return BetaMCPToolRequireApprovalMCPToolApprovalSetting.from_value(hash) if hash.is_a?(::String)
-      return BetaMCPToolRequireApprovalMCPToolApprovalFilter.from_hash(hash)
+
+      BetaMCPToolRequireApprovalMCPToolApprovalFilter.from_hash(hash)
     end
   end
 
   module BetaMCPToolRequireApprovalMCPToolApprovalSetting
     ALWAYS = 'always'
     NEVER = 'never'
-    VALUES = ['always', 'never'].freeze
+    VALUES = %w[always never].freeze
     def self.from_value(value)
       value
     end

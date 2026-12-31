@@ -54,8 +54,7 @@ module OctridevOpenai
           eval_id: 'eval_id'
         }.freeze
         REQUIRED_FIELDS = %i[object deleted eval_id].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :object, :deleted, :eval_id
@@ -85,8 +84,7 @@ module OctridevOpenai
           run_id: 'run_id'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :object, :deleted, :run_id

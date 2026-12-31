@@ -41,7 +41,7 @@ module OctridevOpenai
   module ModerationInputType
     TEXT = 'text'
     IMAGE = 'image'
-    VALUES = ['text', 'image'].freeze
+    VALUES = %w[text image].freeze
     def self.from_value(value)
       value
     end
@@ -50,7 +50,7 @@ module OctridevOpenai
   module ModerationMode
     SCORE = 'score'
     BLOCK = 'block'
-    VALUES = ['score', 'block'].freeze
+    VALUES = %w[score block].freeze
     def self.from_value(value)
       value
     end
@@ -137,6 +137,7 @@ module OctridevOpenai
   class ModerationResultBody
     include ModerationInput
     include ModerationOutput
+
     FIELDS = {
       type: 'type',
       model: 'model',

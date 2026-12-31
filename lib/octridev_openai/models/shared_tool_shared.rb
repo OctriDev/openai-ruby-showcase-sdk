@@ -29,6 +29,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -41,6 +42,7 @@ module OctridevOpenai
   module ToolCallCaller
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'direct' => DirectToolCallCaller, 'program' => ProgramToolCallCaller }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -58,6 +60,7 @@ module OctridevOpenai
   module ToolCallCallerParam
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'direct' => DirectToolCallCallerParam, 'program' => ProgramToolCallCallerParam }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -79,6 +82,7 @@ module OctridevOpenai
     include RealtimeSessionCreateRequestGAToolChoice
     include RealtimeResponseCreateParamsToolChoice
     include RealtimeSessionCreateResponseGAToolChoice
+
     FIELDS = {
       type: 'type',
       name: 'name'
@@ -133,6 +137,7 @@ module OctridevOpenai
     include RealtimeSessionCreateRequestGAToolChoice
     include RealtimeResponseCreateParamsToolChoice
     include RealtimeSessionCreateResponseGAToolChoice
+
     FIELDS = {
       type: 'type',
       server_label: 'server_label',
@@ -185,7 +190,7 @@ module OctridevOpenai
     NONE = 'none'
     AUTO = 'auto'
     REQUIRED = 'required'
-    VALUES = ['none', 'auto', 'required'].freeze
+    VALUES = %w[none auto required].freeze
     def self.from_value(value)
       value
     end
@@ -196,6 +201,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -266,6 +272,7 @@ module OctridevOpenai
 
   class ToolSearchCallItemParam
     include Item
+
     FIELDS = {
       id: 'id',
       call_id: 'call_id',
@@ -337,7 +344,7 @@ module OctridevOpenai
   module ToolSearchExecutionType
     SERVER = 'server'
     CLIENT = 'client'
-    VALUES = ['server', 'client'].freeze
+    VALUES = %w[server client].freeze
     def self.from_value(value)
       value
     end
@@ -348,6 +355,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -421,6 +429,7 @@ module OctridevOpenai
 
   class ToolSearchOutputFunctionToolParam
     include ToolSearchOutputNamespaceToolParamToolsItem
+
     FIELDS = {
       name: 'name',
       description: 'description',
@@ -497,6 +506,7 @@ module OctridevOpenai
 
   class ToolSearchOutputItemParam
     include Item
+
     FIELDS = {
       id: 'id',
       call_id: 'call_id',
@@ -569,6 +579,7 @@ module OctridevOpenai
   # Groups function/custom tools under a shared namespace.
   class ToolSearchOutputNamespaceToolParam
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -632,6 +643,7 @@ module OctridevOpenai
   module ToolSearchOutputNamespaceToolParamToolsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'function' => ToolSearchOutputFunctionToolParam, 'custom' => CustomToolParam }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -670,6 +682,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

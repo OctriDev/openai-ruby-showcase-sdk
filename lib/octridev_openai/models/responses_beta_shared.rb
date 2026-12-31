@@ -15,6 +15,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -86,10 +87,10 @@ module OctridevOpenai
     CONTEXT_COMPACTED = 'context_compacted'
     INPUT_CHANGED = 'input_changed'
     SERVICE_TIER_CHANGED = 'service_tier_changed'
-    VALUES = [
-      'model_changed', 'prompt_cache_key_changed', 'tools_changed', 'text_format_changed',
-      'reasoning_effort_changed', 'verbosity_changed', 'context_compacted', 'input_changed',
-      'service_tier_changed'
+    VALUES = %w[
+      model_changed prompt_cache_key_changed tools_changed text_format_changed
+      reasoning_effort_changed verbosity_changed context_compacted input_changed
+      service_tier_changed
     ].freeze
     def self.from_value(value)
       value
@@ -99,7 +100,7 @@ module OctridevOpenai
   module BetaCallableToolAllowedCaller
     DIRECT = 'direct'
     PROGRAMMATIC = 'programmatic'
-    VALUES = ['direct', 'programmatic'].freeze
+    VALUES = %w[direct programmatic].freeze
     def self.from_value(value)
       value
     end
@@ -118,6 +119,7 @@ module OctridevOpenai
   class BetaComparisonFilter
     include BetaFilters
     include BetaCompoundFilterFiltersItem
+
     FIELDS = {
       type: 'type',
       key: 'key',
@@ -169,7 +171,7 @@ module OctridevOpenai
     LTE = 'lte'
     IN = 'in'
     NIN = 'nin'
-    VALUES = ['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin'].freeze
+    VALUES = %w[eq ne gt gte lt lte in nin].freeze
     def self.from_value(value)
       return value if VALUES.include?(value)
 
@@ -183,8 +185,7 @@ module OctridevOpenai
       compact_threshold: 'compact_threshold'
     }.freeze
     REQUIRED_FIELDS = %i[type].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[compact_threshold].freeze
 
     attr_reader :compact_threshold
@@ -218,8 +219,7 @@ module OctridevOpenai
       y_coordinate: 'y'
     }.freeze
     REQUIRED_FIELDS = %i[x_coordinate y_coordinate].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The x-coordinate.
@@ -249,7 +249,7 @@ module OctridevOpenai
     STANDARD = 'standard'
     DAYBREAK_BLUE = 'daybreak_blue'
     DAYBREAK_RED = 'daybreak_red'
-    VALUES = ['standard', 'daybreak_blue', 'daybreak_red'].freeze
+    VALUES = %w[standard daybreak_blue daybreak_red].freeze
     def self.from_value(value)
       value
     end
@@ -268,7 +268,7 @@ module OctridevOpenai
     HIGH = 'high'
     AUTO = 'auto'
     ORIGINAL = 'original'
-    VALUES = ['low', 'high', 'auto', 'original'].freeze
+    VALUES = %w[low high auto original].freeze
     def self.from_value(value)
       value
     end
@@ -277,6 +277,7 @@ module OctridevOpenai
   # A double click action.
   class BetaDoubleClickAction
     include BetaComputerAction
+
     FIELDS = {
       type: 'type',
       x_coordinate: 'x',
@@ -332,6 +333,7 @@ module OctridevOpenai
   # A drag action.
   class BetaDragParam
     include BetaComputerAction
+
     FIELDS = {
       type: 'type',
       path: 'path',
@@ -394,6 +396,7 @@ module OctridevOpenai
   # previous interactions.
   class BetaEasyInputMessage
     include BetaInputItem
+
     FIELDS = {
       role: 'role',
       content: 'content',
@@ -449,7 +452,7 @@ module OctridevOpenai
     ASSISTANT = 'assistant'
     SYSTEM = 'system'
     DEVELOPER = 'developer'
-    VALUES = ['user', 'assistant', 'system', 'developer'].freeze
+    VALUES = %w[user assistant system developer].freeze
     def self.from_value(value)
       value
     end
@@ -508,6 +511,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -532,7 +536,7 @@ module OctridevOpenai
   module BetaGrammarSyntax1
     LARK = 'lark'
     REGEX = 'regex'
-    VALUES = ['lark', 'regex'].freeze
+    VALUES = %w[lark regex].freeze
     def self.from_value(value)
       value
     end
@@ -540,6 +544,7 @@ module OctridevOpenai
 
   class BetaHTTPError
     include BetaMCPToolCallError
+
     FIELDS = {
       type: 'type',
       code: 'code',
@@ -589,8 +594,7 @@ module OctridevOpenai
       text_weight: 'text_weight'
     }.freeze
     REQUIRED_FIELDS = %i[embedding_weight text_weight].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Float] The weight of the embedding in the reciprocal ranking
@@ -639,6 +643,7 @@ module OctridevOpenai
   # A collection of keypresses the model would like to perform.
   class BetaKeyPressAction
     include BetaComputerAction
+
     FIELDS = {
       type: 'type',
       keys: 'keys'

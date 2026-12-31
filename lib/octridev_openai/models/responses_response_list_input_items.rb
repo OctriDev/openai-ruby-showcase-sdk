@@ -8,6 +8,7 @@ module OctridevOpenai
   # A list of Response items.
   class ResponseItemList
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -76,8 +77,7 @@ module OctridevOpenai
       logprob: 'logprob'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] A possible text token.
@@ -289,6 +289,7 @@ module OctridevOpenai
   # Emitted when a response is queued and waiting to be processed.
   class ResponseQueuedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       response: 'response',
@@ -348,8 +349,7 @@ module OctridevOpenai
       cache_write_tokens: 'cache_write_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[cached_tokens cache_write_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of tokens that were retrieved from the cache.
@@ -382,8 +382,7 @@ module OctridevOpenai
       reasoning_tokens: 'reasoning_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[reasoning_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of reasoning tokens.

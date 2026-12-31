@@ -11,6 +11,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -76,6 +77,7 @@ module OctridevOpenai
   # A response to an MCP approval request.
   class BetaMCPApprovalResponse
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -144,6 +146,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

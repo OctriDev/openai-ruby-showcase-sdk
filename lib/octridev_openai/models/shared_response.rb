@@ -45,6 +45,7 @@ module OctridevOpenai
   class ResponseConfigurationUpdate
     include ConversationItem
     include ItemResource
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -143,6 +144,7 @@ module OctridevOpenai
   # configuration update.
   class ResponseConfigurationUpdateItemParam
     include Item
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -208,6 +210,7 @@ module OctridevOpenai
     include AssistantsApiResponseFormatOption
     include TextResponseFormatConfiguration
     include CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -306,6 +309,7 @@ module OctridevOpenai
   class ResponseFormatJsonSchema
     include AssistantsApiResponseFormatOption
     include CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat
+
     FIELDS = {
       type: 'type',
       json_schema: 'json_schema'
@@ -363,6 +367,7 @@ module OctridevOpenai
   module ResponseFormatJsonSchemaSchema
     def self.from_hash(value)
       return nil if value.nil?
+
       value
     end
   end
@@ -372,6 +377,7 @@ module OctridevOpenai
     include AssistantsApiResponseFormatOption
     include TextResponseFormatConfiguration
     include CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -418,6 +424,7 @@ module OctridevOpenai
   module ResponsePromptVariables
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.transform_values { |item| item }
     end
   end

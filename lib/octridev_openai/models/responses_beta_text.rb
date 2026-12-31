@@ -9,6 +9,7 @@ module OctridevOpenai
   class BetaTextContent
     include BetaAgentMessageContentItem
     include BetaMessageContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -60,6 +61,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -77,6 +79,7 @@ module OctridevOpenai
   # Learn more about Structured Outputs.
   class BetaTextResponseFormatJsonSchema
     include BetaTextResponseFormatConfiguration
+
     FIELDS = {
       type: 'type',
       description: 'description',

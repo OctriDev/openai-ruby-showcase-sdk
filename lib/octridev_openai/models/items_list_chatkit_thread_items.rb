@@ -8,6 +8,7 @@ module OctridevOpenai
   # Assistant-authored message within a thread.
   class AssistantMessageItem
     include ThreadItem
+
     FIELDS = {
       id: 'id',
       object: 'object',
@@ -129,7 +130,7 @@ module OctridevOpenai
   module AttachmentType
     IMAGE = 'image'
     FILE = 'file'
-    VALUES = ['image', 'file'].freeze
+    VALUES = %w[image file].freeze
     def self.from_value(value)
       value
     end
@@ -138,6 +139,7 @@ module OctridevOpenai
   # Record of a client side tool invocation initiated by the assistant.
   class ClientToolCallItem
     include ThreadItem
+
     FIELDS = {
       id: 'id',
       object: 'object',
@@ -227,7 +229,7 @@ module OctridevOpenai
   module ClientToolCallStatus
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
-    VALUES = ['in_progress', 'completed'].freeze
+    VALUES = %w[in_progress completed].freeze
     def self.from_value(value)
       value
     end
@@ -236,6 +238,7 @@ module OctridevOpenai
   # Annotation that references an uploaded file.
   class FileAnnotation
     include ResponseOutputTextAnnotationsItem
+
     FIELDS = {
       type: 'type',
       source: 'source'
@@ -420,6 +423,7 @@ module OctridevOpenai
   module ResponseOutputTextAnnotationsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'file' => FileAnnotation, 'url' => UrlAnnotation }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -437,6 +441,7 @@ module OctridevOpenai
   # Collection of workflow tasks grouped together in the thread.
   class TaskGroupItem
     include ThreadItem
+
     FIELDS = {
       id: 'id',
       object: 'object',
@@ -550,6 +555,7 @@ module OctridevOpenai
   # Task emitted by the workflow to show progress and status updates.
   class TaskItem
     include ThreadItem
+
     FIELDS = {
       id: 'id',
       object: 'object',
@@ -628,7 +634,7 @@ module OctridevOpenai
   module TaskType
     CUSTOM = 'custom'
     THOUGHT = 'thought'
-    VALUES = ['custom', 'thought'].freeze
+    VALUES = %w[custom thought].freeze
     def self.from_value(value)
       value
     end
@@ -646,6 +652,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

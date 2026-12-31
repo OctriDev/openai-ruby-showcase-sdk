@@ -11,7 +11,7 @@ module OctridevOpenai
     FAILED = 'failed'
     COMPLETED = 'completed'
     EXPIRED = 'expired'
-    VALUES = ['in_progress', 'cancelled', 'failed', 'completed', 'expired'].freeze
+    VALUES = %w[in_progress cancelled failed completed expired].freeze
     def self.from_value(value)
       value
     end
@@ -20,7 +20,7 @@ module OctridevOpenai
   module RunStepObjectType
     MESSAGE_CREATION = 'message_creation'
     TOOL_CALLS = 'tool_calls'
-    VALUES = ['message_creation', 'tool_calls'].freeze
+    VALUES = %w[message_creation tool_calls].freeze
     def self.from_value(value)
       value
     end
@@ -34,6 +34,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -327,6 +328,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['event']]&.call
       return type.from_hash(hash) if type
 

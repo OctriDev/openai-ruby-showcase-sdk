@@ -8,7 +8,7 @@ module OctridevOpenai
   module GetChatCompletionMessagesOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -17,7 +17,7 @@ module OctridevOpenai
   module ListChatCompletionsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -75,6 +75,7 @@ module OctridevOpenai
   module ResponseModalities
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| item }
     end
   end
@@ -82,7 +83,7 @@ module OctridevOpenai
   module ResponseModalitiesItem
     TEXT = 'text'
     AUDIO = 'audio'
-    VALUES = ['text', 'audio'].freeze
+    VALUES = %w[text audio].freeze
     def self.from_value(value)
       value
     end
@@ -91,6 +92,7 @@ module OctridevOpenai
   module ServiceTier
     def self.from_hash(hash)
       return ServiceTierPreset.from_value(hash) if hash.is_a?(::String)
+
       hash
     end
   end
@@ -102,7 +104,7 @@ module OctridevOpenai
     SCALE = 'scale'
     PRIORITY = 'priority'
     FAST = 'fast'
-    VALUES = ['auto', 'default', 'flex', 'scale', 'priority', 'fast'].freeze
+    VALUES = %w[auto default flex scale priority fast].freeze
     def self.from_value(value)
       value
     end

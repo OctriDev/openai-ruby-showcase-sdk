@@ -8,6 +8,7 @@ module OctridevOpenai
   class InlineSkillParam
     include ContainerAutoParamSkillsItem
     include CreateContainerBodySkillsItem
+
     FIELDS = {
       type: 'type',
       name: 'name',

@@ -8,6 +8,7 @@ module OctridevOpenai
   class BetaLocalEnvironmentParam
     include BetaFunctionShellToolParamEnvironment
     include BetaFunctionShellCallItemParamEnvironment
+
     FIELDS = {
       type: 'type',
       skills: 'skills'
@@ -63,6 +64,7 @@ module OctridevOpenai
   # Represents the use of a local environment to perform shell actions.
   class BetaLocalEnvironmentResource
     include BetaFunctionShellCallEnvironment
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -170,6 +172,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -233,7 +236,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -253,7 +256,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -265,6 +268,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -336,6 +340,7 @@ module OctridevOpenai
   class BetaLocalShellToolParam
     include BetaTool
     include BetaToolSearchOutputTool
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -390,8 +395,7 @@ module OctridevOpenai
       path: 'path'
     }.freeze
     REQUIRED_FIELDS = %i[name description path].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the skill.

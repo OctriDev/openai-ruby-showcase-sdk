@@ -29,14 +29,14 @@ module OctridevOpenai
     ACTIVE_TURN_NOT_STEERABLE = 'active_turn_not_steerable'
     REQUEST_TIMEOUT = 'request_timeout'
     INTERNAL_ERROR = 'internal_error'
-    VALUES = [
-      'context_length_exceeded', 'session_budget_exceeded', 'usage_limit_exceeded',
-      'project_spend_limit_exceeded', 'organization_spend_limit_exceeded',
-      'organization_usage_limit_exceeded', 'billing_not_active', 'credit_balance_exhausted',
-      'rate_limit_exceeded', 'flex_unavailable', 'server_overloaded', 'cyber_policy',
-      'misalignment_policy_violation', 'connection_failed', 'server_error', 'authentication_error',
-      'invalid_request', 'resource_not_found', 'sandbox_error', 'executor_version_incompatible',
-      'active_turn_not_steerable', 'request_timeout', 'internal_error'
+    VALUES = %w[
+      context_length_exceeded session_budget_exceeded usage_limit_exceeded
+      project_spend_limit_exceeded organization_spend_limit_exceeded
+      organization_usage_limit_exceeded billing_not_active credit_balance_exhausted
+      rate_limit_exceeded flex_unavailable server_overloaded cyber_policy
+      misalignment_policy_violation connection_failed server_error authentication_error
+      invalid_request resource_not_found sandbox_error executor_version_incompatible
+      active_turn_not_steerable request_timeout internal_error
     ].freeze
     def self.from_value(value)
       value
@@ -104,6 +104,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -120,6 +121,7 @@ module OctridevOpenai
   # A page of Agents API resources, with IDs for retrieving additional pages.
   class SessionTurnListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

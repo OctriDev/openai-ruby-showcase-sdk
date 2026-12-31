@@ -9,6 +9,7 @@ module OctridevOpenai
   # generation.
   class RealtimeServerEventResponseMCPCallArgumentsDone
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -74,6 +75,7 @@ module OctridevOpenai
   # Returned when an MCP tool call has completed successfully.
   class RealtimeServerEventResponseMCPCallCompleted
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -133,6 +135,7 @@ module OctridevOpenai
   # Returned when an MCP tool call has failed.
   class RealtimeServerEventResponseMCPCallFailed
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -192,6 +195,7 @@ module OctridevOpenai
   # Returned when an MCP tool call has started and is in progress.
   class RealtimeServerEventResponseMCPCallInProgress
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -251,6 +255,7 @@ module OctridevOpenai
   # Returned when a new Item is created during Response generation.
   class RealtimeServerEventResponseOutputItemAdded
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -318,6 +323,7 @@ module OctridevOpenai
   # interrupted, incomplete, or cancelled.
   class RealtimeServerEventResponseOutputItemDone
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -384,6 +390,7 @@ module OctridevOpenai
   # Returned when the text value of an "output_text" content part is updated.
   class RealtimeServerEventResponseTextDelta
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -454,6 +461,7 @@ module OctridevOpenai
   # cancelled.
   class RealtimeServerEventResponseTextDone
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -524,6 +532,7 @@ module OctridevOpenai
   # the default Session configuration.
   class RealtimeServerEventSessionCreated
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -589,6 +598,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -606,6 +616,7 @@ module OctridevOpenai
   # there is an error.
   class RealtimeServerEventSessionUpdated
     include RealtimeServerEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -671,6 +682,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

@@ -9,6 +9,7 @@ module OctridevOpenai
   # tool call.
   class ResponseMCPCallArgumentsDeltaEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -74,6 +75,7 @@ module OctridevOpenai
   # Emitted when the arguments for an MCP tool call are finalized.
   class ResponseMCPCallArgumentsDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -139,6 +141,7 @@ module OctridevOpenai
   # Emitted when an MCP tool call has completed successfully.
   class ResponseMCPCallCompletedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -198,6 +201,7 @@ module OctridevOpenai
   # Emitted when an MCP tool call has failed.
   class ResponseMCPCallFailedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -257,6 +261,7 @@ module OctridevOpenai
   # Emitted when an MCP tool call is in progress.
   class ResponseMCPCallInProgressEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',

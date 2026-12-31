@@ -69,7 +69,7 @@ module OctridevOpenai
     INFO = 'info'
     WARN = 'warn'
     ERROR = 'error'
-    VALUES = ['info', 'warn', 'error'].freeze
+    VALUES = %w[info warn error].freeze
     def self.from_value(value)
       value
     end
@@ -86,7 +86,7 @@ module OctridevOpenai
   module FineTuningJobEventType
     MESSAGE = 'message'
     METRICS = 'metrics'
-    VALUES = ['message', 'metrics'].freeze
+    VALUES = %w[message metrics].freeze
     def self.from_value(value)
       value
     end
@@ -99,6 +99,7 @@ module OctridevOpenai
     include RunGraderRequestGrader
     include ValidateGraderRequestGrader
     include ValidateGraderResponseGrader
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -151,6 +152,7 @@ module OctridevOpenai
 
   class ListFineTuningCheckpointPermissionResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       object: 'object',
@@ -205,7 +207,7 @@ module OctridevOpenai
   module ListFineTuningCheckpointPermissionsOrder
     ASCENDING = 'ascending'
     DESCENDING = 'descending'
-    VALUES = ['ascending', 'descending'].freeze
+    VALUES = %w[ascending descending].freeze
     def self.from_value(value)
       value
     end
@@ -213,6 +215,7 @@ module OctridevOpenai
 
   class ListFineTuningJobCheckpointsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       object: 'object',
@@ -266,6 +269,7 @@ module OctridevOpenai
 
   class ListFineTuningJobEventsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       object: 'object',
@@ -317,6 +321,7 @@ module OctridevOpenai
 
   class ListPaginatedFineTuningJobsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       has_more: 'has_more',
@@ -420,6 +425,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -456,18 +462,25 @@ module OctridevOpenai
       python_grader_runtime_error python_grader_runtime_error_details model_grader_server_error
       model_grader_refusal_error model_grader_parse_error model_grader_server_error_details
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[
       python_grader_server_error_type python_grader_runtime_error_details
       model_grader_server_error_details
     ].freeze
 
-    attr_reader :formula_parse_error, :sample_parse_error, :truncated_observation_error,
-                :unresponsive_reward_error, :invalid_variable_error, :other_error,
-                :python_grader_server_error, :python_grader_server_error_type,
-                :python_grader_runtime_error, :python_grader_runtime_error_details,
-                :model_grader_server_error, :model_grader_refusal_error, :model_grader_parse_error,
+    attr_reader :formula_parse_error,
+                :sample_parse_error,
+                :truncated_observation_error,
+                :unresponsive_reward_error,
+                :invalid_variable_error,
+                :other_error,
+                :python_grader_server_error,
+                :python_grader_server_error_type,
+                :python_grader_runtime_error,
+                :python_grader_runtime_error_details,
+                :model_grader_server_error,
+                :model_grader_refusal_error,
+                :model_grader_parse_error,
                 :model_grader_server_error_details
 
     def initialize(**attributes)
@@ -496,8 +509,7 @@ module OctridevOpenai
       cached_tokens: 'cached_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[prompt_tokens total_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[completion_tokens cached_tokens].freeze
 
     attr_reader :prompt_tokens, :total_tokens, :completion_tokens, :cached_tokens
@@ -641,6 +653,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

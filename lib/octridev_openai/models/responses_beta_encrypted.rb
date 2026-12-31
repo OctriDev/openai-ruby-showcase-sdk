@@ -10,6 +10,7 @@ module OctridevOpenai
   class BetaEncryptedContent
     include BetaAgentMessageContentItem
     include BetaMessageContentItem
+
     FIELDS = {
       type: 'type',
       encrypted_content: 'encrypted_content'
@@ -60,6 +61,7 @@ module OctridevOpenai
   # execution.
   class BetaEncryptedContentParam
     include BetaAgentMessageItemParamContentItem
+
     FIELDS = {
       type: 'type',
       encrypted_content: 'encrypted_content'

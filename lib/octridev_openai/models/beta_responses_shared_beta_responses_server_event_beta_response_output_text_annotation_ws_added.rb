@@ -252,71 +252,70 @@ module OctridevOpenai
       'response.inject.created' => -> { BetaResponseInjectCreatedEvent },
       'response.inject.failed' => -> { BetaResponseInjectFailedEvent }
     }.freeze
-    UNDECIDED_VARIANTS = (
-      [
-        -> { BetaResponsesServerEventBetaResponseAudioWsDelta },
-        -> { BetaResponsesServerEventBetaResponseAudioWsDone },
-        -> { BetaResponsesServerEventBetaResponseAudioTranscriptWsDelta },
-        -> { BetaResponsesServerEventBetaResponseAudioTranscriptWsDone },
-        -> { BetaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDelta },
-        -> { BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted },
-        -> { BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress },
-        -> { BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting },
-        -> { BetaResponsesServerEventBetaResponseCompactionWsCompacting },
-        -> { BetaResponsesServerEventBetaResponseWsCompleted },
-        -> { BetaResponsesServerEventBetaResponseContentPartWsAdded },
-        -> { BetaResponsesServerEventBetaResponseContentPartWsDone },
-        -> { BetaResponsesServerEventBetaResponseWsCreated },
-        -> { BetaResponsesServerEventBetaResponseFileSearchCallWsCompleted },
-        -> { BetaResponsesServerEventBetaResponseFileSearchCallInWsProgress },
-        -> { BetaResponsesServerEventBetaResponseFileSearchCallWsSearching },
-        -> { BetaResponsesServerEventBetaResponseFunctionCallArgumentsWsDelta },
-        -> { BetaResponsesServerEventBetaResponseFunctionCallArgumentsWsDone },
-        -> { BetaResponsesServerEventBetaResponseShellCallCommandWsAdded },
-        -> { BetaResponsesServerEventBetaResponseShellCallCommandWsDelta },
-        -> { BetaResponsesServerEventBetaResponseShellCallCommandWsDone },
-        -> { BetaResponsesServerEventBetaResponseShellCallOutputContentWsDelta },
-        -> { BetaResponsesServerEventBetaResponseInWsProgress },
-        -> { BetaResponsesServerEventBetaResponseWsFailed },
-        -> { BetaResponsesServerEventBetaResponseWsIncomplete },
-        -> { BetaResponsesServerEventBetaResponseOutputItemWsAdded },
-        -> { BetaResponsesServerEventBetaResponseOutputItemWsDone },
-        -> { BetaResponsesServerEventBetaResponseReasoningSummaryPartWsAdded },
-        -> { BetaResponsesServerEventBetaResponseReasoningSummaryPartWsDone },
-        -> { BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDelta },
-        -> { BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDone },
-        -> { BetaResponsesServerEventBetaResponseReasoningTextWsDelta },
-        -> { BetaResponsesServerEventBetaResponseReasoningTextWsDone },
-        -> { BetaResponsesServerEventBetaResponseRefusalWsDelta },
-        -> { BetaResponsesServerEventBetaResponseTextWsDelta },
-        -> { BetaResponsesServerEventBetaResponseTextWsDone },
-        -> { BetaResponsesServerEventBetaResponseWebSearchCallWsCompleted },
-        -> { BetaResponsesServerEventBetaResponseWebSearchCallInWsProgress },
-        -> { BetaResponsesServerEventBetaResponseWebSearchCallWsSearching },
-        -> { BetaResponsesServerEventBetaResponseImageGenCallWsCompleted },
-        -> { BetaResponsesServerEventBetaResponseImageGenCallWsGenerating },
-        -> { BetaResponsesServerEventBetaResponseImageGenCallInWsProgress },
-        -> { BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta },
-        -> { BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDone },
-        -> { BetaResponsesServerEventBetaResponseMcpCallWsCompleted },
-        -> { BetaResponsesServerEventBetaResponseMcpCallWsFailed },
-        -> { BetaResponsesServerEventBetaResponseMcpCallInWsProgress },
-        -> { BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted },
-        -> { BetaResponsesServerEventBetaResponseMcpListToolsWsFailed },
-        -> { BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress },
-        -> { BetaResponsesServerEventBetaResponseWsQueued },
-        -> { BetaResponsesServerEventBetaResponseCustomToolCallInputWsDelta },
-        -> { BetaResponsesServerEventBetaResponseCustomToolCallInputWsDone },
-        -> { BetaResponseWsError },
-        -> { BetaResponseSteerAcceptedEvent },
-        -> { BetaResponseSteerFailedEvent },
-        -> { BetaResponseInjectCreatedEvent },
-        -> { BetaResponseInjectFailedEvent }
-      ]
-    ).freeze
+    UNDECIDED_VARIANTS = [
+      -> { BetaResponsesServerEventBetaResponseAudioWsDelta },
+      -> { BetaResponsesServerEventBetaResponseAudioWsDone },
+      -> { BetaResponsesServerEventBetaResponseAudioTranscriptWsDelta },
+      -> { BetaResponsesServerEventBetaResponseAudioTranscriptWsDone },
+      -> { BetaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDelta },
+      -> { BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted },
+      -> { BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress },
+      -> { BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting },
+      -> { BetaResponsesServerEventBetaResponseCompactionWsCompacting },
+      -> { BetaResponsesServerEventBetaResponseWsCompleted },
+      -> { BetaResponsesServerEventBetaResponseContentPartWsAdded },
+      -> { BetaResponsesServerEventBetaResponseContentPartWsDone },
+      -> { BetaResponsesServerEventBetaResponseWsCreated },
+      -> { BetaResponsesServerEventBetaResponseFileSearchCallWsCompleted },
+      -> { BetaResponsesServerEventBetaResponseFileSearchCallInWsProgress },
+      -> { BetaResponsesServerEventBetaResponseFileSearchCallWsSearching },
+      -> { BetaResponsesServerEventBetaResponseFunctionCallArgumentsWsDelta },
+      -> { BetaResponsesServerEventBetaResponseFunctionCallArgumentsWsDone },
+      -> { BetaResponsesServerEventBetaResponseShellCallCommandWsAdded },
+      -> { BetaResponsesServerEventBetaResponseShellCallCommandWsDelta },
+      -> { BetaResponsesServerEventBetaResponseShellCallCommandWsDone },
+      -> { BetaResponsesServerEventBetaResponseShellCallOutputContentWsDelta },
+      -> { BetaResponsesServerEventBetaResponseInWsProgress },
+      -> { BetaResponsesServerEventBetaResponseWsFailed },
+      -> { BetaResponsesServerEventBetaResponseWsIncomplete },
+      -> { BetaResponsesServerEventBetaResponseOutputItemWsAdded },
+      -> { BetaResponsesServerEventBetaResponseOutputItemWsDone },
+      -> { BetaResponsesServerEventBetaResponseReasoningSummaryPartWsAdded },
+      -> { BetaResponsesServerEventBetaResponseReasoningSummaryPartWsDone },
+      -> { BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDelta },
+      -> { BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDone },
+      -> { BetaResponsesServerEventBetaResponseReasoningTextWsDelta },
+      -> { BetaResponsesServerEventBetaResponseReasoningTextWsDone },
+      -> { BetaResponsesServerEventBetaResponseRefusalWsDelta },
+      -> { BetaResponsesServerEventBetaResponseTextWsDelta },
+      -> { BetaResponsesServerEventBetaResponseTextWsDone },
+      -> { BetaResponsesServerEventBetaResponseWebSearchCallWsCompleted },
+      -> { BetaResponsesServerEventBetaResponseWebSearchCallInWsProgress },
+      -> { BetaResponsesServerEventBetaResponseWebSearchCallWsSearching },
+      -> { BetaResponsesServerEventBetaResponseImageGenCallWsCompleted },
+      -> { BetaResponsesServerEventBetaResponseImageGenCallWsGenerating },
+      -> { BetaResponsesServerEventBetaResponseImageGenCallInWsProgress },
+      -> { BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta },
+      -> { BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDone },
+      -> { BetaResponsesServerEventBetaResponseMcpCallWsCompleted },
+      -> { BetaResponsesServerEventBetaResponseMcpCallWsFailed },
+      -> { BetaResponsesServerEventBetaResponseMcpCallInWsProgress },
+      -> { BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted },
+      -> { BetaResponsesServerEventBetaResponseMcpListToolsWsFailed },
+      -> { BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress },
+      -> { BetaResponsesServerEventBetaResponseWsQueued },
+      -> { BetaResponsesServerEventBetaResponseCustomToolCallInputWsDelta },
+      -> { BetaResponsesServerEventBetaResponseCustomToolCallInputWsDone },
+      -> { BetaResponseWsError },
+      -> { BetaResponseSteerAcceptedEvent },
+      -> { BetaResponseSteerFailedEvent },
+      -> { BetaResponseInjectCreatedEvent },
+      -> { BetaResponseInjectFailedEvent }
+    ].freeze
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -335,8 +334,7 @@ module OctridevOpenai
       stream_id: 'stream_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The WebSocket lane that emitted this event. This field is

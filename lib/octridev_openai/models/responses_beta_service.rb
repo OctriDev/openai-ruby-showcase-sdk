@@ -11,7 +11,7 @@ module OctridevOpenai
     FAST = 'fast'
     FLEX = 'flex'
     PRIORITY = 'priority'
-    VALUES = ['auto', 'default', 'fast', 'flex', 'priority'].freeze
+    VALUES = %w[auto default fast flex priority].freeze
     def self.from_value(value)
       value
     end
@@ -20,6 +20,7 @@ module OctridevOpenai
   module BetaServiceTierResponses
     def self.from_hash(hash)
       return BetaServiceTierResponsesPreset.from_value(hash) if hash.is_a?(::String)
+
       hash
     end
   end
@@ -32,7 +33,7 @@ module OctridevOpenai
     PRIORITY = 'priority'
     FAST = 'fast'
     ULTRAFAST = 'ultrafast'
-    VALUES = ['auto', 'default', 'flex', 'scale', 'priority', 'fast', 'ultrafast'].freeze
+    VALUES = %w[auto default flex scale priority fast ultrafast].freeze
     def self.from_value(value)
       value
     end

@@ -65,6 +65,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return ChatCompletionToolChoiceOptionToolChoiceMode.from_value(hash) if hash.is_a?(::String)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -82,7 +83,7 @@ module OctridevOpenai
     NONE = 'none'
     AUTO = 'auto'
     REQUIRED = 'required'
-    VALUES = ['none', 'auto', 'required'].freeze
+    VALUES = %w[none auto required].freeze
     def self.from_value(value)
       value
     end

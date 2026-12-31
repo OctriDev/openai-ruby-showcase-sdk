@@ -50,6 +50,7 @@ module OctridevOpenai
   class ChatCompletionModerationError
     include ChatCompletionModerationInput
     include ChatCompletionModerationOutput
+
     FIELDS = {
       type: 'type',
       code: 'code',
@@ -111,6 +112,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -132,6 +134,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -149,6 +152,7 @@ module OctridevOpenai
   class ChatCompletionModerationResults
     include ChatCompletionModerationInput
     include ChatCompletionModerationOutput
+
     FIELDS = {
       type: 'type',
       model: 'model',

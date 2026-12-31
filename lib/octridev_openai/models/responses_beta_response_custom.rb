@@ -9,6 +9,7 @@ module OctridevOpenai
   # call.
   class BetaResponseCustomToolCallInputDeltaEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -79,6 +80,7 @@ module OctridevOpenai
   # Event indicating that input for a custom tool call is complete.
   class BetaResponseCustomToolCallInputDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

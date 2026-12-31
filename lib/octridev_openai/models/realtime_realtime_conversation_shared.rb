@@ -17,6 +17,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -44,6 +45,7 @@ module OctridevOpenai
   # A function call item in a Realtime conversation.
   class RealtimeConversationItemFunctionCall
     include RealtimeConversationItem
+
     FIELDS = {
       id: 'id',
       object: 'object',
@@ -119,7 +121,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
     IN_PROGRESS = 'in_progress'
-    VALUES = ['completed', 'incomplete', 'in_progress'].freeze
+    VALUES = %w[completed incomplete in_progress].freeze
     def self.from_value(value)
       value
     end
@@ -142,6 +144,7 @@ module OctridevOpenai
   # A function call output item in a Realtime conversation.
   class RealtimeConversationItemFunctionCallOutput
     include RealtimeConversationItem
+
     FIELDS = {
       id: 'id',
       object: 'object',
@@ -213,7 +216,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
     IN_PROGRESS = 'in_progress'
-    VALUES = ['completed', 'incomplete', 'in_progress'].freeze
+    VALUES = %w[completed incomplete in_progress].freeze
     def self.from_value(value)
       value
     end
@@ -283,6 +286,7 @@ module OctridevOpenai
   # An assistant message item in a Realtime conversation.
   class RealtimeConversationItemMessageAssistant
     include RealtimeConversationItem
+
     FIELDS = {
       id: 'id',
       object: 'object',
@@ -352,7 +356,7 @@ module OctridevOpenai
   module RealtimeConversationItemMessageAssistantContentItemType
     OUTPUT_TEXT = 'output_text'
     OUTPUT_AUDIO = 'output_audio'
-    VALUES = ['output_text', 'output_audio'].freeze
+    VALUES = %w[output_text output_audio].freeze
     def self.from_value(value)
       value
     end
@@ -378,7 +382,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
     IN_PROGRESS = 'in_progress'
-    VALUES = ['completed', 'incomplete', 'in_progress'].freeze
+    VALUES = %w[completed incomplete in_progress].freeze
     def self.from_value(value)
       value
     end
@@ -444,6 +448,7 @@ module OctridevOpenai
   # different topic"), use system messages.
   class RealtimeConversationItemMessageSystem
     include RealtimeConversationItem
+
     FIELDS = {
       id: 'id',
       object: 'object',
@@ -538,7 +543,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
     IN_PROGRESS = 'in_progress'
-    VALUES = ['completed', 'incomplete', 'in_progress'].freeze
+    VALUES = %w[completed incomplete in_progress].freeze
     def self.from_value(value)
       value
     end
@@ -619,6 +624,7 @@ module OctridevOpenai
   # A user message item in a Realtime conversation.
   class RealtimeConversationItemMessageUser
     include RealtimeConversationItem
+
     FIELDS = {
       id: 'id',
       object: 'object',
@@ -689,7 +695,7 @@ module OctridevOpenai
     AUTO = 'auto'
     LOW = 'low'
     HIGH = 'high'
-    VALUES = ['auto', 'low', 'high'].freeze
+    VALUES = %w[auto low high].freeze
     def self.from_value(value)
       value
     end

@@ -14,6 +14,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -30,6 +31,7 @@ module OctridevOpenai
   # Respond to a computer-use request.
   class SessionRequiredActionResourceComputerUseApprovalRequest
     include SessionRequiredActionResource
+
     FIELDS = {
       type: 'type',
       turn_id: 'turn_id',
@@ -93,6 +95,7 @@ module OctridevOpenai
   # Reconnect a session environment.
   class SessionRequiredActionResourceEnvironmentConnection
     include SessionRequiredActionResource
+
     FIELDS = {
       type: 'type',
       environment_id: 'environment_id'
@@ -146,6 +149,7 @@ module OctridevOpenai
   # Run a function tool and submit its result.
   class SessionRequiredActionResourceFunctionCall
     include SessionRequiredActionResource
+
     FIELDS = {
       type: 'type',
       turn_id: 'turn_id',

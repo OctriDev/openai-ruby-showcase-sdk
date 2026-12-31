@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when there is a partial audio response.
   class ResponseAudioDeltaEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -64,6 +65,7 @@ module OctridevOpenai
   # Emitted when the audio response is complete.
   class ResponseAudioDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number'
@@ -113,6 +115,7 @@ module OctridevOpenai
   # Emitted when there is a partial transcript of audio.
   class ResponseAudioTranscriptDeltaEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       delta: 'delta',
@@ -169,6 +172,7 @@ module OctridevOpenai
   # Emitted when the full audio transcript is completed.
   class ResponseAudioTranscriptDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number'

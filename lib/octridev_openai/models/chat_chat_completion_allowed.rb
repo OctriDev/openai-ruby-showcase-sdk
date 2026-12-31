@@ -52,7 +52,7 @@ module OctridevOpenai
   module ChatCompletionAllowedToolsMode
     AUTO = 'auto'
     REQUIRED = 'required'
-    VALUES = ['auto', 'required'].freeze
+    VALUES = %w[auto required].freeze
     def self.from_value(value)
       value
     end
@@ -61,6 +61,7 @@ module OctridevOpenai
   # Constrains the tools available to the model to a pre-defined set.
   class ChatCompletionAllowedToolsChoice
     include ChatCompletionToolChoiceOption
+
     FIELDS = {
       type: 'type',
       allowed_tools: 'allowed_tools'

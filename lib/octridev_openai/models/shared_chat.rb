@@ -12,8 +12,7 @@ module OctridevOpenai
       include_obfuscation: 'include_obfuscation'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] If set, an additional chunk will be streamed before the
@@ -107,8 +106,7 @@ module OctridevOpenai
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = %i[enabled].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether automatic thread titling is enabled.
@@ -187,8 +185,7 @@ module OctridevOpenai
       max_files: 'max_files'
     }.freeze
     REQUIRED_FIELDS = %i[enabled max_file_size max_files].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[max_file_size max_files].freeze
 
     attr_reader :max_file_size, :max_files
@@ -220,8 +217,7 @@ module OctridevOpenai
       recent_threads: 'recent_threads'
     }.freeze
     REQUIRED_FIELDS = %i[enabled recent_threads].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[recent_threads].freeze
 
     attr_reader :recent_threads
@@ -252,8 +248,7 @@ module OctridevOpenai
       max_requests_per1_minute: 'max_requests_per_1_minute'
     }.freeze
     REQUIRED_FIELDS = %i[max_requests_per1_minute].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Maximum allowed requests per one-minute window.
@@ -368,7 +363,7 @@ module OctridevOpenai
     ACTIVE = 'active'
     EXPIRED = 'expired'
     CANCELLED = 'cancelled'
-    VALUES = ['active', 'expired', 'cancelled'].freeze
+    VALUES = %w[active expired cancelled].freeze
     def self.from_value(value)
       value
     end

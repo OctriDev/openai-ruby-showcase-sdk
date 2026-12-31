@@ -49,6 +49,7 @@ module OctridevOpenai
 
   class UserListResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -108,8 +109,7 @@ module OctridevOpenai
       developer_persona: 'developer_persona'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[role role_id technical_level developer_persona].freeze
 
     # @return [String] `owner` or `reader`

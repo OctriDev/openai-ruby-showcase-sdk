@@ -9,6 +9,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -76,6 +77,7 @@ module OctridevOpenai
 
   class BetaAdditionalToolsItemParam
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',

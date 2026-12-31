@@ -8,6 +8,7 @@ module OctridevOpenai
   class LiveCustomToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -55,12 +56,12 @@ module OctridevOpenai
 
   class LiveCustomVoiceParam
     include LiveInitialSessionAudioOutputParamVoice
+
     FIELDS = {
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = %i[id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :id

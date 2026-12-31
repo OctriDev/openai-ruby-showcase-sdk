@@ -27,14 +27,14 @@ module OctridevOpenai
         environment_id: nil,
         request_options: nil
       )
-        Validation.validate_length('session_id', session_id, min: 0, max: 1048576)
+        Validation.validate_length('session_id', session_id, min: 0, max: 1_048_576)
 
         Validation.if_given(limit) { Validation.validate_range('limit', limit, min: 1, max: 100) }
 
-        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1048576) }
+        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1_048_576) }
 
         Validation.if_given(environment_id) do
-          Validation.validate_length('environment_id', environment_id, min: 0, max: 1048576)
+          Validation.validate_length('environment_id', environment_id, min: 0, max: 1_048_576)
         end
 
         SdkClient.request(
@@ -104,10 +104,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -136,10 +139,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListAgentSessionArtifactsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end
@@ -156,9 +161,9 @@ module OctridevOpenai
         artifact_id:,
         request_options: nil
       )
-        Validation.validate_length('session_id', session_id, min: 0, max: 1048576)
+        Validation.validate_length('session_id', session_id, min: 0, max: 1_048_576)
 
-        Validation.validate_length('artifact_id', artifact_id, min: 0, max: 1048576)
+        Validation.validate_length('artifact_id', artifact_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'GET',
@@ -196,9 +201,9 @@ module OctridevOpenai
         artifact_id:,
         request_options: nil
       )
-        Validation.validate_length('session_id', session_id, min: 0, max: 1048576)
+        Validation.validate_length('session_id', session_id, min: 0, max: 1_048_576)
 
-        Validation.validate_length('artifact_id', artifact_id, min: 0, max: 1048576)
+        Validation.validate_length('artifact_id', artifact_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'DELETE',
@@ -236,9 +241,9 @@ module OctridevOpenai
         artifact_id:,
         request_options: nil
       )
-        Validation.validate_length('session_id', session_id, min: 0, max: 1048576)
+        Validation.validate_length('session_id', session_id, min: 0, max: 1_048_576)
 
-        Validation.validate_length('artifact_id', artifact_id, min: 0, max: 1048576)
+        Validation.validate_length('artifact_id', artifact_id, min: 0, max: 1_048_576)
 
         SdkClient.request(
           'GET',
@@ -274,14 +279,17 @@ module OctridevOpenai
         request_options: nil,
         &block
       )
-        return enum_for(
-          __method__,
-          config: config,
-          session_id: session_id,
-          request_options: request_options
-        ) unless block
+        unless block
+          return enum_for(
+            __method__,
+            config: config,
+            session_id: session_id,
+            request_options: request_options
+          )
+        end
         SdkClient.stream(
-          'GET', [
+          'GET',
+          [
             '/agents/sessions/',
             SdkClient.encode_path_segment(session_id, name: 'session_id'),
             '/events'
@@ -289,7 +297,7 @@ module OctridevOpenai
           config: config,
           operation_id: 'list_agent_session_events',
           stream_format: :sse,
-          stream_media_type: "text/event-stream",
+          stream_media_type: 'text/event-stream',
           request_options: request_options,
           errors: {
             '400' => ::OctridevOpenai::ErrorResponse2,
@@ -303,6 +311,7 @@ module OctridevOpenai
           declares_error: true
         ).each do |ev|
           break if ev.data == '[DONE]'
+
           decoded = JSON.parse(ev.data)
           block.call(SdkClient.decode_event(decoded, ::OctridevOpenai::SessionEvent))
         end
@@ -327,9 +336,9 @@ module OctridevOpenai
         idempotency_key: nil,
         request_options: nil
       )
-        Validation.validate_length('session_id', session_id, min: 0, max: 1048576)
+        Validation.validate_length('session_id', session_id, min: 0, max: 1_048_576)
 
-        Validation.validate_items('events', events, min: 0, max: 16384)
+        Validation.validate_items('events', events, min: 0, max: 16_384)
 
         Validation.if_given(idempotency_key) do
           Validation.validate_length('Idempotency-Key', idempotency_key, min: 1, max: 256)
@@ -383,11 +392,11 @@ module OctridevOpenai
         after: nil,
         request_options: nil
       )
-        Validation.validate_length('session_id', session_id, min: 0, max: 1048576)
+        Validation.validate_length('session_id', session_id, min: 0, max: 1_048_576)
 
         Validation.if_given(limit) { Validation.validate_range('limit', limit, min: 1, max: 100) }
 
-        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1048576) }
+        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1_048_576) }
 
         SdkClient.request(
           'GET',
@@ -452,10 +461,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -482,10 +494,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListAgentSessionItemsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end
@@ -512,11 +526,11 @@ module OctridevOpenai
         after: nil,
         request_options: nil
       )
-        Validation.validate_length('session_id', session_id, min: 0, max: 1048576)
+        Validation.validate_length('session_id', session_id, min: 0, max: 1_048_576)
 
         Validation.if_given(limit) { Validation.validate_range('limit', limit, min: 1, max: 100) }
 
-        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1048576) }
+        Validation.if_given(after) { Validation.validate_length('after', after, min: 0, max: 1_048_576) }
 
         SdkClient.request(
           'GET',
@@ -583,10 +597,13 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :last_id)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -613,10 +630,12 @@ module OctridevOpenai
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :last_id)
             has_more = page.has_more && !next_cursor.nil?
             y << ListAgentSessionTracesPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end

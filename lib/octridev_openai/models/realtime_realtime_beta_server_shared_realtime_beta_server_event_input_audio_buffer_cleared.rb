@@ -465,7 +465,7 @@ module OctridevOpenai
   module RealtimeBetaServerEventRateLimitsUpdatedRateLimitsItemName
     REQUESTS = 'requests'
     TOKENS = 'tokens'
-    VALUES = ['requests', 'tokens'].freeze
+    VALUES = %w[requests tokens].freeze
     def self.from_value(value)
       value
     end

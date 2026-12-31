@@ -273,30 +273,33 @@ module OctridevOpenai
         request_options: nil,
         &block
       )
-        return enum_for(
-          __method__,
-          config: config,
-          model: model,
-          prompt: prompt,
-          best_of: best_of,
-          echo: echo,
-          frequency_penalty: frequency_penalty,
-          logit_bias: logit_bias,
-          logprobs: logprobs,
-          max_tokens: max_tokens,
-          count: count,
-          presence_penalty: presence_penalty,
-          seed: seed,
-          stop: stop,
-          stream_options: stream_options,
-          suffix: suffix,
-          temperature: temperature,
-          top_p: top_p,
-          user: user,
-          request_options: request_options
-        ) unless block
+        unless block
+          return enum_for(
+            __method__,
+            config: config,
+            model: model,
+            prompt: prompt,
+            best_of: best_of,
+            echo: echo,
+            frequency_penalty: frequency_penalty,
+            logit_bias: logit_bias,
+            logprobs: logprobs,
+            max_tokens: max_tokens,
+            count: count,
+            presence_penalty: presence_penalty,
+            seed: seed,
+            stop: stop,
+            stream_options: stream_options,
+            suffix: suffix,
+            temperature: temperature,
+            top_p: top_p,
+            user: user,
+            request_options: request_options
+          )
+        end
         SdkClient.stream(
-          'POST', '/completions',
+          'POST',
+          '/completions',
           config: config,
           body: {
             'prompt' => prompt,
@@ -326,7 +329,7 @@ module OctridevOpenai
           content_type: 'application/json',
           operation_id: 'create_completion_stream',
           stream_format: :sse,
-          stream_media_type: "text/event-stream",
+          stream_media_type: 'text/event-stream',
           request_options: request_options,
           errors: {
             '400' => ::OctridevOpenai::ErrorResponse,
@@ -338,6 +341,7 @@ module OctridevOpenai
           }
         ).each do |ev|
           break if ev.data == '[DONE]'
+
           decoded = JSON.parse(ev.data)
           block.call(SdkClient.decode_event(decoded, ::OctridevOpenai::CreateCompletionResponse))
         end

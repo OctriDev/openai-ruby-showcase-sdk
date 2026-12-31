@@ -15,8 +15,7 @@ module OctridevOpenai
       role: 'role'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Always `user`
@@ -173,6 +172,7 @@ module OctridevOpenai
 
   class ApiKeyList
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -227,7 +227,7 @@ module OctridevOpenai
   module ListAdminApiKeysOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end

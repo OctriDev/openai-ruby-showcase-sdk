@@ -7,6 +7,7 @@
 module OctridevOpenai
   class LiveDecisionPredicateQuestionParam
     include LiveDecisionQuestion
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -63,6 +64,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -154,8 +156,7 @@ module OctridevOpenai
       description: 'description'
     }.freeze
     REQUIRED_FIELDS = %i[label].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :label, :description
@@ -180,6 +181,7 @@ module OctridevOpenai
 
   class LiveDecisionScoreQuestionParam
     include LiveDecisionQuestion
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -298,6 +300,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

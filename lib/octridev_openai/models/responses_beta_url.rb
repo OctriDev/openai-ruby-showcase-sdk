@@ -8,6 +8,7 @@ module OctridevOpenai
   # A citation for a web resource used to generate a model response.
   class BetaUrlCitationBody
     include BetaAnnotation
+
     FIELDS = {
       type: 'type',
       url: 'url',
@@ -67,6 +68,7 @@ module OctridevOpenai
 
   class BetaUrlCitationParam
     include BetaOutputTextContentParamAnnotationsItem
+
     FIELDS = {
       type: 'type',
       start_index: 'start_index',

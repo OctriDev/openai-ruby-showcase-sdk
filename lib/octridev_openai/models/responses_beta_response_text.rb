@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when there is an additional text delta.
   class BetaResponseTextDeltaEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -90,6 +91,7 @@ module OctridevOpenai
   # Emitted when text content is finalized.
   class BetaResponseTextDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

@@ -7,646 +7,967 @@
 module OctridevOpenai
   module AgentContentResource
   end
+
   module AgentOutputItemResource
   end
+
   module AgentToolConfigParam
   end
+
   module AgentToolResource
   end
+
   module Annotation
   end
+
   module AnswerResource
   end
+
   module ApplyPatchOperationParam
   end
+
   module ApplyPatchToolCallOperation
   end
+
   module AssistantObjectToolsItem
   end
+
   module AssistantsApiResponseFormatOption
   end
+
   module AssistantsApiToolChoiceOption
   end
+
   module AssistantStreamEvent
   end
+
   module AutoCodeInterpreterToolParamNetworkPolicy
   end
+
   module BetaAgentMessageContentItem
   end
+
   module BetaAgentMessageItemParamContentItem
   end
+
   module BetaAnnotation
   end
+
   module BetaApplyPatchOperationParam
   end
+
   module BetaApplyPatchToolCallOperation
   end
+
   module BetaAutoCodeInterpreterToolParamNetworkPolicy
   end
+
   module BetaCodeInterpreterToolCallOutputsItem
   end
+
   module BetaCodeInterpreterToolContainer
   end
+
   module BetaCompoundFilterFiltersItem
   end
+
   module BetaComputerAction
   end
+
   module BetaContainerAutoParamNetworkPolicy
   end
+
   module BetaContainerAutoParamSkillsItem
   end
+
   module BetaContent
   end
+
   module BetaConversationParam
   end
+
   module BetaCustomToolParamFormat
   end
+
   module BetaFilters
   end
+
   module BetaFunctionAndCustomToolCallOutput
   end
+
   module BetaFunctionCallOutputItemParamOutputItem
   end
+
   module BetaFunctionShellCallEnvironment
   end
+
   module BetaFunctionShellCallItemParamEnvironment
   end
+
   module BetaFunctionShellCallOutputContentOutcome
   end
+
   module BetaFunctionShellCallOutputOutcomeParam
   end
+
   module BetaFunctionShellToolParamEnvironment
   end
+
   module BetaInputContent
   end
+
   module BetaInputItem
   end
+
   module BetaInputParam
   end
+
   module BetaItem
   end
+
   module BetaItemField
   end
+
   module BetaItemResource
   end
+
   module BetaMCPToolCallError
   end
+
   module BetaMCPToolRequireApproval
   end
+
   module BetaMessageContentItem
   end
+
   module BetaModelIdsCompaction
   end
+
   module BetaModelIdsResponses
   end
+
   module BetaModerationInput
   end
+
   module BetaModerationOutput
   end
+
   module BetaNamespaceToolParamToolsItem
   end
+
   module BetaOutputContent
   end
+
   module BetaOutputItem
   end
+
   module BetaOutputMessageContent
   end
+
   module BetaOutputTextContentParamAnnotationsItem
   end
+
   module BetaPromptCacheDiagnostics
   end
+
   module BetaReasoningEffort
   end
+
   module BetaResponsesClientEvent
   end
+
   module BetaResponsesServerEvent
   end
+
   module BetaResponseSteerInput
   end
+
   module BetaResponseSteerInputItem
   end
+
   module BetaResponseSteerRequiredInput
   end
+
   module BetaResponseStreamEvent
   end
+
   module BetaServiceTierResponses
   end
+
   module BetaTextResponseFormatConfiguration
   end
+
   module BetaTool
   end
+
   module BetaToolCallCaller
   end
+
   module BetaToolCallCallerParam
   end
+
   module BetaToolChoiceParam
   end
+
   module BetaToolSearchOutputNamespaceToolParamToolsItem
   end
+
   module BetaToolSearchOutputTool
   end
+
   module BetaUserMessageItemParamContentItem
   end
+
   module BetaVerbosity
   end
+
   module BetaWebSearchToolCallAction
   end
+
   module BrowserAuthenticationHistoryRequestKindResource
   end
+
   module ChatCompletionMessageToolCallsItem
   end
+
   module ChatCompletionModerationInput
   end
+
   module ChatCompletionModerationOutput
   end
+
   module ChatCompletionRequestAssistantMessageContentPart
   end
+
   module ChatCompletionRequestMessage
   end
+
   module ChatCompletionRequestSystemMessageContentPart
   end
+
   module ChatCompletionRequestToolMessageContentPart
   end
+
   module ChatCompletionRequestUserMessageContentPart
   end
+
   module ChatCompletionToolChoiceOption
   end
+
   module ChoiceValueParam
   end
+
   module ChoiceValueResource
   end
+
   module ChunkingStrategyRequestParam
   end
+
   module CodeInterpreterToolCallOutputsItem
   end
+
   module CodeInterpreterToolContainer
   end
+
   module CompoundFilterFiltersItem
   end
+
   module ComputerAction
   end
+
   module ComputerUseApprovalRequestKindResource
   end
+
   module ComputerUseApprovalResponseKindResource
   end
+
   module ComputerUseApprovalResponseParam
   end
+
   module ComputerUseApprovalResponseParamBrowserAuthentication
   end
+
   module ContainerAutoParamNetworkPolicy
   end
+
   module ContainerAutoParamSkillsItem
   end
+
   module Content
   end
+
   module ConversationItem
   end
+
   module ConversationParam
   end
+
   module CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
   end
+
   module CreateAssistantRequestToolsItem
   end
+
   module CreateContainerBodyNetworkPolicy
   end
+
   module CreateContainerBodySkillsItem
   end
+
   module CreateEnvironmentParam
   end
+
   module CreateEvalCompletionsRunDataSourceInputMessages
   end
+
   module CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat
   end
+
   module CreateEvalCompletionsRunDataSourceSource
   end
+
   module CreateEvalItem
   end
+
   module CreateEvalJsonlRunDataSourceSource
   end
+
   module CreateEvalRequestDataSourceConfig
   end
+
   module CreateEvalRequestTestingCriteriaItem
   end
+
   module CreateEvalResponsesRunDataSourceInputMessages
   end
+
   module CreateEvalResponsesRunDataSourceSource
   end
+
   module CreateEvalRunRequestDataSource
   end
+
   module CreateExternalStorageBodyProvider
   end
+
   module CreateMcpOauthTokenEndpointAuthParam
   end
+
   module CreateMessageRequestAttachmentsItemToolsItem
   end
+
   module CreateMessageRequestContentItem
   end
+
   module CreateModerationRequestInputItem
   end
+
   module CreateRunRequestToolsItem
   end
+
   module CreateSessionInputParam
   end
+
   module CreateSpeechRequestVoice
   end
+
   module CreateSpeechResponseStreamEvent
   end
+
   module CreateThreadAndRunRequestToolsItem
   end
+
   module CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
   end
+
   module CreateTranscriptionRequestChunkingStrategy
   end
+
   module CreateTranscriptionResponse
   end
+
   module CreateTranscriptionResponseDiarizedJsonUsage
   end
+
   module CreateTranscriptionResponseJsonUsage
   end
+
   module CreateTranscriptionResponseStreamEvent
   end
+
   module CreateTranslationResponse
   end
+
   module CreateVaultCredentialAuthParam
   end
+
   module CreateVectorStoreRequestChunkingStrategy
   end
+
   module CreateVoiceRequest
   end
+
   module CustomToolChatCompletionsCustomFormat
   end
+
   module CustomToolParamFormat
   end
+
   module DecisionInput
   end
+
   module DecisionInputContent
   end
+
   module DecisionInputContentPartsItem
   end
+
   module DecisionInputItem
   end
+
   module DecisionInputToolOutputContent
   end
+
   module DecisionInputToolOutputContentPartsItem
   end
+
   module DecisionsUsagePermissionErrorResponseError
   end
+
   module Delegation
   end
+
   module EnvironmentParam
   end
+
   module EnvironmentResource
   end
+
   module EvalDataSourceConfig
   end
+
   module EvalItemContent
   end
+
   module EvalItemContentItem
   end
+
   module EvalRunDataSource
   end
+
   module EvalTestingCriteriaItem
   end
+
   module ExternalStorageResponseProvider
   end
+
   module Filters
   end
+
   module FineTuneReinforcementMethodGrader
   end
+
   module FunctionAndCustomToolCallOutput
   end
+
   module FunctionCallOutputItemParamOutputItem
   end
+
   module FunctionCallOutputParam
   end
+
   module FunctionCallOutputResource
   end
+
   module FunctionShellCallEnvironment
   end
+
   module FunctionShellCallItemParamEnvironment
   end
+
   module FunctionShellCallOutputContentOutcome
   end
+
   module FunctionShellCallOutputOutcomeParam
   end
+
   module FunctionShellToolParamEnvironment
   end
+
   module HostedEnvironmentFileParam
   end
+
   module HostedEnvironmentFileResource
   end
+
   module HostedPluginParam
   end
+
   module HostedPluginResource
   end
+
   module HostedSkillParam
   end
+
   module HostedSkillResource
   end
+
   module HostedTemplateFileResource
   end
+
   module HostedTemplateSkillResource
   end
+
   module ImageEditStreamEvent
   end
+
   module ImageGenStreamEvent
   end
+
   module InlineCapabilitySourceParam
   end
+
   module InputContent
   end
+
   module InputContentParam
   end
+
   module InputContentResource
   end
+
   module InputItem
   end
+
   module InputParam
   end
+
   module Item
   end
+
   module ItemField
   end
+
   module ItemResource
   end
+
   module LiveAllowedToolsChoiceParamToolsItem
   end
+
   module LiveAudioFormat
   end
+
   module LiveClientEvent
   end
+
   module LiveDecisionInputItemParamContentItem
   end
+
   module LiveDecisionQuestion
   end
+
   module LiveDecisionStoredInputItemParamContentItem
   end
+
   module LiveForkClientEvent
   end
+
   module LiveHostedShellContainerAutoParamNetworkPolicy
   end
+
   module LiveHostedShellContainerAutoParamSkillsItem
   end
+
   module LiveHostedShellToolInputParamEnvironment
   end
+
   module LiveInitialAssistantMessageItemParamContentItem
   end
+
   module LiveInitialItem
   end
+
   module LiveInitialSessionAudioOutputParamVoice
   end
+
   module LiveResponsesDelegationSettingsInputParamToolChoice
   end
+
   module LiveResponsesDelegationSettingsInputParamToolsItem
   end
+
   module LiveResponsesDelegationSettingsUpdateInputParamToolChoice
   end
+
   module LiveResponsesDelegationSettingsUpdateInputParamToolsItem
   end
+
   module LiveServerEvent2
   end
+
   module LiveSessionCreateParamsDelegation
   end
+
   module LiveSessionCreateRequestTransport
   end
+
   module LiveSessionCreateRequestTransportRequest
   end
+
   module LiveSessionCreateResponseTransport
   end
+
   module LiveSessionResourceParamDelegation
   end
+
   module LiveSessionUpdateParamsDelegation
   end
+
   module LiveSidebandClientEvent
   end
+
   module LiveSidebandServerEvent
   end
+
   module McpOauthTokenEndpointAuthResource
   end
+
   module MCPToolCallError
   end
+
   module MCPToolRequireApproval
   end
+
   module McpTransportConfigParam
   end
+
   module McpTransportResource
   end
+
   module MessageContentItem
   end
+
   module MessageContentResource
   end
+
   module MessageContentTextObjectTextAnnotationsItem
   end
+
   module MessageDeltaContentTextObjectTextAnnotationsItem
   end
+
   module MessageDeltaObjectDeltaContentItem
   end
+
   module MessageObjectAttachmentsItemToolsItem
   end
+
   module MessageObjectContentItem
   end
+
   module MessageStreamEvent
   end
+
   module ModelIds
   end
+
   module ModelIdsCompaction
   end
+
   module ModelIdsResponses
   end
+
   module ModerationInput
   end
+
   module ModerationOutput
   end
+
   module ModifyAssistantRequestToolsItem
   end
+
   module NamespaceToolParamToolsItem
   end
+
   module OutputContent
   end
+
   module OutputItem
   end
+
   module OutputMessageContent
   end
+
   module PartialImages
   end
+
   module PermissionErrorResponseError
   end
+
   module PersistedAgentToolConfigParam
   end
+
   module PersistedAgentToolResource
   end
+
   module PersistedMcpTransportConfigParam
   end
+
   module PersistedMcpTransportResource
   end
+
   module PromptCacheDiagnostics
   end
+
   module ProvenanceResourceResultsItem
   end
+
   module Provider
   end
+
   module QuestionParam
   end
+
   module RealtimeAudioFormats
   end
+
   module RealtimeBetaResponseCreateParamsToolChoice
   end
+
   module RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage
   end
+
   module RealtimeClientEvent
   end
+
   module RealtimeClientEventSessionUpdateSession
   end
+
   module RealtimeConversationItem
   end
+
   module RealtimeCreateClientSecretRequestSession
   end
+
   module RealtimeCreateClientSecretResponseSession
   end
+
   module RealtimeMCPToolCallError
   end
+
   module RealtimeResponseCreateParamsToolChoice
   end
+
   module RealtimeResponseCreateParamsToolsItem
   end
+
   module RealtimeServerEvent
   end
+
   module RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage
   end
+
   module RealtimeServerEventSessionCreatedSession
   end
+
   module RealtimeServerEventSessionUpdatedSession
   end
+
   module RealtimeSessionCreateRequestGAToolChoice
   end
+
   module RealtimeSessionCreateRequestGAToolsItem
   end
+
   module RealtimeSessionCreateRequestTracing
   end
+
   module RealtimeSessionCreateResponseGAToolChoice
   end
+
   module RealtimeSessionCreateResponseGAToolsItem
   end
+
   module RealtimeSessionCreateResponseGATracing
   end
+
   module RealtimeSessionCreateResponseTracing
   end
+
   module RealtimeSessionTracing
   end
+
   module RealtimeTranslationClientEvent
   end
+
   module RealtimeTranslationServerEvent
   end
+
   module RealtimeTruncation
   end
+
   module RealtimeTurnDetection
   end
+
   module ReasoningEffort
   end
+
   module ResponseOutputTextAnnotationsItem
   end
+
   module ResponsesClientEvent
   end
+
   module ResponsesServerEvent
   end
+
   module ResponseSteerInput
   end
+
   module ResponseSteerInputItem
   end
+
   module ResponseSteerRequiredInput
   end
+
   module ResponseStreamEvent
   end
+
   module RotateMcpOauthTokenEndpointAuthParam
   end
+
   module RotateVaultCredentialAuthParam
   end
+
   module RunGraderRequestGrader
   end
+
   module RunObjectToolsItem
   end
+
   module RunStepDeltaObjectDeltaStepDetails
   end
+
   module RunStepDeltaStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem
   end
+
   module RunStepDeltaStepDetailsToolCallsObjectToolCallsItem
   end
+
   module RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem
   end
+
   module RunStepDetailsToolCallsObjectToolCallsItem
   end
+
   module RunStepObjectStepDetails
   end
+
   module RunStepStreamEvent
   end
+
   module RunStreamEvent
   end
+
   module ServiceTier
   end
+
   module ServiceTierResponses
   end
+
   module SessionEvent
   end
+
   module SessionInputParam
   end
+
   module SessionRequiredActionResource
   end
+
   module SessionTurnItemResource
   end
+
   module StopConfiguration
   end
+
   module TextFormatParam
   end
+
   module TextFormatResource
   end
+
   module TextResponseFormatConfiguration
   end
+
   module ThreadItem
   end
+
   module ThreadResourceStatus
   end
+
   module Tool
   end
+
   module ToolCallCaller
   end
+
   module ToolCallCallerParam
   end
+
   module ToolChoiceParam
   end
+
   module ToolSearchOutputNamespaceToolParamToolsItem
   end
+
   module ToolSearchOutputTool
   end
+
   module TranscriptionChunkingStrategy
   end
+
   module UsageTimeBucketResultsItem
   end
+
   module UserMessageItemContentItem
   end
+
   module UserMessageItemParamContentItem
   end
+
   module ValidateGraderRequestGrader
   end
+
   module ValidateGraderResponseGrader
   end
+
   module VaultCredentialAuthResource
   end
+
   module VaultCredentialNetworkingParam
   end
+
   module VaultCredentialNetworkingResource
   end
+
   module VaultStatusFilterParam
   end
+
   module VectorStoreFileObjectChunkingStrategy
   end
+
   module VectorStoreSearchRequestFilters
   end
+
   module Verbosity
   end
+
   module VoiceIdsOrCustomVoice
   end
+
   module WebSearchActionResource
   end
+
   module WebSearchToolCallAction
   end
 end

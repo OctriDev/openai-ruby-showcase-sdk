@@ -7,12 +7,12 @@
 module OctridevOpenai
   class CreateTranslationResponseJson
     include CreateTranslationResponse
+
     FIELDS = {
       text: 'text'
     }.freeze
     REQUIRED_FIELDS = %i[text].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :text
@@ -37,6 +37,7 @@ module OctridevOpenai
 
   class CreateTranslationResponseVerboseJson
     include CreateTranslationResponse
+
     FIELDS = {
       language: 'language',
       duration: 'duration',
@@ -86,8 +87,7 @@ module OctridevOpenai
       language: 'language'
     }.freeze
     REQUIRED_FIELDS = %i[name recording language].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The label to use for this consent recording.
@@ -122,6 +122,7 @@ module OctridevOpenai
   # multipart/form-data.
   class CreateVoiceFromConsentRequest
     include CreateVoiceRequest
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -183,6 +184,7 @@ module OctridevOpenai
   module CreateVoiceRequest
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'audio_sample' => CreateVoiceFromConsentRequest }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -200,6 +202,7 @@ module OctridevOpenai
   # Emitted for each chunk of audio data generated during speech synthesis.
   class SpeechAudioDeltaEvent
     include CreateSpeechResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       audio: 'audio'
@@ -254,8 +257,7 @@ module OctridevOpenai
       total_tokens: 'total_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[input_tokens output_tokens total_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of input tokens in the prompt.
@@ -287,6 +289,7 @@ module OctridevOpenai
   # streamed.
   class SpeechAudioDoneEvent
     include CreateSpeechResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       usage: 'usage'
@@ -410,8 +413,7 @@ module OctridevOpenai
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The code of a language detected in the audio.
@@ -451,8 +453,7 @@ module OctridevOpenai
     REQUIRED_FIELDS = %i[
       id seek start end_ text tokens temperature avg_logprob compression_ratio no_speech_prob
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Unique identifier of the segment.
@@ -505,8 +506,7 @@ module OctridevOpenai
       end_: 'end'
     }.freeze
     REQUIRED_FIELDS = %i[word start end_].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The text content of the word.
@@ -541,8 +541,7 @@ module OctridevOpenai
       bytes: 'bytes'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The token that was used to generate the log probability.
@@ -576,6 +575,7 @@ module OctridevOpenai
   # transcription with the `Stream` parameter set to `true`.
   class TranscriptTextDeltaEvent
     include CreateTranscriptionResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       delta: 'delta',
@@ -645,8 +645,7 @@ module OctridevOpenai
       bytes: 'bytes'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The token that was used to generate the log probability.

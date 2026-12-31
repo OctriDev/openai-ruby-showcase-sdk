@@ -53,6 +53,7 @@ module OctridevOpenai
 
   class BetaMCPProtocolError
     include BetaMCPToolCallError
+
     FIELDS = {
       type: 'type',
       code: 'code',
@@ -99,6 +100,7 @@ module OctridevOpenai
   module BetaMetadata
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.transform_values { |item| item }
     end
   end
@@ -106,6 +108,7 @@ module OctridevOpenai
   # A mouse move action.
   class BetaMoveParam
     include BetaComputerAction
+
     FIELDS = {
       type: 'type',
       x_coordinate: 'x',
@@ -168,6 +171,7 @@ module OctridevOpenai
   class BetaProgrammaticToolCallingParam
     include BetaTool
     include BetaToolSearchOutputTool
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -218,7 +222,7 @@ module OctridevOpenai
   module BetaRankerVersionType
     AUTO = 'auto'
     DEFAULT_2024_11_15 = 'default-2024-11-15'
-    VALUES = ['auto', 'default-2024-11-15'].freeze
+    VALUES = %w[auto default-2024-11-15].freeze
     def self.from_value(value)
       value
     end
@@ -276,6 +280,7 @@ module OctridevOpenai
     include BetaOutputContent
     include BetaAgentMessageContentItem
     include BetaMessageContentItem
+
     FIELDS = {
       type: 'type',
       refusal: 'refusal'
@@ -324,6 +329,7 @@ module OctridevOpenai
   # A screenshot action.
   class BetaScreenshotParam
     include BetaComputerAction
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -370,6 +376,7 @@ module OctridevOpenai
   # A scroll action.
   class BetaScrollParam
     include BetaComputerAction
+
     FIELDS = {
       type: 'type',
       x_coordinate: 'x',
@@ -436,8 +443,7 @@ module OctridevOpenai
       stderr: 'stderr'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The stdout delta that was emitted.
@@ -465,6 +471,7 @@ module OctridevOpenai
 
   class BetaSkillReferenceParam
     include BetaContainerAutoParamSkillsItem
+
     FIELDS = {
       type: 'type',
       skill_id: 'skill_id',
@@ -523,6 +530,7 @@ module OctridevOpenai
   class BetaSummaryTextContent
     include BetaAgentMessageContentItem
     include BetaMessageContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -572,6 +580,7 @@ module OctridevOpenai
   module BetaToolsArray
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::BetaTool.from_hash(item) }
     end
   end
@@ -584,8 +593,7 @@ module OctridevOpenai
       bytes: 'bytes'
     }.freeze
     REQUIRED_FIELDS = %i[token logprob bytes].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :token, :logprob, :bytes
@@ -611,7 +619,7 @@ module OctridevOpenai
   module BetaTruncationEnum
     AUTO = 'auto'
     DISABLED = 'disabled'
-    VALUES = ['auto', 'disabled'].freeze
+    VALUES = %w[auto disabled].freeze
     def self.from_value(value)
       value
     end
@@ -620,6 +628,7 @@ module OctridevOpenai
   # An action to type in text.
   class BetaTypeParam
     include BetaComputerAction
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -669,6 +678,7 @@ module OctridevOpenai
   module BetaVectorStoreFileAttributes
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.transform_values { |item| item }
     end
   end
@@ -676,6 +686,7 @@ module OctridevOpenai
   module BetaVerbosity
     def self.from_hash(hash)
       return BetaVerbosityPreset.from_value(hash) if hash.is_a?(::String)
+
       hash
     end
   end

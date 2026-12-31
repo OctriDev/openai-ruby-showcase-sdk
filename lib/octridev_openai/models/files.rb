@@ -7,6 +7,7 @@
 module OctridevOpenai
   class ContainerFileListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -79,8 +80,7 @@ module OctridevOpenai
       source: 'source'
     }.freeze
     REQUIRED_FIELDS = %i[id object container_id created_at bytes path source].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Unique identifier for the file.
@@ -122,8 +122,7 @@ module OctridevOpenai
       file: 'file'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Name of the file to create.
@@ -204,7 +203,7 @@ module OctridevOpenai
     VISION = 'vision'
     USER_DATA = 'user_data'
     EVALS = 'evals'
-    VALUES = ['assistants', 'batch', 'fine-tune', 'vision', 'user_data', 'evals'].freeze
+    VALUES = %w[assistants batch fine-tune vision user_data evals].freeze
     def self.from_value(value)
       value
     end
@@ -255,7 +254,7 @@ module OctridevOpenai
   module ListContainerFilesOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -264,7 +263,7 @@ module OctridevOpenai
   module ListFilesOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -272,6 +271,7 @@ module OctridevOpenai
 
   class ListFilesResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

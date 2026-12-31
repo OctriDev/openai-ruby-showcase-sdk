@@ -163,6 +163,7 @@ module OctridevOpenai
   # An object representing a list of output items for an evaluation run.
   class EvalRunOutputItemList
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -238,8 +239,7 @@ module OctridevOpenai
       sample: 'sample'
     }.freeze
     REQUIRED_FIELDS = %i[name score passed].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[sample].freeze
 
     # @return [String] The name of the grader.
@@ -276,6 +276,7 @@ module OctridevOpenai
   # Deprecated in favor of LogsDataSourceConfig.
   class EvalStoredCompletionsDataSourceConfig
     include EvalDataSourceConfig
+
     FIELDS = {
       type: 'type',
       metadata: 'metadata',
@@ -340,6 +341,7 @@ module OctridevOpenai
   # A StoredCompletionsRunDataSource configuration describing a set of filters
   class EvalStoredCompletionsSource
     include CreateEvalCompletionsRunDataSourceSource
+
     FIELDS = {
       type: 'type',
       metadata: 'metadata',
@@ -414,6 +416,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

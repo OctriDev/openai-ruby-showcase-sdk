@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when a web search call is completed.
   class BetaResponseWebSearchCallCompletedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -76,6 +77,7 @@ module OctridevOpenai
   # Emitted when a web search call is initiated.
   class BetaResponseWebSearchCallInProgressEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -144,6 +146,7 @@ module OctridevOpenai
   # Emitted when a web search call is executing.
   class BetaResponseWebSearchCallSearchingEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

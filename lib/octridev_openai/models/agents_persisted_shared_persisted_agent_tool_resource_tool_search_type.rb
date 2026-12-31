@@ -22,6 +22,7 @@ module OctridevOpenai
   # Web search.
   class PersistedAgentToolResourceWebSearch
     include PersistedAgentToolResource
+
     FIELDS = {
       type: 'type',
       mode: 'mode',
@@ -101,6 +102,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -117,6 +119,7 @@ module OctridevOpenai
   # Connects to an MCP server over HTTP.
   class PersistedMcpTransportConfigParamHttp
     include PersistedMcpTransportConfigParam
+
     FIELDS = {
       type: 'type',
       server_url: 'server_url',
@@ -174,6 +177,7 @@ module OctridevOpenai
   # Starts an MCP server as a local process.
   class PersistedMcpTransportConfigParamStdio
     include PersistedMcpTransportConfigParam
+
     FIELDS = {
       type: 'type',
       command: 'command',
@@ -243,6 +247,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -259,6 +264,7 @@ module OctridevOpenai
   # Connects to an MCP server over HTTP.
   class PersistedMcpTransportResourceHttp
     include PersistedMcpTransportResource
+
     FIELDS = {
       type: 'type',
       server_url: 'server_url',
@@ -315,6 +321,7 @@ module OctridevOpenai
   # Starts an MCP server as a local process.
   class PersistedMcpTransportResourceStdio
     include PersistedMcpTransportResource
+
     FIELDS = {
       type: 'type',
       command: 'command',

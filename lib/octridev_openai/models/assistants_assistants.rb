@@ -15,6 +15,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return AssistantsApiResponseFormatOptionAuto.from_value(hash) if hash.is_a?(::String)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -39,7 +40,8 @@ module OctridevOpenai
   module AssistantsApiToolChoiceOption
     def self.from_hash(hash)
       return AssistantsApiToolChoiceOptionPreset.from_value(hash) if hash.is_a?(::String)
-      return AssistantsNamedToolChoice.from_hash(hash)
+
+      AssistantsNamedToolChoice.from_hash(hash)
     end
   end
 
@@ -47,7 +49,7 @@ module OctridevOpenai
     NONE = 'none'
     AUTO = 'auto'
     REQUIRED = 'required'
-    VALUES = ['none', 'auto', 'required'].freeze
+    VALUES = %w[none auto required].freeze
     def self.from_value(value)
       value
     end
@@ -58,8 +60,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = %i[name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the function to call.
@@ -87,6 +88,7 @@ module OctridevOpenai
   # specific tool.
   class AssistantsNamedToolChoice
     include AssistantsApiToolChoiceOption
+
     FIELDS = {
       type: 'type',
       function: 'function'
@@ -129,7 +131,7 @@ module OctridevOpenai
     FUNCTION = 'function'
     CODE_INTERPRETER = 'code_interpreter'
     FILE_SEARCH = 'file_search'
-    VALUES = ['function', 'code_interpreter', 'file_search'].freeze
+    VALUES = %w[function code_interpreter file_search].freeze
     def self.from_value(value)
       value
     end

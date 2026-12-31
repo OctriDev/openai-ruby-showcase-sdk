@@ -78,6 +78,7 @@ module OctridevOpenai
 
   class ProjectRateLimitListResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -139,8 +140,7 @@ module OctridevOpenai
       batch1_day_max_input_tokens: 'batch_1_day_max_input_tokens'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The maximum requests per minute.
@@ -241,7 +241,7 @@ module OctridevOpenai
     OWNER = 'owner'
     MEMBER = 'member'
     NONE = 'none'
-    VALUES = ['owner', 'member', 'none'].freeze
+    VALUES = %w[owner member none].freeze
     def self.from_value(value)
       value
     end
@@ -305,8 +305,7 @@ module OctridevOpenai
       expires_in_seconds: 'expires_in_seconds'
     }.freeze
     REQUIRED_FIELDS = %i[name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[create_service_account_only expires_in_seconds].freeze
 
     attr_reader :create_service_account_only
@@ -396,7 +395,7 @@ module OctridevOpenai
   module ProjectServiceAccountCreateResponseRole
     MEMBER = 'member'
     NONE = 'none'
-    VALUES = ['member', 'none'].freeze
+    VALUES = %w[member none].freeze
     def self.from_value(value)
       value
     end
@@ -446,6 +445,7 @@ module OctridevOpenai
 
   class ProjectServiceAccountListResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -504,8 +504,7 @@ module OctridevOpenai
       geography: 'geography'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[name external_key_id geography].freeze
 
     # @return [String] The updated name of the project, this name appears in
@@ -603,8 +602,7 @@ module OctridevOpenai
       role: 'role'
     }.freeze
     REQUIRED_FIELDS = %i[role].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[user_id email].freeze
 
     # @return [String] The ID of the user.

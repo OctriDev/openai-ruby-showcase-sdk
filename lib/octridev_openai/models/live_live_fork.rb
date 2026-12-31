@@ -63,6 +63,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -83,8 +84,7 @@ module OctridevOpenai
       session_id: 'session_id'
     }.freeze
     REQUIRED_FIELDS = %i[session_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the stored Live session to fork.
@@ -214,6 +214,7 @@ module OctridevOpenai
   # Send an empty `session` object to use the stored configuration.
   class LiveForkSessionStartEvent
     include LiveForkClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',

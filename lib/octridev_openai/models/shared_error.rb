@@ -14,8 +14,7 @@ module OctridevOpenai
       param: 'param'
     }.freeze
     REQUIRED_FIELDS = %i[type code message param].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[param].freeze
 
     # @return [String] The error type.

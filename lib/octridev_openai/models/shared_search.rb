@@ -8,7 +8,7 @@ module OctridevOpenai
   module SearchContentType
     TEXT = 'text'
     IMAGE = 'image'
-    VALUES = ['text', 'image'].freeze
+    VALUES = %w[text image].freeze
     def self.from_value(value)
       value
     end
@@ -18,7 +18,7 @@ module OctridevOpenai
     LOW = 'low'
     MEDIUM = 'medium'
     HIGH = 'high'
-    VALUES = ['low', 'medium', 'high'].freeze
+    VALUES = %w[low medium high].freeze
     def self.from_value(value)
       value
     end

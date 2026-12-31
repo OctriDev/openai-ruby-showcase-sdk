@@ -101,7 +101,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     FAILED = 'failed'
     CANCELLED = 'cancelled'
-    VALUES = ['queued', 'in_progress', 'waiting', 'completed', 'failed', 'cancelled'].freeze
+    VALUES = %w[queued in_progress waiting completed failed cancelled].freeze
     def self.from_value(value)
       value
     end

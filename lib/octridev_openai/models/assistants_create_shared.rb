@@ -46,8 +46,7 @@ module OctridevOpenai
       chunk_overlap_tokens: 'chunk_overlap_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[max_chunk_size_tokens chunk_overlap_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The maximum number of tokens in each chunk. The default
@@ -119,13 +118,14 @@ module OctridevOpenai
   module CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
     DISCRIMINATOR_MAPPING = {
       'auto' => -> { CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy },
-      'static' => -> {
+      'static' => lambda {
         CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy
       }
     }.freeze
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

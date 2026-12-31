@@ -12,8 +12,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = %i[video name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Video file used to create a character.
@@ -322,8 +321,7 @@ module OctridevOpenai
       prompt: 'prompt'
     }.freeze
     REQUIRED_FIELDS = %i[prompt].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Updated text prompt that directs the remix generation.
@@ -448,8 +446,7 @@ module OctridevOpenai
       file_id: 'file_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :file_id
@@ -481,8 +478,7 @@ module OctridevOpenai
       created_at: 'created_at'
     }.freeze
     REQUIRED_FIELDS = %i[id name created_at].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[id name].freeze
 
     attr_reader :id, :name
@@ -512,7 +508,7 @@ module OctridevOpenai
     VIDEO = 'video'
     THUMBNAIL = 'thumbnail'
     SPRITESHEET = 'spritesheet'
-    VALUES = ['video', 'thumbnail', 'spritesheet'].freeze
+    VALUES = %w[video thumbnail spritesheet].freeze
     def self.from_value(value)
       value
     end
@@ -520,6 +516,7 @@ module OctridevOpenai
 
   class VideoListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -590,8 +587,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = %i[id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The identifier of the completed video.

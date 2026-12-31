@@ -14,6 +14,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -26,6 +27,7 @@ module OctridevOpenai
   module Input
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::LiveInitialItem.from_hash(item) }
     end
   end
@@ -55,8 +57,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = %i[id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Opaque session identifier. Preserve the returned value
@@ -96,6 +97,7 @@ module OctridevOpenai
   module Triggers
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::LiveDecisionTriggerInputParam.from_hash(item) }
     end
   end

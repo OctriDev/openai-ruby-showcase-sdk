@@ -16,8 +16,7 @@ module OctridevOpenai
       silence_duration_ms: 'silence_duration_ms'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Type of turn detection, only `server_vad` is currently
@@ -183,7 +182,7 @@ module OctridevOpenai
   module RealtimeSessionCreateResponseOutputModalitiesItem
     TEXT = 'text'
     AUDIO = 'audio'
-    VALUES = ['text', 'audio'].freeze
+    VALUES = %w[text audio].freeze
     def self.from_value(value)
       value
     end
@@ -391,6 +390,7 @@ module OctridevOpenai
     include RealtimeCreateClientSecretResponseSession
     include RealtimeServerEventSessionCreatedSession
     include RealtimeServerEventSessionUpdatedSession
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -561,7 +561,7 @@ module OctridevOpenai
   module RealtimeSessionCreateResponseGAOutputModalitiesItem
     TEXT = 'text'
     AUDIO = 'audio'
-    VALUES = ['text', 'audio'].freeze
+    VALUES = %w[text audio].freeze
     def self.from_value(value)
       value
     end
@@ -585,6 +585,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return ToolChoiceOptions.from_value(hash) if hash.is_a?(::String)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'function' => ToolChoiceFunction, 'mcp' => ToolChoiceMCP }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -602,6 +603,7 @@ module OctridevOpenai
   module RealtimeSessionCreateResponseGAToolsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'function' => RealtimeFunctionTool, 'mcp' => MCPTool }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -621,8 +623,7 @@ module OctridevOpenai
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the workflow to attach to this trace. This is
@@ -656,7 +657,8 @@ module OctridevOpenai
   module RealtimeSessionCreateResponseGATracing
     def self.from_hash(hash)
       return RealtimeSessionCreateResponseGATracingAuto.from_value(hash) if hash.is_a?(::String)
-      return RealtimeSessionCreateResponseGATracingTracingConfiguration.from_hash(hash)
+
+      RealtimeSessionCreateResponseGATracingTracingConfiguration.from_hash(hash)
     end
   end
 

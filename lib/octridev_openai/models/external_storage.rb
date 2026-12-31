@@ -7,6 +7,7 @@
 module OctridevOpenai
   class AwsExternalStorageProviderParams
     include CreateExternalStorageBodyProvider
+
     FIELDS = {
       type: 'type',
       bucket: 'bucket',
@@ -56,6 +57,7 @@ module OctridevOpenai
 
   class AzureExternalStorageProviderParams
     include CreateExternalStorageBodyProvider
+
     FIELDS = {
       type: 'type',
       tenant_id: 'tenant_id',
@@ -149,6 +151,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -206,6 +209,7 @@ module OctridevOpenai
 
   class ExternalStorageListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -260,7 +264,7 @@ module OctridevOpenai
   module ExternalStorageOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -268,6 +272,7 @@ module OctridevOpenai
 
   class GcpExternalStorageProviderParams
     include CreateExternalStorageBodyProvider
+
     FIELDS = {
       type: 'type',
       bucket: 'bucket',
@@ -286,7 +291,10 @@ module OctridevOpenai
     }.freeze
     NULLABLE_FIELDS = [].freeze
 
-    attr_reader :type, :bucket, :workload_identity_project_number, :workload_identity_pool_id,
+    attr_reader :type,
+                :bucket,
+                :workload_identity_project_number,
+                :workload_identity_pool_id,
                 :workload_identity_provider_id
 
     def initialize(**attributes)
@@ -323,6 +331,7 @@ module OctridevOpenai
 
   class OciExternalStorageProviderParams
     include CreateExternalStorageBodyProvider
+
     FIELDS = {
       type: 'type',
       tenancy_ocid: 'tenancy_ocid',

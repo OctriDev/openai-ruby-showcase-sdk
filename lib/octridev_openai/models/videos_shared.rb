@@ -94,7 +94,7 @@ module OctridevOpenai
     V_4 = '4'
     V_8 = '8'
     V_12 = '12'
-    VALUES = ['4', '8', '12'].freeze
+    VALUES = %w[4 8 12].freeze
     def self.from_value(value)
       value
     end
@@ -105,7 +105,7 @@ module OctridevOpenai
     V_1280_X720 = '1280x720'
     V_1024_X1792 = '1024x1792'
     V_1792_X1024 = '1792x1024'
-    VALUES = ['720x1280', '1280x720', '1024x1792', '1792x1024'].freeze
+    VALUES = %w[720x1280 1280x720 1024x1792 1792x1024].freeze
     def self.from_value(value)
       value
     end
@@ -116,7 +116,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     FAILED = 'failed'
-    VALUES = ['queued', 'in_progress', 'completed', 'failed'].freeze
+    VALUES = %w[queued in_progress completed failed].freeze
     def self.from_value(value)
       value
     end

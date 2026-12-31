@@ -12,8 +12,7 @@ module OctridevOpenai
       previous_response_id: 'previous_response_id'
     }.freeze
     REQUIRED_FIELDS = %i[id previous_response_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID assigned to the steering submission.
@@ -48,6 +47,7 @@ module OctridevOpenai
   # `response.completed`. Fill the pending event's…
   class ResponseSteerAcceptedEvent
     include ResponsesServerEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -124,6 +124,7 @@ module OctridevOpenai
   # `response.created` event is the commit…
   class ResponseSteerEvent
     include ResponsesClientEvent
+
     FIELDS = {
       type: 'type',
       previous_response_id: 'previous_response_id',
@@ -292,6 +293,7 @@ module OctridevOpenai
   # proof that the input was rejected.
   class ResponseSteerFailedEvent
     include ResponsesServerEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -372,7 +374,8 @@ module OctridevOpenai
   module ResponseSteerInput
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
-      return ResponseSteerInputItemList.from_hash(hash)
+
+      ResponseSteerInputItemList.from_hash(hash)
     end
   end
 
@@ -384,6 +387,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -400,6 +404,7 @@ module OctridevOpenai
   module ResponseSteerInputItemList
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::ResponseSteerInputItem.from_hash(item) }
     end
   end
@@ -411,8 +416,7 @@ module OctridevOpenai
       previous_response_id: 'previous_response_id'
     }.freeze
     REQUIRED_FIELDS = %i[id previous_response_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID assigned to the steering submission.
@@ -447,6 +451,7 @@ module OctridevOpenai
   # ordinary `response.create` input…
   class ResponseSteerPendingEvent
     include ResponsesServerEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',

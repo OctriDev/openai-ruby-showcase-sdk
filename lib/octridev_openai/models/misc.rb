@@ -105,8 +105,7 @@ module OctridevOpenai
       y_coordinate: 'y'
     }.freeze
     REQUIRED_FIELDS = %i[x_coordinate y_coordinate].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The x-coordinate.
@@ -314,8 +313,7 @@ module OctridevOpenai
       bytes: 'bytes'
     }.freeze
     REQUIRED_FIELDS = %i[token logprob bytes].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The token that was used to generate the log probability.
@@ -347,7 +345,8 @@ module OctridevOpenai
   module ModelIds
     def self.from_hash(hash)
       return ModelIdsShared.from_value(hash) if hash.is_a?(::String)
-      return ModelIdsResponses.from_hash(hash)
+
+      ModelIdsResponses.from_hash(hash)
     end
   end
 
@@ -403,7 +402,8 @@ module OctridevOpenai
   module TranscriptionChunkingStrategy
     def self.from_hash(hash)
       return TranscriptionChunkingStrategyAuto.from_value(hash) if hash.is_a?(::String)
-      return VadConfig.from_hash(hash)
+
+      VadConfig.from_hash(hash)
     end
   end
 

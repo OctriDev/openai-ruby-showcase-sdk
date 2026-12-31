@@ -12,6 +12,7 @@ module OctridevOpenai
   # previous interactions.
   class EvalItem
     include CreateEvalItem
+
     FIELDS = {
       role: 'role',
       content: 'content',
@@ -64,7 +65,7 @@ module OctridevOpenai
     ASSISTANT = 'assistant'
     SYSTEM = 'system'
     DEVELOPER = 'developer'
-    VALUES = ['user', 'assistant', 'system', 'developer'].freeze
+    VALUES = %w[user assistant system developer].freeze
     def self.from_value(value)
       value
     end
@@ -81,13 +82,15 @@ module OctridevOpenai
   module EvalItemContent
     def self.from_hash(hash)
       return EvalItemContentArray.from_hash(hash) if hash.is_a?(::Array)
-      return EvalItemContentItem.from_hash(hash)
+
+      EvalItemContentItem.from_hash(hash)
     end
   end
 
   module EvalItemContentArray
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::EvalItemContentItem.from_hash(item) }
     end
   end
@@ -103,6 +106,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return EvalItemContentText.from_value(hash) if hash.is_a?(::String)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -119,6 +123,7 @@ module OctridevOpenai
   # A text output from the model.
   class EvalItemContentOutputText
     include EvalItemContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -178,6 +183,7 @@ module OctridevOpenai
   # An image input block used within EvalItem content arrays.
   class EvalItemInputImage
     include EvalItemContentItem
+
     FIELDS = {
       type: 'type',
       image_url: 'image_url',

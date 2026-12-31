@@ -135,6 +135,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['event']]&.call
       return type.from_hash(hash) if type
 
@@ -293,8 +294,7 @@ module OctridevOpenai
       arguments: 'arguments'
     }.freeze
     REQUIRED_FIELDS = %i[name arguments].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the function.

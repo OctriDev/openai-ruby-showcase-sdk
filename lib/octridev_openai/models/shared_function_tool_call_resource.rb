@@ -8,6 +8,7 @@ module OctridevOpenai
   class FunctionToolCallResource
     include ConversationItem
     include ItemResource
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -77,6 +78,7 @@ module OctridevOpenai
 
   class FunctionToolParam
     include NamespaceToolParamToolsItem
+
     FIELDS = {
       name: 'name',
       description: 'description',

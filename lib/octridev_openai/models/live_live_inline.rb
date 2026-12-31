@@ -7,6 +7,7 @@
 module OctridevOpenai
   class LiveInlineSkillParam
     include LiveHostedShellContainerAutoParamSkillsItem
+
     FIELDS = {
       type: 'type',
       name: 'name',

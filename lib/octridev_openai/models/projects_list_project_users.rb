@@ -7,6 +7,7 @@
 module OctridevOpenai
   class ProjectUserListResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -52,8 +53,7 @@ module OctridevOpenai
       role: 'role'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[role].freeze
 
     # @return [String] `owner` or `member`
@@ -94,11 +94,11 @@ module OctridevOpenai
     GB_STORAGE = 'GB_STORAGE'
     AE_STORAGE = 'AE_STORAGE'
     AE_STORAGE_PROCESSING = 'AE_STORAGE_PROCESSING'
-    VALUES = [
-      'GLOBAL', 'US_STORAGE_PROCESSING', 'EU_STORAGE_PROCESSING', 'JP_STORAGE',
-      'JP_STORAGE_PROCESSING', 'KR_STORAGE', 'CA_STORAGE', 'SG_STORAGE', 'IN_STORAGE',
-      'IN_STORAGE_PROCESSING', 'AU_STORAGE', 'AU_STORAGE_PROCESSING', 'GB_STORAGE', 'AE_STORAGE',
-      'AE_STORAGE_PROCESSING'
+    VALUES = %w[
+      GLOBAL US_STORAGE_PROCESSING EU_STORAGE_PROCESSING JP_STORAGE
+      JP_STORAGE_PROCESSING KR_STORAGE CA_STORAGE SG_STORAGE IN_STORAGE
+      IN_STORAGE_PROCESSING AU_STORAGE AU_STORAGE_PROCESSING GB_STORAGE AE_STORAGE
+      AE_STORAGE_PROCESSING
     ].freeze
     def self.from_value(value)
       value
@@ -111,8 +111,7 @@ module OctridevOpenai
       scopes: 'scopes'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of seconds from this request until the API key
@@ -186,7 +185,7 @@ module OctridevOpenai
   module UpdateProjectServiceAccountBodyRole
     MEMBER = 'member'
     OWNER = 'owner'
-    VALUES = ['member', 'owner'].freeze
+    VALUES = %w[member owner].freeze
     def self.from_value(value)
       value
     end

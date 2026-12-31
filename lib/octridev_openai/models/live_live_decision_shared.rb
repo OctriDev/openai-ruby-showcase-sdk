@@ -11,8 +11,7 @@ module OctridevOpenai
       description: 'description'
     }.freeze
     REQUIRED_FIELDS = %i[value].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :value, :description
@@ -37,6 +36,7 @@ module OctridevOpenai
 
   class LiveDecisionChoiceQuestionParam
     include LiveDecisionQuestion
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -142,6 +142,7 @@ module OctridevOpenai
     include LiveClientEvent
     include LiveForkClientEvent
     include LiveSidebandClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type'
@@ -202,6 +203,7 @@ module OctridevOpenai
   class LiveDecisionEvent
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -270,6 +272,7 @@ module OctridevOpenai
   class LiveDecisionInputImageParam
     include LiveDecisionInputItemParamContentItem
     include LiveDecisionStoredInputItemParamContentItem
+
     FIELDS = {
       type: 'type',
       image_url: 'image_url',
@@ -389,6 +392,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -405,6 +409,7 @@ module OctridevOpenai
   class LiveDecisionInputTextParam
     include LiveDecisionInputItemParamContentItem
     include LiveDecisionStoredInputItemParamContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -459,6 +464,7 @@ module OctridevOpenai
   class LiveDecisionItemCreated
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',
@@ -521,6 +527,7 @@ module OctridevOpenai
     include LiveClientEvent
     include LiveForkClientEvent
     include LiveSidebandClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -575,6 +582,7 @@ module OctridevOpenai
   class LiveDecisionItemDeleted
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',
@@ -634,6 +642,7 @@ module OctridevOpenai
     include LiveClientEvent
     include LiveForkClientEvent
     include LiveSidebandClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',

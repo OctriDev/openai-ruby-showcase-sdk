@@ -11,8 +11,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The certificate ID.
@@ -498,9 +497,9 @@ module OctridevOpenai
     ROLE_DELETE = 'role_delete'
     WORKSPACE_PERMISSIONS = 'workspace_permissions'
     CONNECTOR_PUBLISH = 'connector_publish'
-    VALUES = [
-      'role_toggle', 'role_connector_update', 'role_delete', 'workspace_permissions',
-      'connector_publish'
+    VALUES = %w[
+      role_toggle role_connector_update role_delete workspace_permissions
+      connector_publish
     ].freeze
     def self.from_value(value)
       value
@@ -513,9 +512,9 @@ module OctridevOpenai
     ROLE_DELETE = 'role_delete'
     WORKSPACE_PERMISSIONS = 'workspace_permissions'
     CONNECTOR_PUBLISH = 'connector_publish'
-    VALUES = [
-      'role_toggle', 'role_connector_update', 'role_delete', 'workspace_permissions',
-      'connector_publish'
+    VALUES = %w[
+      role_toggle role_connector_update role_delete workspace_permissions
+      connector_publish
     ].freeze
     def self.from_value(value)
       value
@@ -574,7 +573,7 @@ module OctridevOpenai
   module AuditLogActorType
     SESSION = 'session'
     API_KEY = 'api_key'
-    VALUES = ['session', 'api_key'].freeze
+    VALUES = %w[session api_key].freeze
     def self.from_value(value)
       value
     end
@@ -634,7 +633,7 @@ module OctridevOpenai
   module AuditLogActorApiKeyType
     USER = 'user'
     SERVICE_ACCOUNT = 'service_account'
-    VALUES = ['user', 'service_account'].freeze
+    VALUES = %w[user service_account].freeze
     def self.from_value(value)
       value
     end
@@ -646,8 +645,7 @@ module OctridevOpenai
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The service account id.

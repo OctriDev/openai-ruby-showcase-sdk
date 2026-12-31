@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when there is a partial function-call arguments delta.
   class ResponseFunctionCallArgumentsDeltaEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',
@@ -72,6 +73,7 @@ module OctridevOpenai
   # Emitted when function-call arguments are finalized.
   class ResponseFunctionCallArgumentsDoneEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       item_id: 'item_id',

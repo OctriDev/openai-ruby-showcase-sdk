@@ -207,6 +207,7 @@ module OctridevOpenai
   module CreateEnvironmentParam
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'openai_hosted' => CreateEnvironmentParamOpenaiHosted }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -225,6 +226,7 @@ module OctridevOpenai
   # template.
   class CreateEnvironmentParamOpenaiHosted
     include CreateEnvironmentParam
+
     FIELDS = {
       type: 'type',
       packages: 'packages',
@@ -468,6 +470,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
       return hash.map { |item| InputMessageParam.from_hash(item) } if hash.is_a?(::Array)
+
       raise SdkValidationError.new(
         'CreateSessionInputParam',
         'variant',
@@ -480,6 +483,7 @@ module OctridevOpenai
   class CreateSubagentCallItemResource
     include SessionTurnItemResource
     include AgentOutputItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',

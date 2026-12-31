@@ -96,9 +96,9 @@ module OctridevOpenai
     FINE_TUNE_RESULTS = 'fine-tune-results'
     VISION = 'vision'
     USER_DATA = 'user_data'
-    VALUES = [
-      'assistants', 'assistants_output', 'batch', 'batch_output', 'fine-tune', 'fine-tune-results',
-      'vision', 'user_data'
+    VALUES = %w[
+      assistants assistants_output batch batch_output fine-tune fine-tune-results
+      vision user_data
     ].freeze
     def self.from_value(value)
       value
@@ -109,7 +109,7 @@ module OctridevOpenai
     UPLOADED = 'uploaded'
     PROCESSED = 'processed'
     ERROR = 'error'
-    VALUES = ['uploaded', 'processed', 'error'].freeze
+    VALUES = %w[uploaded processed error].freeze
     def self.from_value(value)
       value
     end
@@ -118,7 +118,7 @@ module OctridevOpenai
   module OrderEnum
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -133,6 +133,7 @@ module OctridevOpenai
   class ProgrammaticToolCallingParam
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -229,8 +230,7 @@ module OctridevOpenai
       role_id: 'role_id'
     }.freeze
     REQUIRED_FIELDS = %i[role_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Identifier of the role to assign.
@@ -257,7 +257,7 @@ module OctridevOpenai
   module RankerVersionType
     AUTO = 'auto'
     DEFAULT_2024_11_15 = 'default-2024-11-15'
-    VALUES = ['auto', 'default-2024-11-15'].freeze
+    VALUES = %w[auto default-2024-11-15].freeze
     def self.from_value(value)
       value
     end
@@ -314,6 +314,7 @@ module OctridevOpenai
     include OutputContent
     include OutputMessageContent
     include MessageContentItem
+
     FIELDS = {
       type: 'type',
       refusal: 'refusal'
@@ -362,6 +363,7 @@ module OctridevOpenai
   # A screenshot action.
   class ScreenshotParam
     include ComputerAction
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -408,6 +410,7 @@ module OctridevOpenai
   # A scroll action.
   class ScrollParam
     include ComputerAction
+
     FIELDS = {
       type: 'type',
       x_coordinate: 'x',
@@ -470,6 +473,7 @@ module OctridevOpenai
   class SkillReferenceParam
     include ContainerAutoParamSkillsItem
     include CreateContainerBodySkillsItem
+
     FIELDS = {
       type: 'type',
       skill_id: 'skill_id',
@@ -524,6 +528,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
       return hash if hash.is_a?(::Array)
+
       hash
     end
   end
@@ -531,6 +536,7 @@ module OctridevOpenai
   # A summary text from the model.
   class SummaryTextContent
     include MessageContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -585,8 +591,7 @@ module OctridevOpenai
       bytes: 'bytes'
     }.freeze
     REQUIRED_FIELDS = %i[token logprob bytes].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :token, :logprob, :bytes
@@ -612,6 +617,7 @@ module OctridevOpenai
   # An action to type in text.
   class TypeParam
     include ComputerAction
+
     FIELDS = {
       type: 'type',
       text: 'text'

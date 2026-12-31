@@ -9,6 +9,7 @@ module OctridevOpenai
   # is available.
   class ResponseImageGenCallCompletedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -71,6 +72,7 @@ module OctridevOpenai
   # (intermediate state).
   class ResponseImageGenCallGeneratingEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -133,6 +135,7 @@ module OctridevOpenai
   # Emitted when an image generation tool call is in progress.
   class ResponseImageGenCallInProgressEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -195,6 +198,7 @@ module OctridevOpenai
   # Emitted when a partial image is available during image generation streaming.
   class ResponseImageGenCallPartialImageEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',

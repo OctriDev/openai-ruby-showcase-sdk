@@ -8,6 +8,7 @@ module OctridevOpenai
   # The image output from the code interpreter.
   class CodeInterpreterOutputImage
     include CodeInterpreterToolCallOutputsItem
+
     FIELDS = {
       type: 'type',
       url: 'url'
@@ -61,6 +62,7 @@ module OctridevOpenai
   # The logs output from the code interpreter.
   class CodeInterpreterOutputLogs
     include CodeInterpreterToolCallOutputsItem
+
     FIELDS = {
       type: 'type',
       logs: 'logs'
@@ -115,6 +117,7 @@ module OctridevOpenai
   class CodeInterpreterTool
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       container: 'container',
@@ -180,6 +183,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -243,7 +247,7 @@ module OctridevOpenai
     INCOMPLETE = 'incomplete'
     INTERPRETING = 'interpreting'
     FAILED = 'failed'
-    VALUES = ['in_progress', 'completed', 'incomplete', 'interpreting', 'failed'].freeze
+    VALUES = %w[in_progress completed incomplete interpreting failed].freeze
     def self.from_value(value)
       value
     end
@@ -266,6 +270,7 @@ module OctridevOpenai
   module CodeInterpreterToolCallOutputsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'logs' => CodeInterpreterOutputLogs, 'image' => CodeInterpreterOutputImage }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -283,7 +288,8 @@ module OctridevOpenai
   module CodeInterpreterToolContainer
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
-      return AutoCodeInterpreterToolParam.from_hash(hash)
+
+      AutoCodeInterpreterToolParam.from_hash(hash)
     end
   end
 end

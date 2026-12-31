@@ -8,6 +8,7 @@ module OctridevOpenai
   # Indicates that a thread is active.
   class ActiveStatus
     include ThreadResourceStatus
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -53,6 +54,7 @@ module OctridevOpenai
   # Indicates that a thread has been closed.
   class ClosedStatus
     include ThreadResourceStatus
+
     FIELDS = {
       type: 'type',
       reason: 'reason'
@@ -149,6 +151,7 @@ module OctridevOpenai
   # Indicates that a thread is locked and cannot accept new input.
   class LockedStatus
     include ThreadResourceStatus
+
     FIELDS = {
       type: 'type',
       reason: 'reason'
@@ -196,6 +199,7 @@ module OctridevOpenai
   # A paginated list of ChatKit threads.
   class ThreadListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -320,6 +324,7 @@ module OctridevOpenai
   module ThreadResourceStatus
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'active' => ActiveStatus, 'locked' => LockedStatus, 'closed' => ClosedStatus }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

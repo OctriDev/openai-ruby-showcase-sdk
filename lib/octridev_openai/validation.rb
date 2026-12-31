@@ -15,10 +15,15 @@ module OctridevOpenai
 
     def self.validate_enum(field, value, allowed)
       return if value.nil?
+
       v = value.respond_to?(:value) ? value.value : value.to_s
       return if allowed.any? { |a| (a.respond_to?(:value) ? a.value : a.to_s) == v }
-      raise SdkValidationError.new(field, 'enum',
-        "Validation failed for '#{field}': must be one of #{allowed.join(', ')}")
+
+      raise SdkValidationError.new(
+        field,
+        'enum',
+        "Validation failed for '#{field}': must be one of #{allowed.join(', ')}"
+      )
     end
 
     # One row per bound: the keyword it is passed under, the predicate that
@@ -35,8 +40,13 @@ module OctridevOpenai
     ].freeze
 
     def self.validate_range(field, value, min: nil, max: nil, exclusive_min: nil, exclusive_max: nil, multiple_of: nil)
-      bounds = { min: min, max: max, exclusive_min: exclusive_min,
-                 exclusive_max: exclusive_max, multiple_of: multiple_of }
+      bounds = {
+        min: min,
+        max: max,
+        exclusive_min: exclusive_min,
+        exclusive_max: exclusive_max,
+        multiple_of: multiple_of
+      }
       # An Integer stays exact: 2**63 - 1 as a Float rounds up past an int64 maximum.
       number = value.is_a?(Integer) ? value : value.to_f
       RANGE_BOUNDS.each do |key, violated, message|
@@ -55,47 +65,75 @@ module OctridevOpenai
     def self.validate_length(field, value, min: nil, max: nil)
       n = value.length
       if min && n < min
-        raise SdkValidationError.new(field, 'length',
-          "Validation failed for '#{field}': length must be >= #{min}")
+        raise SdkValidationError.new(
+          field,
+          'length',
+          "Validation failed for '#{field}': length must be >= #{min}"
+        )
       end
-      if max && n > max
-        raise SdkValidationError.new(field, 'length',
-          "Validation failed for '#{field}': length must be <= #{max}")
-      end
+      return unless max && n > max
+
+      raise SdkValidationError.new(
+        field,
+        'length',
+        "Validation failed for '#{field}': length must be <= #{max}"
+      )
     end
 
     def self.validate_items(field, value, min: nil, max: nil)
       n = value.length
       if min && n < min
-        raise SdkValidationError.new(field, 'items',
-          "Validation failed for '#{field}': must have at least #{min} items")
+        raise SdkValidationError.new(
+          field,
+          'items',
+          "Validation failed for '#{field}': must have at least #{min} items"
+        )
       end
-      if max && n > max
-        raise SdkValidationError.new(field, 'items',
-          "Validation failed for '#{field}': must have at most #{max} items")
-      end
+      return unless max && n > max
+
+      raise SdkValidationError.new(
+        field,
+        'items',
+        "Validation failed for '#{field}': must have at most #{max} items"
+      )
     end
 
     def self.validate_pattern(field, value, pattern)
       return if value =~ Regexp.new(pattern)
-      raise SdkValidationError.new(field, 'pattern',
-        "Validation failed for '#{field}': must match pattern #{pattern}")
+
+      raise SdkValidationError.new(
+        field,
+        'pattern',
+        "Validation failed for '#{field}': must match pattern #{pattern}"
+      )
     end
 
     def self.validate_uri(field, value)
-      uri = ::URI.parse(value) rescue nil
+      uri = begin
+        ::URI.parse(value)
+      rescue StandardError
+        nil
+      end
       # An absolute URI needs a scheme but no host.
       return if uri&.scheme
-      raise SdkValidationError.new(field, 'format:uri',
-        "Validation failed for '#{field}': must be a valid URI")
+
+      raise SdkValidationError.new(
+        field,
+        'format:uri',
+        "Validation failed for '#{field}': must be a valid URI"
+      )
     end
 
     def self.validate_date(field, value)
       return if value.is_a?(::Time) || value.is_a?(::Date)
 
       return if value =~ /\A\d{4}-\d{2}-\d{2}\z/
-      raise SdkValidationError.new(field, 'format:date',
-        "Validation failed for '#{field}': must be a valid date (YYYY-MM-DD)")
+
+      raise SdkValidationError.new(
+        field,
+        'format:date',
+        "Validation failed for '#{field}': must be a valid date (YYYY-MM-DD)"
+      )
     end
   end
 end

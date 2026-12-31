@@ -122,6 +122,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -140,6 +141,7 @@ module OctridevOpenai
   class LiveSessionStarted
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -200,6 +202,7 @@ module OctridevOpenai
   # commands and wait for `session.started`.
   class LiveSessionStartEvent
     include LiveClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -259,6 +262,7 @@ module OctridevOpenai
   class LiveSessionUpdated
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -321,6 +325,7 @@ module OctridevOpenai
     include LiveClientEvent
     include LiveForkClientEvent
     include LiveSidebandClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -429,6 +434,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -449,8 +455,7 @@ module OctridevOpenai
       seconds: 'seconds'
     }.freeze
     REQUIRED_FIELDS = %i[seconds].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Float] The cumulative Live audio duration in seconds. Do not sum
@@ -481,6 +486,7 @@ module OctridevOpenai
   class LiveSessionUsageUpdated
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',

@@ -14,6 +14,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -30,6 +31,7 @@ module OctridevOpenai
   # Choose from the supplied options based on the input.
   class QuestionParamChoice
     include QuestionParam
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -85,6 +87,7 @@ module OctridevOpenai
   # Estimate how likely it is that a statement about the input is true.
   class QuestionParamPredicate
     include QuestionParam
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -134,6 +137,7 @@ module OctridevOpenai
   # Rate the input against the supplied ordered levels.
   class QuestionParamScore
     include QuestionParam
+
     FIELDS = {
       type: 'type',
       name: 'name',

@@ -111,7 +111,7 @@ module OctridevOpenai
     RUN_CANCELLED = 'run_cancelled'
     RUN_EXPIRED = 'run_expired'
     RUN_FAILED = 'run_failed'
-    VALUES = ['content_filter', 'max_tokens', 'run_cancelled', 'run_expired', 'run_failed'].freeze
+    VALUES = %w[content_filter max_tokens run_cancelled run_expired run_failed].freeze
     def self.from_value(value)
       value
     end
@@ -128,7 +128,7 @@ module OctridevOpenai
   module MessageObjectRole
     USER = 'user'
     ASSISTANT = 'assistant'
-    VALUES = ['user', 'assistant'].freeze
+    VALUES = %w[user assistant].freeze
     def self.from_value(value)
       value
     end
@@ -138,7 +138,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     INCOMPLETE = 'incomplete'
     COMPLETED = 'completed'
-    VALUES = ['in_progress', 'incomplete', 'completed'].freeze
+    VALUES = %w[in_progress incomplete completed].freeze
     def self.from_value(value)
       value
     end
@@ -152,6 +152,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -175,6 +176,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -191,6 +193,7 @@ module OctridevOpenai
   # The text content that is part of a message.
   class MessageRequestContentTextObject
     include CreateMessageRequestContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -442,6 +445,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['event']]&.call
       return type.from_hash(hash) if type
 

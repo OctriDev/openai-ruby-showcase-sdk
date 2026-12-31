@@ -13,6 +13,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -29,6 +30,7 @@ module OctridevOpenai
   # A page of Agents API resources, with IDs for retrieving additional pages.
   class AgentEnvironmentListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -97,6 +99,7 @@ module OctridevOpenai
   # A page of Agents API resources, with IDs for retrieving additional pages.
   class AgentListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -164,6 +167,7 @@ module OctridevOpenai
   # A message exchanged between agent threads.
   class AgentMessageItemResource
     include SessionTurnItemResource
+
     FIELDS = {
       id: 'id',
       turn_id: 'turn_id',
@@ -250,6 +254,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -379,6 +384,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -395,6 +401,7 @@ module OctridevOpenai
   # Browser use in an OpenAI-hosted session.
   class AgentToolConfigParamComputerUse
     include AgentToolConfigParam
+
     FIELDS = {
       type: 'type',
       include_screenshots: 'include_screenshots'
@@ -449,6 +456,7 @@ module OctridevOpenai
   # A function defined by the application.
   class AgentToolConfigParamFunction
     include AgentToolConfigParam
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -512,6 +520,7 @@ module OctridevOpenai
   # Tools provided by a remote MCP server.
   class AgentToolConfigParamMcp
     include AgentToolConfigParam
+
     FIELDS = {
       type: 'type',
       server_label: 'server_label',
@@ -596,6 +605,7 @@ module OctridevOpenai
   # Enables calling tools from model-generated code.
   class AgentToolConfigParamProgrammaticToolCalling
     include AgentToolConfigParam
+
     FIELDS = {
       type: 'type',
       enabled: 'enabled'
@@ -650,6 +660,7 @@ module OctridevOpenai
   # Discovers deferred function tools and loads them into the model context.
   class AgentToolConfigParamToolSearch
     include AgentToolConfigParam
+
     FIELDS = {
       type: 'type'
     }.freeze

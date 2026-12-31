@@ -64,7 +64,7 @@ module OctridevOpenai
   module CreateEmbeddingRequestEncodingFormat
     FLOAT = 'float'
     BASE64 = 'base64'
-    VALUES = ['float', 'base64'].freeze
+    VALUES = %w[float base64].freeze
     def self.from_value(value)
       value
     end
@@ -77,8 +77,7 @@ module OctridevOpenai
       total_tokens: 'total_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[prompt_tokens total_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of tokens used by the prompt.

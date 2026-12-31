@@ -8,6 +8,7 @@ module OctridevOpenai
   class LocalEnvironmentParam
     include FunctionShellToolParamEnvironment
     include FunctionShellCallItemParamEnvironment
+
     FIELDS = {
       type: 'type',
       skills: 'skills'
@@ -59,6 +60,7 @@ module OctridevOpenai
   # Represents the use of a local environment to perform shell actions.
   class LocalEnvironmentResource
     include FunctionShellCallEnvironment
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -166,6 +168,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -222,7 +225,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -242,7 +245,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -255,6 +258,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -320,6 +324,7 @@ module OctridevOpenai
   class LocalShellToolParam
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -370,8 +375,7 @@ module OctridevOpenai
       path: 'path'
     }.freeze
     REQUIRED_FIELDS = %i[name description path].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the skill.

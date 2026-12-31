@@ -10,6 +10,7 @@ module OctridevOpenai
   # `Stream` parameter set to `true`.
   class TranscriptTextDoneEvent
     include CreateTranscriptionResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       text: 'text',
@@ -88,6 +89,7 @@ module OctridevOpenai
   # `stream` set to `true` and `response_format` set to `diarized_json`.
   class TranscriptTextSegmentEvent
     include CreateTranscriptionResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -156,6 +158,7 @@ module OctridevOpenai
     include CreateTranscriptionResponseJsonUsage
     include RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage
     include RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage
+
     FIELDS = {
       type: 'type',
       seconds: 'seconds'
@@ -213,8 +216,7 @@ module OctridevOpenai
       audio_tokens: 'audio_tokens'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of text tokens billed for this request.
@@ -246,6 +248,7 @@ module OctridevOpenai
     include CreateTranscriptionResponseJsonUsage
     include RealtimeBetaServerEventConversationItemInputAudioTranscriptionCompletedUsage
     include RealtimeServerEventConversationItemInputAudioTranscriptionCompletedUsage
+
     FIELDS = {
       type: 'type',
       input_tokens: 'input_tokens',
@@ -314,8 +317,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = %i[name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The updated label for this consent recording.
@@ -342,6 +344,7 @@ module OctridevOpenai
   class VadConfig
     include TranscriptionChunkingStrategy
     include CreateTranscriptionRequestChunkingStrategy
+
     FIELDS = {
       type: 'type',
       prefix_padding_ms: 'prefix_padding_ms',
@@ -443,6 +446,7 @@ module OctridevOpenai
 
   class VoiceConsentListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

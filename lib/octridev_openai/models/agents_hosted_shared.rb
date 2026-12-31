@@ -13,6 +13,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -29,6 +30,7 @@ module OctridevOpenai
   # A file previously uploaded through the OpenAI Files API.
   class HostedEnvironmentFileParamFileId
     include HostedEnvironmentFileParam
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -85,6 +87,7 @@ module OctridevOpenai
   # A file supplied directly as standard-base64 data.
   class HostedEnvironmentFileParamInline
     include HostedEnvironmentFileParam
+
     FIELDS = {
       type: 'type',
       data: 'data',
@@ -146,6 +149,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -162,6 +166,7 @@ module OctridevOpenai
   # A file copied from the OpenAI Files API.
   class HostedEnvironmentFileResourceFileId
     include HostedEnvironmentFileResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -225,6 +230,7 @@ module OctridevOpenai
   # A file supplied inline when the session was created.
   class HostedEnvironmentFileResourceInline
     include HostedEnvironmentFileResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -285,6 +291,7 @@ module OctridevOpenai
   module HostedPluginParam
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'inline' => HostedPluginParamInline }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -302,6 +309,7 @@ module OctridevOpenai
   # Supplies a plugin ZIP directly in the session request.
   class HostedPluginParamInline
     include HostedPluginParam
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -365,6 +373,7 @@ module OctridevOpenai
   module HostedPluginResource
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'inline' => HostedPluginResourceInline }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -382,6 +391,7 @@ module OctridevOpenai
   # A plugin installed from an inline ZIP archive.
   class HostedPluginResourceInline
     include HostedPluginResource
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -443,6 +453,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -459,6 +470,7 @@ module OctridevOpenai
   # Supplies a skill ZIP directly in the session request.
   class HostedSkillParamInline
     include HostedSkillParam
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -517,6 +529,7 @@ module OctridevOpenai
   # References a skill uploaded through the Skills API.
   class HostedSkillParamSkillReference
     include HostedSkillParam
+
     FIELDS = {
       type: 'type',
       skill_id: 'skill_id',
@@ -580,6 +593,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -596,6 +610,7 @@ module OctridevOpenai
   # A skill installed from an inline ZIP archive.
   class HostedSkillResourceInline
     include HostedSkillResource
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -652,6 +667,7 @@ module OctridevOpenai
   # A skill installed from the Skills API.
   class HostedSkillResourceSkillReference
     include HostedSkillResource
+
     FIELDS = {
       type: 'type',
       skill_id: 'skill_id',
@@ -719,6 +735,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

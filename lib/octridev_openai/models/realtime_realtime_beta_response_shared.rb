@@ -14,8 +14,7 @@ module OctridevOpenai
       message: 'message'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The type of error.
@@ -105,8 +104,7 @@ module OctridevOpenai
       audio_tokens: 'audio_tokens'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of cached text tokens used as input for the
@@ -192,8 +190,7 @@ module OctridevOpenai
       audio_tokens: 'audio_tokens'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of text tokens used in the Response.
@@ -407,7 +404,7 @@ module OctridevOpenai
   module RealtimeBetaResponseModalitiesItem
     TEXT = 'text'
     AUDIO = 'audio'
-    VALUES = ['text', 'audio'].freeze
+    VALUES = %w[text audio].freeze
     def self.from_value(value)
       value
     end
@@ -425,7 +422,7 @@ module OctridevOpenai
     PCM16 = 'pcm16'
     G711_ULAW = 'g711_ulaw'
     G711_ALAW = 'g711_alaw'
-    VALUES = ['pcm16', 'g711_ulaw', 'g711_alaw'].freeze
+    VALUES = %w[pcm16 g711_ulaw g711_alaw].freeze
     def self.from_value(value)
       value
     end
@@ -437,7 +434,7 @@ module OctridevOpenai
     FAILED = 'failed'
     INCOMPLETE = 'incomplete'
     IN_PROGRESS = 'in_progress'
-    VALUES = ['completed', 'cancelled', 'failed', 'incomplete', 'in_progress'].freeze
+    VALUES = %w[completed cancelled failed incomplete in_progress].freeze
     def self.from_value(value)
       value
     end
@@ -448,7 +445,7 @@ module OctridevOpenai
     CLIENT_CANCELLED = 'client_cancelled'
     MAX_OUTPUT_TOKENS = 'max_output_tokens'
     CONTENT_FILTER = 'content_filter'
-    VALUES = ['turn_detected', 'client_cancelled', 'max_output_tokens', 'content_filter'].freeze
+    VALUES = %w[turn_detected client_cancelled max_output_tokens content_filter].freeze
     def self.from_value(value)
       value
     end
@@ -459,7 +456,7 @@ module OctridevOpenai
     CANCELLED = 'cancelled'
     FAILED = 'failed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['completed', 'cancelled', 'failed', 'incomplete'].freeze
+    VALUES = %w[completed cancelled failed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -513,7 +510,7 @@ module OctridevOpenai
   module RealtimeBetaResponseCreateParamsConversationPreset
     AUTO = 'auto'
     NONE = 'none'
-    VALUES = ['auto', 'none'].freeze
+    VALUES = %w[auto none].freeze
     def self.from_value(value)
       value
     end
@@ -656,7 +653,7 @@ module OctridevOpenai
   module RealtimeBetaResponseCreateParamsModalitiesItem
     TEXT = 'text'
     AUDIO = 'audio'
-    VALUES = ['text', 'audio'].freeze
+    VALUES = %w[text audio].freeze
     def self.from_value(value)
       value
     end
@@ -666,7 +663,7 @@ module OctridevOpenai
     PCM16 = 'pcm16'
     G711_ULAW = 'g711_ulaw'
     G711_ALAW = 'g711_alaw'
-    VALUES = ['pcm16', 'g711_ulaw', 'g711_alaw'].freeze
+    VALUES = %w[pcm16 g711_ulaw g711_alaw].freeze
     def self.from_value(value)
       value
     end

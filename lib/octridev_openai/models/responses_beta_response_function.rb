@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when there is a partial function-call arguments delta.
   class BetaResponseFunctionCallArgumentsDeltaEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -78,6 +79,7 @@ module OctridevOpenai
   # Emitted when function-call arguments are finalized.
   class BetaResponseFunctionCallArgumentsDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

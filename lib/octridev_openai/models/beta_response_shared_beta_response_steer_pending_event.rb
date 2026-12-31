@@ -14,6 +14,7 @@ module OctridevOpenai
   # ordinary `response.create` input…
   class BetaResponseSteerPendingEvent
     include BetaResponsesServerEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -350,6 +351,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -472,6 +474,7 @@ module OctridevOpenai
   # Emitted when an error occurs while processing a Responses WebSocket request.
   class BetaResponseWsError
     include BetaResponsesServerEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

@@ -9,6 +9,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
       return hash.map { |item| DecisionInputItem.from_hash(item) } if hash.is_a?(::Array)
+
       raise SdkValidationError.new(
         'DecisionInput',
         'variant',
@@ -20,13 +21,15 @@ module OctridevOpenai
   module DecisionInputContent
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
-      return DecisionInputContentParts.from_hash(hash)
+
+      DecisionInputContentParts.from_hash(hash)
     end
   end
 
   module DecisionInputContentParts
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::DecisionInputContentPartsItem.from_hash(item) }
     end
   end
@@ -41,6 +44,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -56,6 +60,7 @@ module OctridevOpenai
 
   class DecisionInputCustomToolCall
     include DecisionInputItem
+
     FIELDS = {
       id: 'id',
       call_id: 'call_id',
@@ -113,6 +118,7 @@ module OctridevOpenai
 
   class DecisionInputCustomToolCallOutput
     include DecisionInputItem
+
     FIELDS = {
       id: 'id',
       call_id: 'call_id',
@@ -174,6 +180,7 @@ module OctridevOpenai
 
   class DecisionInputFunctionCall
     include DecisionInputItem
+
     FIELDS = {
       id: 'id',
       call_id: 'call_id',
@@ -231,6 +238,7 @@ module OctridevOpenai
 
   class DecisionInputFunctionCallOutput
     include DecisionInputItem
+
     FIELDS = {
       id: 'id',
       call_id: 'call_id',
@@ -332,6 +340,7 @@ module OctridevOpenai
   class DecisionInputImage
     include DecisionInputContentPartsItem
     include DecisionInputToolOutputContentPartsItem
+
     FIELDS = {
       image_url: 'image_url',
       detail: 'detail',
@@ -412,6 +421,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -430,6 +440,7 @@ module OctridevOpenai
   # text or refusals. System messages are rendered as developer messages.
   class DecisionInputMessage
     include DecisionInputItem
+
     FIELDS = {
       role: 'role',
       content: 'content',
@@ -484,7 +495,7 @@ module OctridevOpenai
     DEVELOPER = 'developer'
     SYSTEM = 'system'
     ASSISTANT = 'assistant'
-    VALUES = ['user', 'developer', 'system', 'assistant'].freeze
+    VALUES = %w[user developer system assistant].freeze
     def self.from_value(value)
       value
     end
@@ -502,6 +513,7 @@ module OctridevOpenai
 
   class DecisionInputOutputText
     include DecisionInputContentPartsItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -550,6 +562,7 @@ module OctridevOpenai
 
   class DecisionInputRefusal
     include DecisionInputContentPartsItem
+
     FIELDS = {
       type: 'type',
       refusal: 'refusal'
@@ -632,6 +645,7 @@ module OctridevOpenai
   class DecisionInputText
     include DecisionInputContentPartsItem
     include DecisionInputToolOutputContentPartsItem
+
     FIELDS = {
       type: 'type',
       text: 'text',
@@ -694,13 +708,15 @@ module OctridevOpenai
   module DecisionInputToolOutputContent
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
-      return DecisionInputToolOutputContentParts.from_hash(hash)
+
+      DecisionInputToolOutputContentParts.from_hash(hash)
     end
   end
 
   module DecisionInputToolOutputContentParts
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::DecisionInputToolOutputContentPartsItem.from_hash(item) }
     end
   end

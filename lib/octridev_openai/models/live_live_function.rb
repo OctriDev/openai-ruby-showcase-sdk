@@ -9,6 +9,7 @@ module OctridevOpenai
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveAllowedToolsChoiceParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type',
       name: 'name'
@@ -64,6 +65,7 @@ module OctridevOpenai
   class LiveFunctionToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type',
       name: 'name',

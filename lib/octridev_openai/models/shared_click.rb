@@ -11,7 +11,7 @@ module OctridevOpenai
     WHEEL = 'wheel'
     BACK = 'back'
     FORWARD = 'forward'
-    VALUES = ['left', 'right', 'wheel', 'back', 'forward'].freeze
+    VALUES = %w[left right wheel back forward].freeze
     def self.from_value(value)
       value
     end
@@ -20,6 +20,7 @@ module OctridevOpenai
   # A click action.
   class ClickParam
     include ComputerAction
+
     FIELDS = {
       type: 'type',
       button: 'button',

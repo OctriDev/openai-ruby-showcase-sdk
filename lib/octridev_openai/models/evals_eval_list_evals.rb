@@ -8,6 +8,7 @@ module OctridevOpenai
   # An object representing a list of evals.
   class EvalList
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -76,6 +77,7 @@ module OctridevOpenai
   # `sample` are both defined when using this data source config.
   class EvalLogsDataSourceConfig
     include EvalDataSourceConfig
+
     FIELDS = {
       type: 'type',
       metadata: 'metadata',
@@ -140,6 +142,7 @@ module OctridevOpenai
   # A EvalResponsesSource object describing a run data source configuration.
   class EvalResponsesSource
     include CreateEvalResponsesRunDataSourceSource
+
     FIELDS = {
       type: 'type',
       metadata: 'metadata',
@@ -167,8 +170,14 @@ module OctridevOpenai
       top_p users tools
     ].freeze
 
-    attr_reader :metadata, :model, :instructions_search, :created_after, :created_before,
-                :reasoning_effort, :temperature, :top_p
+    attr_reader :metadata,
+                :model,
+                :instructions_search,
+                :created_after,
+                :created_before,
+                :reasoning_effort,
+                :temperature,
+                :top_p
     # @return [EvalResponsesSourceType] The type of run data source. Always
     #   `responses`.
     attr_reader :type
@@ -217,8 +226,7 @@ module OctridevOpenai
       passed: 'passed'
     }.freeze
     REQUIRED_FIELDS = %i[total errored failed passed].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Total number of executed output items.
@@ -260,8 +268,7 @@ module OctridevOpenai
     REQUIRED_FIELDS = %i[
       model_name invocation_count prompt_tokens completion_tokens total_tokens cached_tokens
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the model.
@@ -302,8 +309,7 @@ module OctridevOpenai
       failed: 'failed'
     }.freeze
     REQUIRED_FIELDS = %i[testing_criteria passed failed].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] A description of the testing criteria.
@@ -452,6 +458,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -468,6 +475,7 @@ module OctridevOpenai
   # An object representing a list of runs for an evaluation.
   class EvalRunList
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -536,8 +544,7 @@ module OctridevOpenai
       content: 'content'
     }.freeze
     REQUIRED_FIELDS = %i[role content].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The role of the message sender (e.g., system, user,
@@ -570,8 +577,7 @@ module OctridevOpenai
       content: 'content'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The role of the message (e.g. "system", "assistant",
@@ -607,8 +613,7 @@ module OctridevOpenai
       cached_tokens: 'cached_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[total_tokens completion_tokens prompt_tokens cached_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The total number of tokens used.

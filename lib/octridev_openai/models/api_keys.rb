@@ -13,8 +13,7 @@ module OctridevOpenai
       expires_in_seconds: 'expires_in_seconds'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[expires_in_seconds].freeze
 
     attr_reader :expires_in_seconds

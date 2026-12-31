@@ -8,6 +8,7 @@ module OctridevOpenai
   # A text content.
   class TextContent
     include MessageContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -59,6 +60,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -76,6 +78,7 @@ module OctridevOpenai
   # Learn more about Structured Outputs.
   class TextResponseFormatJsonSchema
     include TextResponseFormatConfiguration
+
     FIELDS = {
       type: 'type',
       description: 'description',

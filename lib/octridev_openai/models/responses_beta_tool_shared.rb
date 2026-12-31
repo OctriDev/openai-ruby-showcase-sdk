@@ -29,6 +29,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -41,6 +42,7 @@ module OctridevOpenai
   module BetaToolCallCaller
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'direct' => BetaDirectToolCallCaller, 'program' => BetaProgramToolCallCaller }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -63,6 +65,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -79,6 +82,7 @@ module OctridevOpenai
   # Constrains the tools available to the model to a pre-defined set.
   class BetaToolChoiceAllowed
     include BetaToolChoiceParam
+
     FIELDS = {
       type: 'type',
       mode: 'mode',
@@ -131,7 +135,7 @@ module OctridevOpenai
   module BetaToolChoiceAllowedMode
     AUTO = 'auto'
     REQUIRED = 'required'
-    VALUES = ['auto', 'required'].freeze
+    VALUES = %w[auto required].freeze
     def self.from_value(value)
       value
     end
@@ -150,6 +154,7 @@ module OctridevOpenai
   # Use this option to force the model to call a specific custom tool.
   class BetaToolChoiceCustom
     include BetaToolChoiceParam
+
     FIELDS = {
       type: 'type',
       name: 'name'
@@ -199,6 +204,7 @@ module OctridevOpenai
   # Use this option to force the model to call a specific function.
   class BetaToolChoiceFunction
     include BetaToolChoiceParam
+
     FIELDS = {
       type: 'type',
       name: 'name'
@@ -249,6 +255,7 @@ module OctridevOpenai
   # server.
   class BetaToolChoiceMCP
     include BetaToolChoiceParam
+
     FIELDS = {
       type: 'type',
       server_label: 'server_label',
@@ -301,7 +308,7 @@ module OctridevOpenai
     NONE = 'none'
     AUTO = 'auto'
     REQUIRED = 'required'
-    VALUES = ['none', 'auto', 'required'].freeze
+    VALUES = %w[none auto required].freeze
     def self.from_value(value)
       value
     end
@@ -329,6 +336,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return BetaToolChoiceOptions.from_value(hash) if hash.is_a?(::String)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -346,6 +354,7 @@ module OctridevOpenai
   # Learn more about built-in tools.
   class BetaToolChoiceTypes
     include BetaToolChoiceParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -390,9 +399,9 @@ module OctridevOpenai
     WEB_SEARCH_PREVIEW_2025_03_11 = 'web_search_preview_2025_03_11'
     IMAGE_GENERATION = 'image_generation'
     CODE_INTERPRETER = 'code_interpreter'
-    VALUES = [
-      'file_search', 'web_search_preview', 'computer', 'computer_use_preview', 'computer_use',
-      'web_search_preview_2025_03_11', 'image_generation', 'code_interpreter'
+    VALUES = %w[
+      file_search web_search_preview computer computer_use_preview computer_use
+      web_search_preview_2025_03_11 image_generation code_interpreter
     ].freeze
     def self.from_value(value)
       return value if VALUES.include?(value)
@@ -405,6 +414,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -481,6 +491,7 @@ module OctridevOpenai
 
   class BetaToolSearchCallItemParam
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -557,7 +568,7 @@ module OctridevOpenai
   module BetaToolSearchExecutionType
     SERVER = 'server'
     CLIENT = 'client'
-    VALUES = ['server', 'client'].freeze
+    VALUES = %w[server client].freeze
     def self.from_value(value)
       value
     end
@@ -567,6 +578,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

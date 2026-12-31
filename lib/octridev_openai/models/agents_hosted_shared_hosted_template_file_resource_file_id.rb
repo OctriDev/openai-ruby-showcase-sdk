@@ -8,6 +8,7 @@ module OctridevOpenai
   # A project-scoped Files API reference resolved separately for each session.
   class HostedTemplateFileResourceFileId
     include HostedTemplateFileResource
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -64,6 +65,7 @@ module OctridevOpenai
   # Metadata for confidential inline file contents.
   class HostedTemplateFileResourceInline
     include HostedTemplateFileResource
+
     FIELDS = {
       type: 'type',
       path: 'path',
@@ -125,6 +127,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -141,6 +144,7 @@ module OctridevOpenai
   # Safe metadata for an inline skill archive.
   class HostedTemplateSkillResourceInline
     include HostedTemplateSkillResource
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -197,6 +201,7 @@ module OctridevOpenai
   # A skill resolved afresh from the Skills API whenever a session starts.
   class HostedTemplateSkillResourceSkillReference
     include HostedTemplateSkillResource
+
     FIELDS = {
       type: 'type',
       skill_id: 'skill_id',

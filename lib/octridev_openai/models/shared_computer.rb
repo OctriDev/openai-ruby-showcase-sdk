@@ -20,6 +20,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -36,6 +37,7 @@ module OctridevOpenai
   module ComputerActionList
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::ComputerAction.from_hash(item) }
     end
   end
@@ -43,6 +45,7 @@ module OctridevOpenai
   # The output of a computer tool call.
   class ComputerCallOutputItemParam
     include Item
+
     FIELDS = {
       id: 'id',
       call_id: 'call_id',
@@ -118,7 +121,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
     FAILED = 'failed'
-    VALUES = ['completed', 'incomplete', 'failed'].freeze
+    VALUES = %w[completed incomplete failed].freeze
     def self.from_value(value)
       value
     end
@@ -132,8 +135,7 @@ module OctridevOpenai
       message: 'message'
     }.freeze
     REQUIRED_FIELDS = %i[id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[code message].freeze
 
     attr_reader :code, :message
@@ -165,7 +167,7 @@ module OctridevOpenai
     LINUX = 'linux'
     UBUNTU = 'ubuntu'
     BROWSER = 'browser'
-    VALUES = ['windows', 'mac', 'linux', 'ubuntu', 'browser'].freeze
+    VALUES = %w[windows mac linux ubuntu browser].freeze
     def self.from_value(value)
       value
     end
@@ -174,6 +176,7 @@ module OctridevOpenai
   # A screenshot of a computer.
   class ComputerScreenshotContent
     include MessageContentItem
+
     FIELDS = {
       type: 'type',
       image_url: 'image_url',
@@ -293,6 +296,7 @@ module OctridevOpenai
   class ComputerTool
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -343,6 +347,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -414,7 +419,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -497,7 +502,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -518,6 +523,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -586,6 +592,7 @@ module OctridevOpenai
   class ComputerUsePreviewTool
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       environment: 'environment',

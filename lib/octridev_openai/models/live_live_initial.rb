@@ -8,6 +8,7 @@ module OctridevOpenai
   # An assistant message included in the initial text history of a Live session.
   class LiveInitialAssistantMessageItemParam
     include LiveInitialItem
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -93,6 +94,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -109,6 +111,7 @@ module OctridevOpenai
   # A developer message included in the initial text history of a Live session.
   class LiveInitialDeveloperMessageItemParam
     include LiveInitialItem
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -241,6 +244,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['role']]&.call
       return type.from_hash(hash) if type
 
@@ -257,7 +261,7 @@ module OctridevOpenai
   module LiveInitialMessageStatus
     INCOMPLETE = 'incomplete'
     COMPLETED = 'completed'
-    VALUES = ['incomplete', 'completed'].freeze
+    VALUES = %w[incomplete completed].freeze
     def self.from_value(value)
       value
     end
@@ -267,6 +271,7 @@ module OctridevOpenai
   # session.
   class LiveInitialOutputTextContentPartParam
     include LiveInitialAssistantMessageItemParamContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -359,7 +364,8 @@ module OctridevOpenai
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
       return LiveInitialSessionAudioOutputParamVoicePreset.from_value(hash) if hash.is_a?(::String)
-      return LiveCustomVoiceParam.from_hash(hash)
+
+      LiveCustomVoiceParam.from_hash(hash)
     end
   end
 
@@ -395,11 +401,11 @@ module OctridevOpenai
     VERSE = 'verse'
     VESPER = 'vesper'
     WILLOW = 'willow'
-    VALUES = [
-      'alloy', 'ash', 'ballad', 'beacon', 'bossa', 'brise', 'cedar', 'cinder', 'coral', 'delta',
-      'echo', 'flitz', 'gleam', 'harema', 'juni', 'marin', 'meridian', 'nira', 'noeul', 'nuri',
-      'quartz', 'ripple', 'sage', 'shida', 'shimmer', 'sillage', 'stone', 'tempo', 'verse', 'vesper',
-      'willow'
+    VALUES = %w[
+      alloy ash ballad beacon bossa brise cedar cinder coral delta
+      echo flitz gleam harema juni marin meridian nira noeul nuri
+      quartz ripple sage shida shimmer sillage stone tempo verse vesper
+      willow
     ].freeze
     def self.from_value(value)
       value
@@ -455,6 +461,7 @@ module OctridevOpenai
   # session.
   class LiveInitialTextContentPartParam
     include LiveInitialAssistantMessageItemParamContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -509,6 +516,7 @@ module OctridevOpenai
   # A user message included in the initial text history of a Live session.
   class LiveInitialUserMessageItemParam
     include LiveInitialItem
+
     FIELDS = {
       id: 'id',
       type: 'type',

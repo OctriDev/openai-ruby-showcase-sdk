@@ -9,7 +9,7 @@ module OctridevOpenai
     SMALL = 'small'
     MEDIUM = 'medium'
     LARGE = 'large'
-    VALUES = ['small', 'medium', 'large'].freeze
+    VALUES = %w[small medium large].freeze
     def self.from_value(value)
       value
     end
@@ -19,7 +19,7 @@ module OctridevOpenai
     SMALL = 'small'
     MEDIUM = 'medium'
     LARGE = 'large'
-    VALUES = ['small', 'medium', 'large'].freeze
+    VALUES = %w[small medium large].freeze
     def self.from_value(value)
       value
     end

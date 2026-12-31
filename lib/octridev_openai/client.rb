@@ -1289,6 +1289,7 @@ module OctridevOpenai
     def self.serialize_headers(values, cookies: [])
       headers = values.each_with_object({}) do |(key, value), result|
         next if value.nil?
+
         result[key.to_s] = value.to_s
       end
       pairs = cookies.flatten
@@ -1370,7 +1371,7 @@ module OctridevOpenai
 
     # Resolves all configured auth into [headers, query_params]. OAuth2 fetch
     # happens here, before the retry loop starts.
-    def self.resolve_auth(config, operation_id)
+    def self.resolve_auth(config, _operation_id)
       headers = {}
       query = {}
       auth = config.auth
@@ -1406,6 +1407,7 @@ module OctridevOpenai
       if media_type == 'application/x-www-form-urlencoded' && body.is_a?(::Hash)
         return encode_form(body, bracket_fields)
       end
+
       body.to_s
     end
 
@@ -1507,6 +1509,7 @@ module OctridevOpenai
     # that declares the server deduplicates on it.
     def self.may_repeat_request?(method, operation_id, idempotency_key)
       return true if IDEMPOTENT_METHODS.include?(method)
+
       !idempotency_key.nil? && IDEMPOTENCY_KEY_OPERATIONS.include?(operation_id)
     end
 

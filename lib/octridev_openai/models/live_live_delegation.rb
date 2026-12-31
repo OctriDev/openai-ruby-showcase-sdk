@@ -11,6 +11,7 @@ module OctridevOpenai
   class LiveDelegationCreated
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',

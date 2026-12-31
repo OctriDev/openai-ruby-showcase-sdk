@@ -51,6 +51,7 @@ module OctridevOpenai
   # Details of the Code Interpreter tool call the run step was involved in.
   class RunStepDeltaStepDetailsToolCallsCodeObject
     include RunStepDeltaStepDetailsToolCallsObjectToolCallsItem
+
     FIELDS = {
       index: 'index',
       id: 'id',
@@ -120,6 +121,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -138,8 +140,7 @@ module OctridevOpenai
       file_id: 'file_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The file ID of the image.
@@ -165,6 +166,7 @@ module OctridevOpenai
 
   class RunStepDeltaStepDetailsToolCallsCodeOutputImageObject
     include RunStepDeltaStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem
+
     FIELDS = {
       index: 'index',
       type: 'type',
@@ -223,6 +225,7 @@ module OctridevOpenai
   # Text output from the Code Interpreter tool call as part of a run step.
   class RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject
     include RunStepDeltaStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem
+
     FIELDS = {
       index: 'index',
       type: 'type',
@@ -278,6 +281,7 @@ module OctridevOpenai
 
   class RunStepDeltaStepDetailsToolCallsFileSearchObject
     include RunStepDeltaStepDetailsToolCallsObjectToolCallsItem
+
     FIELDS = {
       index: 'index',
       id: 'id',
@@ -343,8 +347,7 @@ module OctridevOpenai
       output: 'output'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[output].freeze
 
     attr_reader :output
@@ -373,6 +376,7 @@ module OctridevOpenai
 
   class RunStepDeltaStepDetailsToolCallsFunctionObject
     include RunStepDeltaStepDetailsToolCallsObjectToolCallsItem
+
     FIELDS = {
       index: 'index',
       id: 'id',
@@ -436,6 +440,7 @@ module OctridevOpenai
   # Details of the tool call.
   class RunStepDeltaStepDetailsToolCallsObject
     include RunStepDeltaObjectDeltaStepDetails
+
     FIELDS = {
       type: 'type',
       tool_calls: 'tool_calls'
@@ -500,6 +505,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -518,8 +524,7 @@ module OctridevOpenai
       message_id: 'message_id'
     }.freeze
     REQUIRED_FIELDS = %i[message_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the message that was created by this run step.
@@ -546,6 +551,7 @@ module OctridevOpenai
   # Details of the message creation by the run step.
   class RunStepDetailsMessageCreationObject
     include RunStepObjectStepDetails
+
     FIELDS = {
       type: 'type',
       message_creation: 'message_creation'
@@ -643,6 +649,7 @@ module OctridevOpenai
   # Details of the Code Interpreter tool call the run step was involved in.
   class RunStepDetailsToolCallsCodeObject
     include RunStepDetailsToolCallsObjectToolCallsItem
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -708,6 +715,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

@@ -10,8 +10,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = %i[name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the function to call.
@@ -39,6 +38,7 @@ module OctridevOpenai
   # specific function.
   class ChatCompletionNamedToolChoice
     include ChatCompletionToolChoiceOption
+
     FIELDS = {
       type: 'type',
       function: 'function'
@@ -96,8 +96,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = %i[name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The name of the custom tool to call.
@@ -125,6 +124,7 @@ module OctridevOpenai
   # specific custom tool.
   class ChatCompletionNamedToolChoiceCustom
     include ChatCompletionToolChoiceOption
+
     FIELDS = {
       type: 'type',
       custom: 'custom'

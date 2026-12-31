@@ -14,8 +14,7 @@ module OctridevOpenai
       total_tokens: 'total_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[completion_tokens prompt_tokens total_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of completion tokens used over the course of the
@@ -372,7 +371,7 @@ module OctridevOpenai
   module RunObjectIncompleteDetailsReason
     MAX_COMPLETION_TOKENS = 'max_completion_tokens'
     MAX_PROMPT_TOKENS = 'max_prompt_tokens'
-    VALUES = ['max_completion_tokens', 'max_prompt_tokens'].freeze
+    VALUES = %w[max_completion_tokens max_prompt_tokens].freeze
     def self.from_value(value)
       value
     end
@@ -382,7 +381,7 @@ module OctridevOpenai
     SERVER_ERROR = 'server_error'
     RATE_LIMIT_EXCEEDED = 'rate_limit_exceeded'
     INVALID_PROMPT = 'invalid_prompt'
-    VALUES = ['server_error', 'rate_limit_exceeded', 'invalid_prompt'].freeze
+    VALUES = %w[server_error rate_limit_exceeded invalid_prompt].freeze
     def self.from_value(value)
       value
     end
@@ -414,9 +413,9 @@ module OctridevOpenai
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
     EXPIRED = 'expired'
-    VALUES = [
-      'queued', 'in_progress', 'requires_action', 'cancelling', 'cancelled', 'failed', 'completed',
-      'incomplete', 'expired'
+    VALUES = %w[
+      queued in_progress requires_action cancelling cancelled failed completed
+      incomplete expired
     ].freeze
     def self.from_value(value)
       value
@@ -432,6 +431,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -454,8 +454,7 @@ module OctridevOpenai
       total_tokens: 'total_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[completion_tokens prompt_tokens total_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of completion tokens used over the course of the
@@ -582,6 +581,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -600,8 +600,7 @@ module OctridevOpenai
       message_id: 'message_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the message that was created by this run step.
@@ -628,6 +627,7 @@ module OctridevOpenai
   # Details of the message creation by the run step.
   class RunStepDeltaStepDetailsMessageCreationObject
     include RunStepDeltaObjectDeltaStepDetails
+
     FIELDS = {
       type: 'type',
       message_creation: 'message_creation'

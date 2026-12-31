@@ -9,6 +9,7 @@ module OctridevOpenai
   # is available.
   class BetaResponseImageGenCallCompletedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -77,6 +78,7 @@ module OctridevOpenai
   # (intermediate state).
   class BetaResponseImageGenCallGeneratingEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -145,6 +147,7 @@ module OctridevOpenai
   # Emitted when an image generation tool call is in progress.
   class BetaResponseImageGenCallInProgressEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -213,6 +216,7 @@ module OctridevOpenai
   # Emitted when a partial image is available during image generation streaming.
   class BetaResponseImageGenCallPartialImageEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

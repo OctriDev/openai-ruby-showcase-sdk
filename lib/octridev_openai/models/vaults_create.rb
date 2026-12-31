@@ -70,6 +70,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -86,6 +87,7 @@ module OctridevOpenai
   # Sends the client ID and secret using HTTP Basic authentication.
   class CreateMcpOauthTokenEndpointAuthParamClientSecretBasic
     include CreateMcpOauthTokenEndpointAuthParam
+
     FIELDS = {
       type: 'type',
       client_secret: 'client_secret'
@@ -140,6 +142,7 @@ module OctridevOpenai
   # Sends the client ID and secret in the token request body.
   class CreateMcpOauthTokenEndpointAuthParamClientSecretPost
     include CreateMcpOauthTokenEndpointAuthParam
+
     FIELDS = {
       type: 'type',
       client_secret: 'client_secret'
@@ -194,6 +197,7 @@ module OctridevOpenai
   # Sends the client ID without a client secret.
   class CreateMcpOauthTokenEndpointAuthParamNone
     include CreateMcpOauthTokenEndpointAuthParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -250,6 +254,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -271,6 +276,7 @@ module OctridevOpenai
   # such as signing a request.
   class CreateVaultCredentialAuthParamEnvironmentVariable
     include CreateVaultCredentialAuthParam
+
     FIELDS = {
       type: 'type',
       secret_name: 'secret_name',
@@ -340,6 +346,7 @@ module OctridevOpenai
   # An OAuth credential for an HTTPS MCP destination.
   class CreateVaultCredentialAuthParamMcpOauth
     include CreateVaultCredentialAuthParam
+
     FIELDS = {
       type: 'type',
       mcp_server_url: 'mcp_server_url',
@@ -409,6 +416,7 @@ module OctridevOpenai
   # A bearer token for an MCP server, without automatic OAuth refresh.
   class CreateVaultCredentialAuthParamStaticBearer
     include CreateVaultCredentialAuthParam
+
     FIELDS = {
       type: 'type',
       mcp_server_url: 'mcp_server_url',
@@ -514,8 +522,7 @@ module OctridevOpenai
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[metadata].freeze
 
     # @return [String] The name is trimmed before storage. It must contain 1 to

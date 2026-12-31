@@ -83,6 +83,7 @@ module OctridevOpenai
   class BetaModerationErrorBody
     include BetaModerationInput
     include BetaModerationOutput
+
     FIELDS = {
       type: 'type',
       code: 'code',
@@ -144,6 +145,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -160,7 +162,7 @@ module OctridevOpenai
   module BetaModerationInputType
     TEXT = 'text'
     IMAGE = 'image'
-    VALUES = ['text', 'image'].freeze
+    VALUES = %w[text image].freeze
     def self.from_value(value)
       value
     end
@@ -169,7 +171,7 @@ module OctridevOpenai
   module BetaModerationMode
     SCORE = 'score'
     BLOCK = 'block'
-    VALUES = ['score', 'block'].freeze
+    VALUES = %w[score block].freeze
     def self.from_value(value)
       value
     end
@@ -183,6 +185,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -277,6 +280,7 @@ module OctridevOpenai
   class BetaModerationResultBody
     include BetaModerationInput
     include BetaModerationOutput
+
     FIELDS = {
       type: 'type',
       model: 'model',

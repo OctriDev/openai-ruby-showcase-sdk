@@ -55,8 +55,7 @@ module OctridevOpenai
       target_uri: 'target_uri'
     }.freeze
     REQUIRED_FIELDS = %i[target_uri].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] URI that should appear in the SIP Refer-To header. Supports
@@ -87,8 +86,7 @@ module OctridevOpenai
       status_code: 'status_code'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] SIP response code to send back to the caller. Defaults to

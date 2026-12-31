@@ -8,6 +8,7 @@ module OctridevOpenai
   # A Realtime item representing an invocation of a tool on an MCP server.
   class RealtimeMCPToolCall
     include RealtimeConversationItem
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -78,6 +79,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -89,6 +91,7 @@ module OctridevOpenai
 
   class RealtimeMCPToolExecutionError
     include RealtimeMCPToolCallError
+
     FIELDS = {
       type: 'type',
       message: 'message'

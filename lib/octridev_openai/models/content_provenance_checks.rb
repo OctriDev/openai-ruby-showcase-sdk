@@ -7,6 +7,7 @@
 module OctridevOpenai
   class C2PAProvenanceResult
     include ProvenanceResourceResultsItem
+
     FIELDS = {
       type: 'type',
       outcome: 'outcome',
@@ -78,7 +79,7 @@ module OctridevOpenai
     VALID = 'valid'
     INVALID = 'invalid'
     NOT_PRESENT = 'not_present'
-    VALUES = ['trusted', 'valid', 'invalid', 'not_present'].freeze
+    VALUES = %w[trusted valid invalid not_present].freeze
     def self.from_value(value)
       value
     end
@@ -89,8 +90,7 @@ module OctridevOpenai
       file: 'file'
     }.freeze
     REQUIRED_FIELDS = %i[file].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The image or audio file to check for supported OpenAI
@@ -126,7 +126,7 @@ module OctridevOpenai
   module ProvenanceDetectionResultApi
     DETECTED = 'detected'
     NOT_DETECTED = 'not_detected'
-    VALUES = ['detected', 'not_detected'].freeze
+    VALUES = %w[detected not_detected].freeze
     def self.from_value(value)
       value
     end
@@ -181,6 +181,7 @@ module OctridevOpenai
   module ProvenanceResourceResultsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'c2pa' => C2PAProvenanceResult, 'synthid' => SynthIDProvenanceResult }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -197,6 +198,7 @@ module OctridevOpenai
 
   class SynthIDProvenanceResult
     include ProvenanceResourceResultsItem
+
     FIELDS = {
       type: 'type',
       outcome: 'outcome',

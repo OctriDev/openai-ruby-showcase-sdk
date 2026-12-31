@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when a partial code snippet is streamed by the code interpreter.
   class BetaResponseCodeInterpreterCallCodeDeltaEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -80,6 +81,7 @@ module OctridevOpenai
   # Emitted when the code snippet is finalized by the code interpreter.
   class BetaResponseCodeInterpreterCallCodeDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -151,6 +153,7 @@ module OctridevOpenai
   # Emitted when the code interpreter call is completed.
   class BetaResponseCodeInterpreterCallCompletedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -219,6 +222,7 @@ module OctridevOpenai
   # Emitted when a code interpreter call is in progress.
   class BetaResponseCodeInterpreterCallInProgressEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -287,6 +291,7 @@ module OctridevOpenai
   # Emitted when the code interpreter is actively interpreting the code snippet.
   class BetaResponseCodeInterpreterCallInterpretingEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

@@ -13,6 +13,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -29,6 +30,7 @@ module OctridevOpenai
   # Image input to the model.
   class InputContentParamInputImage
     include InputContentParam
+
     FIELDS = {
       type: 'type',
       image_url: 'image_url'
@@ -82,6 +84,7 @@ module OctridevOpenai
   # Text input to the model.
   class InputContentParamInputText
     include InputContentParam
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -140,6 +143,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -156,6 +160,7 @@ module OctridevOpenai
   # Image input recorded in a session item.
   class InputContentResourceInputImage
     include InputContentResource
+
     FIELDS = {
       type: 'type',
       image_url: 'image_url'
@@ -210,6 +215,7 @@ module OctridevOpenai
   # Text input recorded in a session item.
   class InputContentResourceInputText
     include InputContentResource
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -330,8 +336,7 @@ module OctridevOpenai
       cached_tokens: 'cached_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[cached_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of input tokens retrieved from the prompt

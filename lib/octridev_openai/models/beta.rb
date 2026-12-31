@@ -17,10 +17,11 @@ module OctridevOpenai
         next
       end
       return lossy unless lossy.nil?
+
       raise SdkValidationError.new(
         'BetaContent',
         'variant',
-        "Cannot select BetaContent variant without a discriminator"
+        'Cannot select BetaContent variant without a discriminator'
       )
     end
   end
@@ -150,7 +151,7 @@ module OctridevOpenai
   module BetaInputAudioInputAudioFormat
     MP3 = 'mp3'
     WAV = 'wav'
-    VALUES = ['mp3', 'wav'].freeze
+    VALUES = %w[mp3 wav].freeze
     def self.from_value(value)
       value
     end

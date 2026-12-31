@@ -11,6 +11,7 @@ module OctridevOpenai
     include LiveSessionCreateRequestTransport
     include LiveSessionCreateResponseTransport
     include LiveSessionCreateRequestTransportRequest
+
     FIELDS = {
       type: 'type',
       sdp: 'sdp'
@@ -62,6 +63,7 @@ module OctridevOpenai
   class LiveWebSearchToolInputParam
     include LiveResponsesDelegationSettingsInputParamToolsItem
     include LiveResponsesDelegationSettingsUpdateInputParamToolsItem
+
     FIELDS = {
       type: 'type'
     }.freeze

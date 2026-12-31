@@ -237,26 +237,29 @@ module OctridevOpenai
         request_options: nil,
         &block
       )
-        return enum_for(
-          __method__,
-          config: config,
-          file: file,
-          model: model,
-          language: language,
-          languages: languages,
-          keywords: keywords,
-          prompt: prompt,
-          response_format: response_format,
-          temperature: temperature,
-          include: include,
-          timestamp_granularities: timestamp_granularities,
-          chunking_strategy: chunking_strategy,
-          known_speaker_names: known_speaker_names,
-          known_speaker_references: known_speaker_references,
-          request_options: request_options
-        ) unless block
+        unless block
+          return enum_for(
+            __method__,
+            config: config,
+            file: file,
+            model: model,
+            language: language,
+            languages: languages,
+            keywords: keywords,
+            prompt: prompt,
+            response_format: response_format,
+            temperature: temperature,
+            include: include,
+            timestamp_granularities: timestamp_granularities,
+            chunking_strategy: chunking_strategy,
+            known_speaker_names: known_speaker_names,
+            known_speaker_references: known_speaker_references,
+            request_options: request_options
+          )
+        end
         SdkClient.stream(
-          'POST', '/audio/transcriptions',
+          'POST',
+          '/audio/transcriptions',
           config: config,
           body: {
             'file' => SdkClient.upload(file, 'file'),
@@ -280,7 +283,7 @@ module OctridevOpenai
           content_type: 'multipart/form-data',
           operation_id: 'create_transcription_stream',
           stream_format: :sse,
-          stream_media_type: "text/event-stream",
+          stream_media_type: 'text/event-stream',
           request_options: request_options,
           errors: {
             '400' => ::OctridevOpenai::ErrorResponse,
@@ -293,6 +296,7 @@ module OctridevOpenai
           }
         ).each do |ev|
           break if ev.data == '[DONE]'
+
           decoded = JSON.parse(ev.data)
           block.call(SdkClient.decode_event(decoded, ::OctridevOpenai::CreateTranscriptionResponseStreamEvent))
         end

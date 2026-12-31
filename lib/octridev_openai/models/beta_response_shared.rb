@@ -9,6 +9,7 @@ module OctridevOpenai
   # active response.
   class BetaResponseInjectCreatedEvent
     include BetaResponsesServerEvent
+
     FIELDS = {
       type: 'type',
       response_id: 'response_id',
@@ -72,6 +73,7 @@ module OctridevOpenai
   # client-owned tool outputs that resume a waiting agent.
   class BetaResponseInjectEvent
     include BetaResponsesClientEvent
+
     FIELDS = {
       type: 'type',
       response_id: 'response_id',
@@ -173,6 +175,7 @@ module OctridevOpenai
   # response when appropriate.
   class BetaResponseInjectFailedEvent
     include BetaResponsesServerEvent
+
     FIELDS = {
       type: 'type',
       response_id: 'response_id',
@@ -234,7 +237,7 @@ module OctridevOpenai
   module BetaResponseInjectFailedEventErrorCode
     RESPONSE_ALREADY_COMPLETED = 'response_already_completed'
     RESPONSE_NOT_FOUND = 'response_not_found'
-    VALUES = ['response_already_completed', 'response_not_found'].freeze
+    VALUES = %w[response_already_completed response_not_found].freeze
     def self.from_value(value)
       value
     end
@@ -261,8 +264,7 @@ module OctridevOpenai
       previous_response_id: 'previous_response_id'
     }.freeze
     REQUIRED_FIELDS = %i[id previous_response_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID assigned to the steering submission.
@@ -297,6 +299,7 @@ module OctridevOpenai
   # `response.completed`. Fill the pending event's…
   class BetaResponseSteerAcceptedEvent
     include BetaResponsesServerEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -374,6 +377,7 @@ module OctridevOpenai
   # `response.created` event is the commit…
   class BetaResponseSteerEvent
     include BetaResponsesClientEvent
+
     FIELDS = {
       type: 'type',
       previous_response_id: 'previous_response_id',
@@ -542,6 +546,7 @@ module OctridevOpenai
   # proof that the input was rejected.
   class BetaResponseSteerFailedEvent
     include BetaResponsesServerEvent
+
     FIELDS = {
       type: 'type',
       sequence_number: 'sequence_number',
@@ -622,7 +627,8 @@ module OctridevOpenai
   module BetaResponseSteerInput
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
-      return BetaResponseSteerInputItemList.from_hash(hash)
+
+      BetaResponseSteerInputItemList.from_hash(hash)
     end
   end
 
@@ -634,6 +640,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -650,6 +657,7 @@ module OctridevOpenai
   module BetaResponseSteerInputItemList
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::BetaResponseSteerInputItem.from_hash(item) }
     end
   end
@@ -661,8 +669,7 @@ module OctridevOpenai
       previous_response_id: 'previous_response_id'
     }.freeze
     REQUIRED_FIELDS = %i[id previous_response_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID assigned to the steering submission.

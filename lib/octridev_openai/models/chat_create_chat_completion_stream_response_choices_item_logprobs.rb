@@ -200,7 +200,7 @@ module OctridevOpenai
     TOOL_CALLS = 'tool_calls'
     CONTENT_FILTER = 'content_filter'
     FUNCTION_CALL = 'function_call'
-    VALUES = ['stop', 'length', 'tool_calls', 'content_filter', 'function_call'].freeze
+    VALUES = %w[stop length tool_calls content_filter function_call].freeze
     def self.from_value(value)
       value
     end

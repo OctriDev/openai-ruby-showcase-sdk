@@ -45,6 +45,7 @@ module OctridevOpenai
   # An audio input to the model.
   class InputAudio
     include EvalItemContentItem
+
     FIELDS = {
       type: 'type',
       input_audio: 'input_audio'
@@ -85,7 +86,7 @@ module OctridevOpenai
   module InputAudioInputAudioFormat
     MP3 = 'mp3'
     WAV = 'wav'
-    VALUES = ['mp3', 'wav'].freeze
+    VALUES = %w[mp3 wav].freeze
     def self.from_value(value)
       value
     end
@@ -110,6 +111,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -126,7 +128,7 @@ module OctridevOpenai
   module InputFidelity
     HIGH = 'high'
     LOW = 'low'
-    VALUES = ['high', 'low'].freeze
+    VALUES = %w[high low].freeze
     def self.from_value(value)
       value
     end
@@ -137,6 +139,7 @@ module OctridevOpenai
     include FunctionAndCustomToolCallOutput
     include InputContent
     include MessageContentItem
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -214,6 +217,7 @@ module OctridevOpenai
   class InputFileContentParam
     include FunctionCallOutputItemParamOutputItem
     include UserMessageItemParamContentItem
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -282,6 +286,7 @@ module OctridevOpenai
     include FunctionAndCustomToolCallOutput
     include InputContent
     include MessageContentItem
+
     FIELDS = {
       type: 'type',
       image_url: 'image_url',
@@ -348,6 +353,7 @@ module OctridevOpenai
   class InputImageContentParamAutoParam
     include FunctionCallOutputItemParamOutputItem
     include UserMessageItemParamContentItem
+
     FIELDS = {
       type: 'type',
       image_url: 'image_url',
@@ -417,6 +423,7 @@ module OctridevOpenai
       type = shape_mapping.find { |required, _type| hash.is_a?(::Hash) && hash.key?(required) }&.last
       decoded = type&.from_hash(hash)
       return decoded unless type.nil?
+
       lossy = nil
       [Item, CompactionTriggerItemParam, ItemReferenceParam].each do |type|
         decoded = type.from_hash(hash)
@@ -427,7 +434,8 @@ module OctridevOpenai
         next
       end
       return lossy unless lossy.nil?
-      raise SdkValidationError.new('InputItem', 'variant', "Cannot select InputItem variant without a discriminator")
+
+      raise SdkValidationError.new('InputItem', 'variant', 'Cannot select InputItem variant without a discriminator')
     end
   end
 
@@ -436,6 +444,7 @@ module OctridevOpenai
   # precedence over instructions given with the `user` role.
   class InputMessage
     include Item
+
     FIELDS = {
       type: 'type',
       role: 'role',
@@ -494,7 +503,7 @@ module OctridevOpenai
     USER = 'user'
     SYSTEM = 'system'
     DEVELOPER = 'developer'
-    VALUES = ['user', 'system', 'developer'].freeze
+    VALUES = %w[user system developer].freeze
     def self.from_value(value)
       value
     end
@@ -504,7 +513,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -523,6 +532,7 @@ module OctridevOpenai
   module InputMessageContentList
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevOpenai::InputContent.from_hash(item) }
     end
   end
@@ -533,6 +543,7 @@ module OctridevOpenai
     include FunctionAndCustomToolCallOutput
     include InputContent
     include MessageContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text',
@@ -591,6 +602,7 @@ module OctridevOpenai
   class InputTextContentParam
     include FunctionCallOutputItemParamOutputItem
     include UserMessageItemParamContentItem
+
     FIELDS = {
       type: 'type',
       text: 'text',

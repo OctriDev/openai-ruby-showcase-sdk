@@ -12,8 +12,7 @@ module OctridevOpenai
       response_event: 'response_event'
     }.freeze
     REQUIRED_FIELDS = %i[type].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The outer Live server event type. Use 'response.event' for
@@ -44,6 +43,7 @@ module OctridevOpenai
   class LiveAllowedToolsChoiceParam
     include LiveResponsesDelegationSettingsInputParamToolChoice
     include LiveResponsesDelegationSettingsUpdateInputParamToolChoice
+
     FIELDS = {
       type: 'type',
       tools: 'tools',
@@ -116,6 +116,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

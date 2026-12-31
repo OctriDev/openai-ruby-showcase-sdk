@@ -9,6 +9,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -73,6 +74,7 @@ module OctridevOpenai
 
   class BetaProgramItemParam
     include BetaInputItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -139,6 +141,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -206,6 +209,7 @@ module OctridevOpenai
 
   class BetaProgramOutputItemParam
     include BetaInputItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -278,7 +282,7 @@ module OctridevOpenai
   module BetaProgramOutputItemStatus
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['completed', 'incomplete'].freeze
+    VALUES = %w[completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -287,7 +291,7 @@ module OctridevOpenai
   module BetaProgramOutputStatus
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['completed', 'incomplete'].freeze
+    VALUES = %w[completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -295,6 +299,7 @@ module OctridevOpenai
 
   class BetaProgramToolCallCaller
     include BetaToolCallCaller
+
     FIELDS = {
       type: 'type',
       caller_id: 'caller_id'
@@ -346,6 +351,7 @@ module OctridevOpenai
 
   class BetaProgramToolCallCallerParam
     include BetaToolCallCallerParam
+
     FIELDS = {
       type: 'type',
       caller_id: 'caller_id'

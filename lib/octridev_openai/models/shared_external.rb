@@ -67,6 +67,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -85,7 +86,7 @@ module OctridevOpenai
     VALIDATED = 'validated'
     DEGRADED = 'degraded'
     UNHEALTHY = 'unhealthy'
-    VALUES = ['pending', 'validated', 'degraded', 'unhealthy'].freeze
+    VALUES = %w[pending validated degraded unhealthy].freeze
     def self.from_value(value)
       value
     end

@@ -117,20 +117,23 @@ module OctridevOpenai
         request_options: nil,
         &block
       )
-        return enum_for(
-          __method__,
-          config: config,
-          model: model,
-          input: input,
-          voice: voice,
-          instructions: instructions,
-          response_format: response_format,
-          speed: speed,
-          stream_format: stream_format,
-          request_options: request_options
-        ) unless block
+        unless block
+          return enum_for(
+            __method__,
+            config: config,
+            model: model,
+            input: input,
+            voice: voice,
+            instructions: instructions,
+            response_format: response_format,
+            speed: speed,
+            stream_format: stream_format,
+            request_options: request_options
+          )
+        end
         SdkClient.stream(
-          'POST', '/audio/speech',
+          'POST',
+          '/audio/speech',
           config: config,
           body: {
             'model' => model,
@@ -144,7 +147,7 @@ module OctridevOpenai
           content_type: 'application/json',
           operation_id: 'create_speech_stream',
           stream_format: :sse,
-          stream_media_type: "text/event-stream",
+          stream_media_type: 'text/event-stream',
           request_options: request_options,
           errors: {
             '400' => ::OctridevOpenai::ErrorResponse,
@@ -155,6 +158,7 @@ module OctridevOpenai
           }
         ).each do |ev|
           break if ev.data == '[DONE]'
+
           decoded = JSON.parse(ev.data)
           block.call(SdkClient.decode_event(decoded, ::OctridevOpenai::CreateSpeechResponseStreamEvent))
         end

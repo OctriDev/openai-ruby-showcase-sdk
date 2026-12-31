@@ -14,6 +14,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -34,6 +35,7 @@ module OctridevOpenai
   # this resource.
   class VaultCredentialAuthResourceEnvironmentVariable
     include VaultCredentialAuthResource
+
     FIELDS = {
       type: 'type',
       secret_name: 'secret_name',
@@ -96,6 +98,7 @@ module OctridevOpenai
   # returned.
   class VaultCredentialAuthResourceMcpOauth
     include VaultCredentialAuthResource
+
     FIELDS = {
       type: 'type',
       mcp_server_url: 'mcp_server_url',
@@ -160,6 +163,7 @@ module OctridevOpenai
   # Metadata for a bearer-token credential, without automatic OAuth refresh.
   class VaultCredentialAuthResourceStaticBearer
     include VaultCredentialAuthResource
+
     FIELDS = {
       type: 'type',
       mcp_server_url: 'mcp_server_url'
@@ -213,6 +217,7 @@ module OctridevOpenai
   # A page of Agents API resources, with IDs for retrieving additional pages.
   class VaultCredentialListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -286,6 +291,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -303,6 +309,7 @@ module OctridevOpenai
   # policy must also allow these hosts.
   class VaultCredentialNetworkingParamLimited
     include VaultCredentialNetworkingParam
+
     FIELDS = {
       type: 'type',
       allowed_hosts: 'allowed_hosts'
@@ -360,6 +367,7 @@ module OctridevOpenai
   # explicit `allowed_domains`.
   class VaultCredentialNetworkingParamUnrestricted
     include VaultCredentialNetworkingParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -415,6 +423,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -432,6 +441,7 @@ module OctridevOpenai
   # policy must also allow these hosts.
   class VaultCredentialNetworkingResourceLimited
     include VaultCredentialNetworkingResource
+
     FIELDS = {
       type: 'type',
       allowed_hosts: 'allowed_hosts'
@@ -489,6 +499,7 @@ module OctridevOpenai
   # explicit `allowed_domains`.
   class VaultCredentialNetworkingResourceUnrestricted
     include VaultCredentialNetworkingResource
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -610,6 +621,7 @@ module OctridevOpenai
   # A page of Agents API resources, with IDs for retrieving additional pages.
   class VaultListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

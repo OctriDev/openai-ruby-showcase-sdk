@@ -9,7 +9,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -18,6 +18,7 @@ module OctridevOpenai
   # A text content part produced by the agent.
   class OutputTextResource
     include AgentContentResource
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -69,8 +70,7 @@ module OctridevOpenai
       reasoning_tokens: 'reasoning_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[reasoning_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of output tokens used for reasoning.

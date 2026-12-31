@@ -11,8 +11,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = %i[name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Human readable name for the group.
@@ -87,6 +86,7 @@ module OctridevOpenai
   # Paginated list of organization groups.
   class GroupListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -154,8 +154,7 @@ module OctridevOpenai
       is_scim_managed: 'is_scim_managed'
     }.freeze
     REQUIRED_FIELDS = %i[id name created_at is_scim_managed].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Identifier for the group.
@@ -236,7 +235,7 @@ module OctridevOpenai
   module GroupResponseGroupType
     GROUP = 'group'
     TENANT_GROUP = 'tenant_group'
-    VALUES = ['group', 'tenant_group'].freeze
+    VALUES = %w[group tenant_group].freeze
     def self.from_value(value)
       value
     end
@@ -245,7 +244,7 @@ module OctridevOpenai
   module ListGroupsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -257,8 +256,7 @@ module OctridevOpenai
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = %i[name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] New display name for the group.

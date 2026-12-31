@@ -99,6 +99,7 @@ module OctridevOpenai
     include RealtimeCreateClientSecretResponseSession
     include RealtimeServerEventSessionCreatedSession
     include RealtimeServerEventSessionUpdatedSession
+
     FIELDS = {
       type: 'type',
       id: 'id',

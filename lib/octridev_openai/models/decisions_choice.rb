@@ -81,6 +81,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
       return hash if [true, false].include?(hash)
+
       raise SdkValidationError.new(
         'ChoiceValueParam',
         'variant',
@@ -93,6 +94,7 @@ module OctridevOpenai
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
       return hash if [true, false].include?(hash)
+
       raise SdkValidationError.new(
         'ChoiceValueResource',
         'variant',

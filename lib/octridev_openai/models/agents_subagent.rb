@@ -87,7 +87,7 @@ module OctridevOpenai
   module SubagentStatusResource
     ACTIVE = 'active'
     CLOSED = 'closed'
-    VALUES = ['active', 'closed'].freeze
+    VALUES = %w[active closed].freeze
     def self.from_value(value)
       value
     end

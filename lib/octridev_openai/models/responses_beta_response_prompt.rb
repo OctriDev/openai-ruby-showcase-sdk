@@ -71,6 +71,7 @@ module OctridevOpenai
   module BetaResponsePromptVariables
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.transform_values { |item| item }
     end
   end

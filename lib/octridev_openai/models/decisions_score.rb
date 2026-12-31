@@ -11,8 +11,7 @@ module OctridevOpenai
       description: 'description'
     }.freeze
     REQUIRED_FIELDS = %i[label].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :label, :description
@@ -42,8 +41,7 @@ module OctridevOpenai
       probability: 'probability'
     }.freeze
     REQUIRED_FIELDS = %i[value label probability].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :value, :label, :probability

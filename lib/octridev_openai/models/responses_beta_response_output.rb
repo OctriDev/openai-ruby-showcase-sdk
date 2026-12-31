@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when a new output item is added.
   class BetaResponseOutputItemAddedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -79,6 +80,7 @@ module OctridevOpenai
   # Emitted when an output item is marked done.
   class BetaResponseOutputItemDoneEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -147,6 +149,7 @@ module OctridevOpenai
   # Emitted when an annotation is added to output text content.
   class BetaResponseOutputTextAnnotationAddedEvent
     include BetaResponseStreamEvent
+
     FIELDS = {
       agent: 'agent',
       type: 'type',

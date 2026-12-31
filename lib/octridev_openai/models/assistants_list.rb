@@ -8,7 +8,7 @@ module OctridevOpenai
   module ListAssistantsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -16,6 +16,7 @@ module OctridevOpenai
 
   class ListAssistantsResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -59,7 +60,7 @@ module OctridevOpenai
   module ListMessagesOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -67,6 +68,7 @@ module OctridevOpenai
 
   class ListMessagesResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -110,7 +112,7 @@ module OctridevOpenai
   module ListRunsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -118,6 +120,7 @@ module OctridevOpenai
 
   class ListRunsResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -170,7 +173,7 @@ module OctridevOpenai
   module ListRunStepsOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -178,6 +181,7 @@ module OctridevOpenai
 
   class ListRunStepsResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',

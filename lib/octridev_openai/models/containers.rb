@@ -7,6 +7,7 @@
 module OctridevOpenai
   class ContainerListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -230,7 +231,7 @@ module OctridevOpenai
     V_4_G = '4g'
     V_16_G = '16g'
     V_64_G = '64g'
-    VALUES = ['1g', '4g', '16g', '64g'].freeze
+    VALUES = %w[1g 4g 16g 64g].freeze
     def self.from_value(value)
       value
     end
@@ -239,7 +240,7 @@ module OctridevOpenai
   module ContainerResourceNetworkPolicyType
     ALLOWLIST = 'allowlist'
     DISABLED = 'disabled'
-    VALUES = ['allowlist', 'disabled'].freeze
+    VALUES = %w[allowlist disabled].freeze
     def self.from_value(value)
       value
     end
@@ -356,7 +357,7 @@ module OctridevOpenai
     V_4_G = '4g'
     V_16_G = '16g'
     V_64_G = '64g'
-    VALUES = ['1g', '4g', '16g', '64g'].freeze
+    VALUES = %w[1g 4g 16g 64g].freeze
     def self.from_value(value)
       value
     end
@@ -370,6 +371,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -386,6 +388,7 @@ module OctridevOpenai
   module CreateContainerBodySkillsItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'skill_reference' => SkillReferenceParam, 'inline' => InlineSkillParam }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -403,7 +406,7 @@ module OctridevOpenai
   module ListContainersOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end

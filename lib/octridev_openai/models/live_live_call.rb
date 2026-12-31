@@ -176,8 +176,7 @@ module OctridevOpenai
       status_code: 'status_code'
     }.freeze
     REQUIRED_FIELDS = %i[status_code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] SIP rejection status sent to the caller. This field is

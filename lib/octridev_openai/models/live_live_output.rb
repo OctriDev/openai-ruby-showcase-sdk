@@ -10,6 +10,7 @@ module OctridevOpenai
   # format. Sideband connections receive reflected output audio with timestamps.
   class LiveOutputAudioDelta
     include LiveServerEvent2
+
     FIELDS = {
       type: 'type',
       delta: 'delta',
@@ -74,6 +75,7 @@ module OctridevOpenai
   class LiveOutputAudioFixturePlayed
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',
@@ -132,6 +134,7 @@ module OctridevOpenai
   class LiveOutputAudioFixturePlaying
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',
@@ -195,6 +198,7 @@ module OctridevOpenai
     include LiveClientEvent
     include LiveForkClientEvent
     include LiveSidebandClientEvent
+
     FIELDS = {
       event_id: 'event_id',
       type: 'type',
@@ -251,6 +255,7 @@ module OctridevOpenai
   class LiveOutputTranscriptDelta
     include LiveSidebandServerEvent
     include LiveServerEvent2
+
     FIELDS = {
       event_id: 'event_id',
       client_event_id: 'client_event_id',

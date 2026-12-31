@@ -67,8 +67,7 @@ module OctridevOpenai
       file_id: 'file_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] A fully qualified URL or base64-encoded data URL.
@@ -173,7 +172,7 @@ module OctridevOpenai
   module ImagesResponseBackground
     TRANSPARENT = 'transparent'
     OPAQUE = 'opaque'
-    VALUES = ['transparent', 'opaque'].freeze
+    VALUES = %w[transparent opaque].freeze
     def self.from_value(value)
       value
     end
@@ -183,7 +182,7 @@ module OctridevOpenai
     PNG = 'png'
     WEBP = 'webp'
     JPEG = 'jpeg'
-    VALUES = ['png', 'webp', 'jpeg'].freeze
+    VALUES = %w[png webp jpeg].freeze
     def self.from_value(value)
       value
     end
@@ -195,7 +194,7 @@ module OctridevOpenai
     HIGH = 'high'
     XHIGH = 'xhigh'
     MAX = 'max'
-    VALUES = ['low', 'medium', 'high', 'xhigh', 'max'].freeze
+    VALUES = %w[low medium high xhigh max].freeze
     def self.from_value(value)
       value
     end
@@ -208,8 +207,7 @@ module OctridevOpenai
       image_tokens: 'image_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[text_tokens image_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of text tokens in the input prompt.
@@ -285,6 +283,7 @@ module OctridevOpenai
   module PartialImages
     def self.from_hash(hash)
       return hash if hash.is_a?(::Integer)
+
       hash
     end
   end

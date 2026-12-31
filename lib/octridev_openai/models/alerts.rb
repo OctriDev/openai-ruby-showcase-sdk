@@ -10,9 +10,9 @@ module OctridevOpenai
     POTENTIALLY_UNINTENDED_DATA_ACCESS = 'potentially_unintended_data_access'
     POTENTIALLY_UNINTENDED_DESTRUCTIVE_ACTIVITY = 'potentially_unintended_destructive_activity'
     OTHER = 'other'
-    VALUES = [
-      'potentially_unintended_data_transfer', 'potentially_unintended_data_access',
-      'potentially_unintended_destructive_activity', 'other'
+    VALUES = %w[
+      potentially_unintended_data_transfer potentially_unintended_data_access
+      potentially_unintended_destructive_activity other
     ].freeze
     def self.from_value(value)
       value
@@ -45,7 +45,14 @@ module OctridevOpenai
     }.freeze
     NULLABLE_FIELDS = %i[reason detailed_explanation].freeze
 
-    attr_reader :id, :object, :created_at, :request_id, :response_id, :model, :error_type, :reason,
+    attr_reader :id,
+                :object,
+                :created_at,
+                :request_id,
+                :response_id,
+                :model,
+                :error_type,
+                :reason,
                 :detailed_explanation
     # @return [Boolean] Whether block registration succeeded for this request.
     #   This does not confirm that response execution stopped.

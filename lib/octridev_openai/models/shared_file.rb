@@ -8,6 +8,7 @@ module OctridevOpenai
   # A citation to a file.
   class FileCitationBody
     include Annotation
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -65,7 +66,7 @@ module OctridevOpenai
     AUTO = 'auto'
     LOW = 'low'
     HIGH = 'high'
-    VALUES = ['auto', 'low', 'high'].freeze
+    VALUES = %w[auto low high].freeze
     def self.from_value(value)
       value
     end
@@ -124,7 +125,7 @@ module OctridevOpenai
     AUTO = 'auto'
     LOW = 'low'
     HIGH = 'high'
-    VALUES = ['auto', 'low', 'high'].freeze
+    VALUES = %w[auto low high].freeze
     def self.from_value(value)
       value
     end
@@ -133,6 +134,7 @@ module OctridevOpenai
   # A path to a file.
   class FilePath
     include Annotation
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -186,6 +188,7 @@ module OctridevOpenai
   class FileSearchTool
     include Tool
     include ToolSearchOutputTool
+
     FIELDS = {
       type: 'type',
       vector_store_ids: 'vector_store_ids',
@@ -307,6 +310,7 @@ module OctridevOpenai
     include ItemResource
     include OutputItem
     include ItemField
+
     FIELDS = {
       id: 'id',
       type: 'type',
@@ -367,7 +371,7 @@ module OctridevOpenai
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
     FAILED = 'failed'
-    VALUES = ['in_progress', 'searching', 'completed', 'incomplete', 'failed'].freeze
+    VALUES = %w[in_progress searching completed incomplete failed].freeze
     def self.from_value(value)
       value
     end

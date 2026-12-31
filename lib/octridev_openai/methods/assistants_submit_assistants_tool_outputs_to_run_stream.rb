@@ -28,16 +28,19 @@ module OctridevOpenai
         request_options: nil,
         &block
       )
-        return enum_for(
-          __method__,
-          config: config,
-          thread_id: thread_id,
-          run_id: run_id,
-          tool_outputs: tool_outputs,
-          request_options: request_options
-        ) unless block
+        unless block
+          return enum_for(
+            __method__,
+            config: config,
+            thread_id: thread_id,
+            run_id: run_id,
+            tool_outputs: tool_outputs,
+            request_options: request_options
+          )
+        end
         SdkClient.stream(
-          'POST', [
+          'POST',
+          [
             '/threads/',
             SdkClient.encode_path_segment(thread_id, name: 'thread_id'),
             '/runs/',
@@ -51,12 +54,13 @@ module OctridevOpenai
           content_type: 'application/json',
           operation_id: 'submit_assistants_tool_outputs_to_run_stream',
           stream_format: :sse,
-          stream_media_type: "text/event-stream",
+          stream_media_type: 'text/event-stream',
           request_options: request_options,
           errors: { '429' => ::OctridevOpenai::ErrorResponse },
           declares_error: true
         ).each do |ev|
           break if ev.data == '[DONE]'
+
           decoded = JSON.parse(ev.data)
           block.call(SdkClient.decode_event(decoded, ::OctridevOpenai::AssistantStreamEvent))
         end

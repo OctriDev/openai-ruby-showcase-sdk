@@ -11,8 +11,7 @@ module OctridevOpenai
       limit: 'limit'
     }.freeze
     REQUIRED_FIELDS = %i[limit].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[limit].freeze
 
     # @return [Integer] Positive USD cents, or null to remove the limit.
@@ -43,8 +42,7 @@ module OctridevOpenai
       consumed: 'consumed'
     }.freeze
     REQUIRED_FIELDS = %i[limit consumed].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[consumed].freeze
 
     # @return [Integer] The configured positive limit in USD cents.

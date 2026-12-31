@@ -14,6 +14,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -30,6 +31,7 @@ module OctridevOpenai
   # An image supplied by the user.
   class MessageContentResourceInputImage
     include MessageContentResource
+
     FIELDS = {
       type: 'type',
       image_url: 'image_url'
@@ -84,6 +86,7 @@ module OctridevOpenai
   # Text supplied by the user.
   class MessageContentResourceInputText
     include MessageContentResource
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -137,6 +140,7 @@ module OctridevOpenai
   # Text produced by the assistant.
   class MessageContentResourceOutputText
     include MessageContentResource
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -190,6 +194,7 @@ module OctridevOpenai
   # A user or assistant message recorded in a session.
   class MessageItemResource
     include SessionTurnItemResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -270,7 +275,7 @@ module OctridevOpenai
   module MessagePhaseResource
     COMMENTARY = 'commentary'
     FINAL_ANSWER = 'final_answer'
-    VALUES = ['commentary', 'final_answer'].freeze
+    VALUES = %w[commentary final_answer].freeze
     def self.from_value(value)
       value
     end

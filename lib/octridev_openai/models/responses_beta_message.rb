@@ -8,6 +8,7 @@ module OctridevOpenai
   # A message to or from the model.
   class BetaMessage
     include BetaItemField
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -100,6 +101,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -116,7 +118,7 @@ module OctridevOpenai
   module BetaMessagePhase
     COMMENTARY = 'commentary'
     FINAL_ANSWER = 'final_answer'
-    VALUES = ['commentary', 'final_answer'].freeze
+    VALUES = %w[commentary final_answer].freeze
     def self.from_value(value)
       value
     end
@@ -125,7 +127,7 @@ module OctridevOpenai
   module BetaMessagePhase2
     COMMENTARY = 'commentary'
     FINAL_ANSWER = 'final_answer'
-    VALUES = ['commentary', 'final_answer'].freeze
+    VALUES = %w[commentary final_answer].freeze
     def self.from_value(value)
       value
     end
@@ -140,8 +142,8 @@ module OctridevOpenai
     DISCRIMINATOR = 'discriminator'
     DEVELOPER = 'developer'
     TOOL = 'tool'
-    VALUES = [
-      'unknown', 'user', 'assistant', 'system', 'critic', 'discriminator', 'developer', 'tool'
+    VALUES = %w[
+      unknown user assistant system critic discriminator developer tool
     ].freeze
     def self.from_value(value)
       value
@@ -152,7 +154,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end

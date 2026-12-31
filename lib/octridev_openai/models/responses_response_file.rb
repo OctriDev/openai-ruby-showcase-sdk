@@ -8,6 +8,7 @@ module OctridevOpenai
   # Emitted when a file search call is completed (results found).
   class ResponseFileSearchCallCompletedEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -69,6 +70,7 @@ module OctridevOpenai
   # Emitted when a file search call is initiated.
   class ResponseFileSearchCallInProgressEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',
@@ -130,6 +132,7 @@ module OctridevOpenai
   # Emitted when a file search is currently searching.
   class ResponseFileSearchCallSearchingEvent
     include ResponseStreamEvent
+
     FIELDS = {
       type: 'type',
       output_index: 'output_index',

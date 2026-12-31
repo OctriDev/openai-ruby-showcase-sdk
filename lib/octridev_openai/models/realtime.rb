@@ -8,7 +8,7 @@ module OctridevOpenai
   module NoiseReductionType
     NEAR_FIELD = 'near_field'
     FAR_FIELD = 'far_field'
-    VALUES = ['near_field', 'far_field'].freeze
+    VALUES = %w[near_field far_field].freeze
     def self.from_value(value)
       value
     end

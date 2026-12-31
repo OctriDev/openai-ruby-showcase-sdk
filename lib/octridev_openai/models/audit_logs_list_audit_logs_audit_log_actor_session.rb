@@ -49,8 +49,7 @@ module OctridevOpenai
       email: 'email'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The user id.
@@ -275,15 +274,26 @@ module OctridevOpenai
       'tenant.custom_role.deleted', 'tenant.role_assignment.created', 'tenant.role_assignment.deleted',
       'tenant.resource_role_assignment.created'
     ].push(
-      'tenant.resource_role_assignment.deleted', 'tenant.resource_access.updated',
-      'tenant.resource_access.deleted', 'tenant.ads_account.onboarding.redemption',
-      'tenant.session_policy.created', 'tenant.session_policy.updated',
-      'tenant.session_policy.deleted', 'tenant.session_revocation.started',
-      'tenant.third_party_app_policy.updated', 'tenant.user.added', 'tenant.user.updated',
-      'tenant.user.removed', 'tenant.user.looked_up', 'tenant.user.invited',
-      'tenant.membership.revoked', 'tenant.api_organization_invite.upserted',
-      'tenant.api_organization_invite.deleted', 'tenant.chatgpt_workspace_invite.upserted',
-      'tenant.membership.accepted', 'tenant.membership.declined',
+      'tenant.resource_role_assignment.deleted',
+      'tenant.resource_access.updated',
+      'tenant.resource_access.deleted',
+      'tenant.ads_account.onboarding.redemption',
+      'tenant.session_policy.created',
+      'tenant.session_policy.updated',
+      'tenant.session_policy.deleted',
+      'tenant.session_revocation.started',
+      'tenant.third_party_app_policy.updated',
+      'tenant.user.added',
+      'tenant.user.updated',
+      'tenant.user.removed',
+      'tenant.user.looked_up',
+      'tenant.user.invited',
+      'tenant.membership.revoked',
+      'tenant.api_organization_invite.upserted',
+      'tenant.api_organization_invite.deleted',
+      'tenant.chatgpt_workspace_invite.upserted',
+      'tenant.membership.accepted',
+      'tenant.membership.declined',
       'tenant.workspace_invite_email_settings.updated'
     ).freeze
     def self.from_value(value)
@@ -293,6 +303,7 @@ module OctridevOpenai
 
   class ListAuditLogsResponse
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -354,6 +365,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

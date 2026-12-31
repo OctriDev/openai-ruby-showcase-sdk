@@ -14,6 +14,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -31,7 +32,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -41,6 +42,7 @@ module OctridevOpenai
   class BetaFunctionCallOutputItemParam
     include BetaItem
     include BetaResponseSteerInputItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -118,6 +120,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -135,7 +138,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -145,7 +148,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -159,8 +162,7 @@ module OctridevOpenai
       max_output_length: 'max_output_length'
     }.freeze
     REQUIRED_FIELDS = %i[commands timeout_ms max_output_length].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[timeout_ms max_output_length].freeze
 
     attr_reader :commands, :timeout_ms, :max_output_length
@@ -191,8 +193,7 @@ module OctridevOpenai
       max_output_length: 'max_output_length'
     }.freeze
     REQUIRED_FIELDS = %i[commands].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[timeout_ms max_output_length].freeze
 
     attr_reader :timeout_ms, :max_output_length
@@ -225,6 +226,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -316,6 +318,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -332,6 +335,7 @@ module OctridevOpenai
   # A tool representing a request to execute one or more shell commands.
   class BetaFunctionShellCallItemParam
     include BetaItem
+
     FIELDS = {
       agent: 'agent',
       id: 'id',
@@ -420,6 +424,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -437,7 +442,7 @@ module OctridevOpenai
     IN_PROGRESS = 'in_progress'
     COMPLETED = 'completed'
     INCOMPLETE = 'incomplete'
-    VALUES = ['in_progress', 'completed', 'incomplete'].freeze
+    VALUES = %w[in_progress completed incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -448,6 +453,7 @@ module OctridevOpenai
     include BetaItemResource
     include BetaItemField
     include BetaOutputItem
+
     FIELDS = {
       agent: 'agent',
       type: 'type',
@@ -585,6 +591,7 @@ module OctridevOpenai
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -642,6 +649,7 @@ module OctridevOpenai
   # Indicates that the shell commands finished and returned an exit code.
   class BetaFunctionShellCallOutputExitOutcome
     include BetaFunctionShellCallOutputContentOutcome
+
     FIELDS = {
       type: 'type',
       exit_code: 'exit_code'

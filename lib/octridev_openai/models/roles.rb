@@ -8,7 +8,7 @@ module OctridevOpenai
   module ListRolesOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -17,7 +17,7 @@ module OctridevOpenai
   module ListRolesProjectRolesOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -31,8 +31,7 @@ module OctridevOpenai
       description: 'description'
     }.freeze
     REQUIRED_FIELDS = %i[role_name permissions].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[description].freeze
 
     # @return [String] Unique name for the role.
@@ -64,6 +63,7 @@ module OctridevOpenai
   # Paginated list of roles available on an organization or project.
   class PublicRoleListResource
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       data: 'data',
@@ -130,8 +130,7 @@ module OctridevOpenai
       role_name: 'role_name'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[permissions description role_name].freeze
 
     # @return [Array_of_String] Updated set of permissions for the role.

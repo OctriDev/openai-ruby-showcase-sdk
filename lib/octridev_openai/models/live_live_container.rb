@@ -10,7 +10,7 @@ module OctridevOpenai
     V_4_G = '4g'
     V_16_G = '16g'
     V_64_G = '64g'
-    VALUES = ['1g', '4g', '16g', '64g'].freeze
+    VALUES = %w[1g 4g 16g 64g].freeze
     def self.from_value(value)
       value
     end
@@ -18,6 +18,7 @@ module OctridevOpenai
 
   class LiveContainerNetworkPolicyDisabledParam
     include LiveHostedShellContainerAutoParamNetworkPolicy
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -67,6 +68,7 @@ module OctridevOpenai
 
   class LiveContainerReferenceParam
     include LiveHostedShellToolInputParamEnvironment
+
     FIELDS = {
       type: 'type',
       container_id: 'container_id'
